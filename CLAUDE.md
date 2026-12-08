@@ -21,7 +21,7 @@ Rebuild everything: `cd schedule && python3 build.py && python3 to_xlsx.py && py
 
 Published copies on claude.ai (all private to the owner):
 
-- Page: https://claude.ai/artifact/EE86cQKiozGKbSvXjcmRAr (slug `6b1bd858-d667-4265-affa-ad699980d6eb`). The repo copy now embeds the Clovelly logo file; republish to bring the live page in line.
+- Page: https://claude.ai/artifact/EE86cQKiozGKbSvXjcmRAr (slug `6b1bd858-d667-4265-affa-ad699980d6eb`, last version `1796770917-f1eb`, published 8 December 2026 from `site/index.html`).
 - IP schedule Sheet: https://claude.ai/artifact/1vuUKiSJKQjLyQ2JyUA9BP (slug `0786c19a-6681-4700-8d29-43963184ba52`). Status column is a dropdown used as the migration checklist.
 - Whiteboard: https://claude.ai/artifact/LzDDeBh5bduFRL4j2s41Ny (slug `a1da8f1b-3869-4385-a38f-00a3b2393732`). Topology, VLAN table, firewall table, open questions and to-do list.
 
