@@ -91,10 +91,13 @@ The old flat 10.10.0.0/16 overlaps every new subnet, so move everything in one w
 
 Westwick Wi-Fi today (UniFi export, Network 10.6.109, 8 December 2026): every SSID is on the untagged Default network. `Westwick` (WPA2), `Westwick - Guest` (WPA2/WPA3, client isolation, but on the flat LAN, not VLAN 98) and `WESTWICK_IOT` (hidden, 2.4 GHz only). Plan: keep all three names and passwords and map them to VLANs 10, 98 and 40, so nothing needs re-pairing. Check each IoT device's SSID in the live UniFi client list first, because an IoT device on `Westwick` would land in Trusted. U6 Pro is static 10.10.0.5 and US-8 static 10.10.0.3, both informing to http://10.10.0.13:8080/inform; both need new static settings or DHCP reservations on VLAN 99 in Phase B. IGMP snooping is off on the US-8. UniFi backups (`*.unf`) contain Wi-Fi passwords, device SSH credentials and an API token, so they are git-ignored.
 
+CRS354 today (`config/exports/crs354-2026-11-24.rsc`, RouterOS 7.21.3, identity `TARDIS-SWITCH`): bridge VLAN filtering is already on. The flat network rides switch VLAN 10: ether1 to ether48 and sfp-sfpplus4 (OPNsense) are untagged 10, and VLAN 10 is tagged to BeepBoop and the CSS610. VLANs 20 to 80, 98 and 99 exist with old names. BeepBoop is on QSFP+ 1 (four 10G breakouts in an 802.3ad bond), the CSS610 on sfp-sfpplus1, `CHR` on sfp-sfpplus3 (not a bridge port), management access on ether49 untagged 99. ether1 has PoE forced on at high voltage. Both IP addresses are /32 (10.10.0.2 and 10.99.0.2) with no default route. No IGMP snooping, no dead VLAN, and neighbour discovery on every interface.
+
 ## Open items
 
 - [ ] Export the OPNsense ARP table, DHCP leases and UniFi client list; fill missing MACs (CRS354, front door camera, Frame, RME Digiface, three DVS NICs).
-- [ ] Survey CRS354, CSS610 and US-8 port numbers.
+- [ ] Survey CRS354 access ports (which device is on each of ether1 to ether48), CSS610 ports. US-8: port 1 uplink, 2 Studio PC, 3 Shelly Pro 4, 8 Lounge presence.
+- [ ] Decide how the legacy flat network and Trusted share switch VLAN 10 during the interim.
 - [ ] Name the new Proxmox host.
 - [ ] SSID names for Poppycott (Westwick keeps its three).
 - [ ] Identify unscheduled wired MACs seen by UniFi: 04:f4:1c:90:ba:6a and :87 (probably the CRS354 and CSS610), 00:1d:c1:1a:ac:2c (Audinate, probably the RME Digiface), 00:16:91:01:9c:2c (Moser-Baer), b4:3a:45:a4:f0:27, 10:51:db:8c:20:7b, 50:78:7d:16:98:73 and :9a:4f, 08:3b:c1:64:65:80. The retired openHAB Dante interface (00:1d:c1:80:ac:cc) was still seen on 29 October 2026.

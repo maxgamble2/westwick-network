@@ -97,10 +97,10 @@ units = [
         [P("s", "SFP", "sfp1", "", 0, "Spare 2.5G SFP cage", "Disabled", "None")]]),
 ]
 uplinks = [
-    ["RB5009 sfp-sfpplus1", "CRS354 SFP+", "10G DAC", "All VLANs tagged"],
-    ["CRS354 SFP+", "New Proxmox host LAN7 or LAN8", "10G SFP+", "20, 30, 40, 99 tagged"],
-    ["CRS354 SFP+", "BeepBoop", "10G SFP+", "99 tagged; 20 while services move"],
-    ["CRS354 SFP+", "CSS610 · Maxim's Room", "10G SFP+", "10, 40, 50, 70, 80, 98, 99 tagged"],
+    ["RB5009 sfp-sfpplus1", "CRS354 sfp-sfpplus4 (today: OPNsense, VLAN 10 untagged)", "10G DAC", "All VLANs tagged"],
+    ["CRS354 sfp-sfpplus2 or sfp-sfpplus3 (sfp-sfpplus3 is labelled CHR today)", "New Proxmox host LAN7 or LAN8", "10G SFP+", "20, 30, 40, 99 tagged"],
+    ["CRS354 QSFP+ 1 (qsfpplus1-1 to -4, 802.3ad bond)", "BeepBoop", "4 x 10G LACP", "99 tagged; 20 while services move"],
+    ["CRS354 sfp-sfpplus1", "CSS610 · Maxim's Room", "10G SFP+", "10, 40, 50, 70, 80, 98, 99 tagged"],
     ["CRS354 copper", "US-8 · Studio", "1G", "10, 40, 50, 70, 99 tagged; 80 until the AoIP cable is in"],
     ["CRS354", "U6 Pro · Lounge", "1G", "99 native; 10, 40, 98 tagged"],
     ["CRS354", "Lounge PC and Workshop PC home runs", "1G", "10 untagged; 80 on a second cable or tagged"],
