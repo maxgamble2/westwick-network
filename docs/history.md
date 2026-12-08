@@ -15,3 +15,4 @@
 13. Documentation rebuilt in the Clovelly binder style; repository created on the Clovelly pattern.
 14. iVentoy confirmed gone; PXE boot options not carried to the RB5009.
 15. Parsec and NoMachine forwards dropped at the router swap rather than kept through the interim; WireGuard roaming goes live in Phase A.
+16. UniFi export read: Westwick keeps its three SSID names, mapped to Trusted, Guest and IoT. ATIOS and EMS ESP found holding the addresses OPNsense reserves for the Hue and Hive hubs. The user does the Crestron programming.

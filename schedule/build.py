@@ -36,7 +36,7 @@ W = "Westwick"; P = "Poppycott"
 # ---- 99 Management
 add(W, 99, 1, "ww-rb5009", "Router: RB5009UG+S+IN (gateway)", "TARDIS", "", "Gateway", "10.10.0.1", "New", "Replaces OPNsense")
 add(W, 99, 2, "ww-crs354", "Core switch: CRS354 (TARDIS switch)", "TARDIS", "", "Static", "10.10.0.2", "Verify", "Old schedule MAC f0:9f:c2:06:32:fa is a Ubiquiti address; take the MAC from the CRS354")
-add(W, 99, 3, "ww-us8-studio", "Studio switch: UniFi US-8", "Studio", "70:a7:41:e5:87:28", "Static", "10.10.0.3", "Keep", "1G copper uplink. Replace with a MikroTik CRS later")
+add(W, 99, 3, "ww-us8-studio", "Studio switch: UniFi US-8", "Studio", "70:a7:41:e5:87:28", "Static", "10.10.0.3", "Keep", "1G copper uplink on port 1. Port 2 STUDIO-PC, port 3 Studio Shelly Pro 4, port 8 Lounge presence sensor (PoE passthrough). IGMP snooping is off. Replace with a MikroTik CRS later")
 add(W, 99, 4, "ww-css610-maxim", "Maxim switch: CSS610-8P-2S+", "Maxim's Room", "48:8f:5a:f3:fe:b8", "Static", "10.10.0.4", "Keep", "SFP+ uplink. SwOS: restrict web UI to VLAN 99")
 add(W, 99, 5, "ww-u6pro-lounge", "Access point: UniFi U6 Pro", "Lounge", "f0:9f:c2:f3:1a:f3", "Static", "10.10.0.5", "Keep", "Port: native VLAN 99, tagged 10, 40, 98")
 add(W, 99, 6, "ww-switch-attic", "Attic switch (future)", "Attic", "", "Static", "", "TBC", "Reserved")
@@ -45,7 +45,7 @@ add(W, 99, 12, "ww-pve-ipmi", "New Proxmox host: IPMI", "TARDIS", "", "Static", 
 add(W, 99, 13, "beepboop", "BeepBoop (old Proxmox host, backups)", "TARDIS", "", "Static", "10.10.0.10", "Keep", "Retiring to backup duty")
 add(W, 99, 14, "pdu", "Dell PDU", "TARDIS", "00:23:ae:e2:cc:42", "Static", "10.10.0.11", "Keep", "")
 add(W, 99, 15, "ups", "TARDIS UPS (network card)", "TARDIS", "00:c0:b7:d6:ce:5e", "Static", "10.10.0.12", "Keep", "Feed NUT and Uptime Kuma")
-add(W, 99, 21, "unifi", "UniFi Network application", "Proxmox (VM/LXC)", "", "Static", "10.10.0.13", "Keep", "Manages U6 Pro and US-8")
+add(W, 99, 21, "unifi", "UniFi Network application", "Proxmox (VM/LXC)", "bc:24:11:d6:56:ca", "Static", "10.10.0.13", "Keep", "Manages U6 Pro and US-8")
 
 # ---- 10 Trusted
 add(W, 10, 1, "ww-rb5009", "Gateway", "", "", "Gateway", "10.10.0.1", "New", "DHCP: router as DNS and NTP")
@@ -64,13 +64,13 @@ add(W, 10, 42, "GEORGE-DESKTOP", "Guest desktop", "", "78:24:af:9a:4c:a5", old="
 
 # ---- 20 Services
 add(W, 20, 1, "ww-rb5009", "Gateway", "", "", "Gateway", "", "New")
-add(W, 20, 2, "dns", "DNS resolver / ad blocking", "Proxmox", "", "Static", "10.10.1.1", "TBC", "Currently AdGuard Home. Choice still open (RouterOS adlist, AdGuard, Technitium)")
-add(W, 20, 3, "storage", "TrueNAS", "Proxmox (VM)", "", "Static", "10.10.1.2", "Keep", "")
+add(W, 20, 2, "dns", "DNS resolver / ad blocking", "Proxmox", "bc:24:11:fe:92:0e", "Static", "10.10.1.1", "TBC", "Currently AdGuard Home. Choice still open (RouterOS adlist, AdGuard, Technitium)")
+add(W, 20, 3, "storage", "TrueNAS", "Proxmox (VM)", "bc:24:11:e2:16:19", "Static", "10.10.1.2", "Keep", "")
 add(W, 20, 4, "plex", "Plex Media Server", "Proxmox", "", "Static", "10.10.1.3", "Verify", "Schedule says 10.10.1.3, but the WAN forward points at 10.10.1.7 (GPU Docker host). Confirm where Plex runs")
-add(W, 20, 5, "ha", "Home Assistant (+ Music Assistant)", "Proxmox (VM)", "", "Static", "10.10.4.1", "Keep", "Second interface 10.10.40.5. Set Music Assistant stream IP to the IoT address")
+add(W, 20, 5, "ha", "Home Assistant (+ Music Assistant)", "Proxmox (VM)", "02:ea:61:fa:8c:fe", "Static", "10.10.4.1", "Keep", "Second interface 10.10.40.5. Set Music Assistant stream IP to the IoT address")
 add(W, 20, 6, "zwave", "Z-Wave JS UI", "Proxmox (LXC)", "", "Static", "10.10.4.5", "Keep", "")
 add(W, 20, 7, "frigate", "Frigate NVR", "Proxmox", "", "Static", "", "New", "Location TBC. Rule: Frigate to Cameras, RTSP and HTTP")
-add(W, 20, 11, "docker", "Docker host (internal)", "Proxmox (VM)", "", "Static", "10.10.1.6", "Keep", "Portainer, OpenSpeedTest. Public containers move to DMZ")
+add(W, 20, 11, "docker", "Docker host (internal)", "Proxmox (VM)", "bc:24:11:e9:04:0a", "Static", "10.10.1.6", "Keep", "Portainer, OpenSpeedTest. Public containers move to DMZ")
 add(W, 20, 12, "gpu", "GPU Docker host", "Proxmox (VM)", "", "Static", "10.10.1.7", "Keep", "")
 add(W, 20, 13, "caddy-int", "Internal Caddy", "Proxmox", "", "Static", "", "New", "Wildcard cert by DNS challenge")
 add(W, 20, 14, "wiki", "Wiki", "Proxmox (LXC)", "", "Static", "10.10.1.15", "Keep", "")
@@ -97,8 +97,8 @@ add(W, 40, 13, "", "Kitchen - Google Nest Hub", "Kitchen", "1c:f2:9a:3e:72:36", 
 add(W, 40, 14, "", "Lounge - Google Nest Hub", "Lounge", "1c:f2:9a:43:98:91", old="10.10.4.14")
 add(W, 40, 15, "", "Study - Google Nest Mini", "Study", "d4:f5:47:a0:5f:3f", old="10.10.4.15")
 add(W, 40, 16, "", "Workshop - Google Nest Mini", "Workshop", "7c:d9:5c:1f:e6:2d", old="10.10.4.16")
-add(W, 40, 25, "atios", "ATIOS Smartcore", "Loft Cabinet", "", "Static", "10.10.4.3", "Verify", "Moved: .3 is the Hue hub. Schedule only")
-add(W, 40, 26, "ems-esp", "EMS ESP (boiler)", "Kitchen", "", "Static", "10.10.4.4", "Verify", "Moved: .4 is the Hive hub. Schedule only")
+add(W, 40, 25, "atios", "ATIOS Smartcore", "Loft Cabinet", "d0:17:b7:01:39:54", "Static", "10.10.4.3", "Verify", "Moved: .3 is the Hue hub. UniFi saw this MAC on Wi-Fi at 10.10.4.3 on 14 Nov 2026, so it clashes with the Hue reservation today")
+add(W, 40, 26, "ems-esp", "EMS ESP (boiler)", "Kitchen", "28:05:a5:50:fc:5c", "Static", "10.10.4.4", "Verify", "Moved: .4 is the Hive hub. UniFi saw this MAC on Wi-Fi at 10.10.4.4 on 7 Dec 2026, so it clashes with the Hive reservation today")
 add(W, 40, 21, "E1EXD1XD3-E35122", "EV Charger", "", "52:88:35:e3:51:22", old="10.10.4.21", notes="OPNsense hands it DNS 1.1.1.1 and 8.8.8.8")
 add(W, 40, 22, "ENC28J38C9E4", "Doorbell Arduino", "Workshop", "42:55:5e:38:c9:e4", old="10.10.4.22")
 add(W, 40, 23, "westwick-doorbell", "Westwick Doorbell", "Workshop", "a0:b7:65:cc:94:d7", "Static", "10.10.4.23", "Keep", "Static on device: change on the device")

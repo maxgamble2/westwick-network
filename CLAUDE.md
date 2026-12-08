@@ -25,7 +25,7 @@ Current reservations come from the OPNsense config, not the 2024 spreadsheet. Th
 
 Published copies on claude.ai (all private to the owner):
 
-- Page: https://claude.ai/artifact/EE86cQKiozGKbSvXjcmRAr (slug `6b1bd858-d667-4265-affa-ad699980d6eb`, last version `1796771661-05ca`, published 8 December 2026 from `site/index.html`).
+- Page: https://claude.ai/artifact/EE86cQKiozGKbSvXjcmRAr (slug `6b1bd858-d667-4265-affa-ad699980d6eb`, last version `1796772192-fee4`, published 8 December 2026 from `site/index.html`).
 - IP schedule Sheet: https://claude.ai/artifact/1vuUKiSJKQjLyQ2JyUA9BP (slug `0786c19a-6681-4700-8d29-43963184ba52`). Status column is a dropdown used as the migration checklist.
 - Whiteboard: https://claude.ai/artifact/LzDDeBh5bduFRL4j2s41Ny (slug `a1da8f1b-3869-4385-a38f-00a3b2393732`). Topology, VLAN table, firewall table, open questions and to-do list.
 
@@ -87,14 +87,17 @@ Dropped: 5G transit (no 5G backup), the cloud relay (not now), the third site (n
 
 ## Cutover
 
-The old flat 10.10.0.0/16 overlaps every new subnet, so move everything in one window; proxy ARP on a temporary legacy interface is the fallback. OPNsense stays powered with LAN and DHCP disabled until the cutover is proven. Full order is in `schedule/binder.py` (`cut`) and on the Migration tab. The Crestron program needs the new BLU-800, BLU-326DA and Extron addresses on the day.
+The old flat 10.10.0.0/16 overlaps every new subnet, so move everything in one window; proxy ARP on a temporary legacy interface is the fallback. OPNsense stays powered with LAN and DHCP disabled until the cutover is proven. Full order is in `schedule/binder.py` (`cut`) and on the Migration tab. The Crestron program needs the new BLU-800, BLU-326DA and Extron addresses on the day; the user does the Crestron programming.
+
+Westwick Wi-Fi today (UniFi export, Network 10.6.109, 8 December 2026): every SSID is on the untagged Default network. `Westwick` (WPA2), `Westwick - Guest` (WPA2/WPA3, client isolation, but on the flat LAN, not VLAN 98) and `WESTWICK_IOT` (hidden, 2.4 GHz only). Plan: keep all three names and passwords and map them to VLANs 10, 98 and 40, so nothing needs re-pairing. Check each IoT device's SSID in the live UniFi client list first, because an IoT device on `Westwick` would land in Trusted. U6 Pro is static 10.10.0.5 and US-8 static 10.10.0.3, both informing to http://10.10.0.13:8080/inform; both need new static settings or DHCP reservations on VLAN 99 in Phase B. IGMP snooping is off on the US-8. UniFi backups (`*.unf`) contain Wi-Fi passwords, device SSH credentials and an API token, so they are git-ignored.
 
 ## Open items
 
 - [ ] Export the OPNsense ARP table, DHCP leases and UniFi client list; fill missing MACs (CRS354, front door camera, Frame, RME Digiface, three DVS NICs).
 - [ ] Survey CRS354, CSS610 and US-8 port numbers.
 - [ ] Name the new Proxmox host.
-- [ ] SSID names for both sites.
+- [ ] SSID names for Poppycott (Westwick keeps its three).
+- [ ] Identify unscheduled wired MACs seen by UniFi: 04:f4:1c:90:ba:6a and :87 (probably the CRS354 and CSS610), 00:1d:c1:1a:ac:2c (Audinate, probably the RME Digiface), 00:16:91:01:9c:2c (Moser-Baer), b4:3a:45:a4:f0:27, 10:51:db:8c:20:7b, 50:78:7d:16:98:73 and :9a:4f, 08:3b:c1:64:65:80. The retired openHAB Dante interface (00:1d:c1:80:ac:cc) was still seen on 29 October 2026.
 - [ ] Confirm where Plex runs (10.10.1.3 or 10.10.1.7) and its remote access.
 - [ ] Test whether Trooli allows port 25 before reviving Stalwart (its NAT rule has no WAN pass rule today).
 - [ ] Choose the DNS resolver and ad blocker.

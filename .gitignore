@@ -11,3 +11,4 @@ schedule/ip-schedule.xlsx
 Thumbs.db
 .vscode/
 __pycache__/
+*.unf
