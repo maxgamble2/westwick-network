@@ -18,3 +18,4 @@
 16. UniFi export read: Westwick keeps its three SSID names, mapped to Trusted, Guest and IoT. ATIOS and EMS ESP found on 10.10.4.3 and .4, the addresses OPNsense reserves for the Hue and Hive hubs. The user does the Crestron programming.
 17. Hue and Hive hubs retired, so ATIOS and EMS ESP return to 10.10.40.3 and .4.
 18. CRS354 export showed the flat network already runs as switch VLAN 10, so Trusted grows out of it instead of a separate legacy interface. The RB5009 connects on sfp-sfpplus2, which is unused today.
+19. Interim VLAN 10 kept as one flat /16 instead of /16 plus /24, to avoid asymmetric routing between old and Trusted devices. Cutover plan written (`docs/cutover-plan.md`).
