@@ -20,3 +20,4 @@
 18. CRS354 export showed the flat network already runs as switch VLAN 10, so Trusted grows out of it instead of a separate legacy interface. The RB5009 connects on sfp-sfpplus2, which is unused today.
 19. Interim VLAN 10 kept as one flat /16 instead of /16 plus /24, to avoid asymmetric routing between old and Trusted devices. Cutover plan written (`docs/cutover-plan.md`).
 20. RB5009 config drafted for the Phase A state. RouterOS long-term 7.24.7 chosen; PPPoE asks for a 1500-byte MTU (RFC 4638) with 1492 as the fallback.
+21. PBX SIP confirmed as UDP 5060. IoT to Home Assistant narrowed to MQTT and Music Assistant (the rest goes through Caddy), with a log rule for step B4. CrowdSec deferred. CRS354 Phase A change limited to the RB5009 trunk.

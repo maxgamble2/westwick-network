@@ -69,7 +69,7 @@ Roaming addresses sit inside 10.10.0.0/16, so during the interim a VLAN 10 devic
 
 ## 10. Firewall raw
 
-CrowdSec bans are dropped before connection tracking, so banned addresses cost the router as little as possible. VERIFY the address-list name `cs-routeros-bouncer` writes to.
+Empty for now. CrowdSec comes later; when it does, its bans are dropped here, before connection tracking, so banned addresses cost the router as little as possible. Check the address-list name `cs-routeros-bouncer` writes to at that point.
 
 ## 11. Firewall input
 
@@ -90,11 +90,11 @@ Rules are grouped by source. FastTrack, established and related come first; AoIP
 - **12c, roaming:** your phone and laptop act as Trusted plus Management, at both sites.
 - **12d, Poppycott:**
   - Poppycott Trusted reaches Services, Home Assistant, Plex and the PBX web interface.
-  - Poppycott VoIP reaches the PBX for SIP and RTP. VERIFY the PBX's SIP port (5060 assumed).
+  - Poppycott VoIP reaches the PBX for SIP (UDP 5060) and RTP.
   - Monitoring reaches Poppycott Management.
 - **12e, Services:** internet; Home Assistant to the Crestron on CIP (TCP 41794); Plex to the HDHomeRun; Frigate to cameras on RTSP and HTTP; monitoring to Management.
 - **12f, DMZ:** internet only. Each published backend gets its own rule as it moves.
-- **12g, IoT:** internet, and Home Assistant on MQTT (1883), Slimproto (3483), the Music Assistant stream (8097) and HA itself (8123). VERIFY these against your Home Assistant setup.
+- **12g, IoT:** internet, and Home Assistant on MQTT (1883), Slimproto (3483) and the Music Assistant stream (8097). Most Home Assistant traffic goes through Caddy, so the wall dashboards will need the internal Caddy once it exists. A disabled log rule (`IOT-DROP`) sits before the final drop: turn it on during step B4 to see anything else IoT devices need.
 - **12h to 12j:** VoIP to the internet and the PBX; AV to the internet and Plex; Guest and Management to the internet only.
 - **Cameras:** no rule at all, so cameras have no internet access and reach nothing else.
 

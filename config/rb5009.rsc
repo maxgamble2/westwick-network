@@ -196,10 +196,9 @@ add address=10.10.250.1/24 interface=wg0 comment="Roaming"
 # This router's public key: /interface wireguard print
 
 # ================================================================ 10. Firewall raw
-# cs-routeros-bouncer keeps the crowdsec address list; drop those before connection tracking.
-# VERIFY the list name the bouncer uses.
-/ip firewall raw
-add chain=prerouting action=drop in-interface-list=WAN src-address-list=crowdsec comment="CrowdSec bans"
+# Later: when CrowdSec is set up, cs-routeros-bouncer keeps an address list of bans; drop
+# those before connection tracking. Check the list name the bouncer uses, then:
+#   /ip firewall raw add chain=prerouting action=drop in-interface-list=WAN src-address-list=crowdsec comment="CrowdSec bans"
 
 # ================================================================ 11. Firewall input (traffic to the router)
 /ip firewall filter
@@ -217,8 +216,7 @@ add chain=input action=accept in-interface=vlan99 protocol=tcp dst-port=22,8291 
 add chain=input action=accept src-address-list=roaming protocol=tcp dst-port=22,8291
 add chain=input action=accept in-interface=vlan10 protocol=tcp dst-port=22,8291 comment="Phase A and B only: remove in Phase C"
 add chain=input action=accept src-address-list=svc-monitor protocol=tcp dst-port=8729 comment="mktxp (read-only API user)"
-# Add the CrowdSec host here once it has an address:
-#   add chain=input action=accept src-address=<crowdsec host> protocol=tcp dst-port=8729 comment="cs-routeros-bouncer"
+# Later, for CrowdSec: allow its host to api-ssl (TCP 8729).
 add chain=input action=drop comment="Input: drop the rest"
 
 # ================================================================ 12. Firewall forward (traffic through the router)
@@ -258,7 +256,7 @@ add chain=forward action=accept in-interface=wg0 src-address=10.11.10.0/24 out-i
 add chain=forward action=accept in-interface=wg0 src-address=10.11.10.0/24 dst-address-list=svc-ha
 add chain=forward action=accept in-interface=wg0 src-address=10.11.10.0/24 dst-address-list=svc-plex protocol=tcp dst-port=32400
 add chain=forward action=accept in-interface=wg0 src-address=10.11.10.0/24 dst-address-list=svc-pbx protocol=tcp dst-port=80,443
-add chain=forward action=accept in-interface=wg0 src-address=10.11.50.0/24 dst-address-list=svc-pbx protocol=udp dst-port=5060,10000-20000 comment="Poppycott VoIP: SIP and RTP. VERIFY the PBX SIP port"
+add chain=forward action=accept in-interface=wg0 src-address=10.11.50.0/24 dst-address-list=svc-pbx protocol=udp dst-port=5060,10000-20000 comment="Poppycott VoIP: SIP (5060) and RTP"
 add chain=forward action=accept src-address-list=svc-monitor dst-address=10.11.99.0/24 comment="Monitoring: Poppycott Management"
 
 # 12e. Services
@@ -273,8 +271,10 @@ add chain=forward action=accept in-interface=vlan30 out-interface-list=WAN comme
 
 # 12g. IoT
 add chain=forward action=accept in-interface=vlan40 out-interface-list=WAN comment="IoT: internet (narrow per device later)"
-add chain=forward action=accept in-interface=vlan40 dst-address-list=svc-ha protocol=tcp dst-port=1883,3483,8097,8123 comment="IoT: MQTT, Slimproto, Music Assistant stream, HA. VERIFY ports"
+add chain=forward action=accept in-interface=vlan40 dst-address-list=svc-ha protocol=tcp dst-port=1883,3483,8097 comment="IoT: MQTT, Slimproto, Music Assistant stream"
 add chain=forward action=accept in-interface=vlan40 dst-address-list=svc-ha protocol=udp dst-port=3483
+# The wall dashboards load Home Assistant through Caddy; allow IoT to the internal Caddy once
+# it exists (B2). Until then, step B4 turns on the IoT drop log below to see what is missing.
 
 # 12h. VoIP
 add chain=forward action=accept in-interface=vlan50 out-interface-list=WAN comment="VoIP: internet"
@@ -289,6 +289,7 @@ add chain=forward action=accept in-interface=vlan98 out-interface-list=WAN comme
 add chain=forward action=accept in-interface=vlan99 out-interface-list=WAN comment="Management: internet (updates)"
 
 # Cameras (60) have no rule: no internet and nothing else.
+add chain=forward action=log log-prefix="IOT-DROP" in-interface=vlan40 disabled=yes comment="Enable during step B4 to see what IoT devices still need"
 add chain=forward action=drop comment="Forward: drop the rest"
 
 # ================================================================ 13. NAT

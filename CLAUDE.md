@@ -17,6 +17,7 @@ Status as of 8 December 2026: design agreed, cutover plan written, RB5009 config
 | `site/index.html` | The "Westwick and Poppycott Network" documentation page. Self-contained, logo embedded. |
 | `config/rb5009.rsc` | Draft RB5009 config in numbered sections, Phase A state (VLAN 10, its DHCP and PPPoE disabled until the swap; section 18 is the swap, 19 is Phase C). |
 | `docs/rb5009-config-explained.md` | Section-by-section explanation of `config/rb5009.rsc` (section numbers match). Keep both in step. |
+| `config/crs354-phase-a.rsc` | The only CRS354 change for Phase A: sfp-sfpplus2 as the RB5009 trunk (all VLANs tagged), plus an optional fix for the switch's /32 management address. |
 | `config/generated/` | Lease scripts from `schedule/leases.py`: `leases-legacy.rsc` (56, on `dhcp-vlan10`), `leases-westwick.rsc` (46, VLANs 40 to 80), `leases-trusted-moves.rsc` (12). |
 | `config/exports/` | Exports of live devices (CRS354 as of 24 November 2026). |
 | `docs/cutover-plan.md` | Phases A, B and C: interim VLAN 10, address lists, per-group steps, tests and rollback. |
@@ -111,5 +112,5 @@ CRS354 today (`config/exports/crs354-2026-11-24.rsc`, RouterOS 7.21.3, identity 
 - [ ] Choose the DNS resolver and ad blocker.
 - [ ] Frame casting over SSDP.
 - [ ] Draft configs: CRS354, hAP ax S (RB5009 drafted).
-- [ ] Bench-test the RB5009: proxy ARP across VLANs, the negotiated PPPoE MTU, and the VERIFY items in `config/rb5009.rsc` (CPU frequency value, `dns-none`, CrowdSec list name, PBX SIP port, Home Assistant ports from IoT).
+- [ ] Bench-test the RB5009: proxy ARP across VLANs, the negotiated PPPoE MTU, and the VERIFY items in `config/rb5009.rsc` (CPU frequency value, `dns-none`). PBX SIP is UDP 5060 (confirmed). IoT to Home Assistant is MQTT plus Music Assistant; the rest goes through Caddy, and the `IOT-DROP` log rule finds anything missed in step B4. CrowdSec is deferred.
 - [ ] Later: IPv6, cloud relay, third site, AoIP secondary (VLAN 81), Suricata, US-8 replacement, attic switch.
