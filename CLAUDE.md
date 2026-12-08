@@ -97,7 +97,6 @@ The old flat 10.10.0.0/16 overlaps every new subnet, so move everything in one w
 - [ ] SSID names for both sites.
 - [ ] Confirm where Plex runs (10.10.1.3 or 10.10.1.7) and its remote access.
 - [ ] Test whether Trooli allows port 25 before reviving Stalwart (its NAT rule has no WAN pass rule today).
-- [ ] Is iVentoy PXE (10.10.1.9) still used?
 - [ ] Choose the DNS resolver and ad blocker.
 - [ ] Frame casting over SSDP.
 - [ ] Draft configs: RB5009, CRS354, hAP ax S.

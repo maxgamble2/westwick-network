@@ -175,7 +175,7 @@ NOTES = """
 <li>Parsec, NoMachine and OpenVPN forwards are retired: remote access is WireGuard.</li>
 <li>Suricata on a CRS354 mirror port is a later addition.</li></ul>
 <h2>Open items</h2>
-<ul><li>Name the new Proxmox host.</li><li>SSID names for Westwick and Poppycott.</li><li>Confirm where Plex runs (10.10.1.3 in the 2024 schedule, 10.10.1.7 in the port forward) and decide on its remote access.</li><li>Test whether Trooli allows port 25 before reviving Stalwart.</li><li>Is iVentoy PXE (10.10.1.9) still used?</li><li>Replace the studio US-8 with a MikroTik CRS.</li><li>Later: IPv6, cloud relay, third site, AoIP secondary (VLAN 81), Suricata.</li></ul>
+<ul><li>Name the new Proxmox host.</li><li>SSID names for Westwick and Poppycott.</li><li>Confirm where Plex runs (10.10.1.3 in the 2024 schedule, 10.10.1.7 in the port forward) and decide on its remote access.</li><li>Test whether Trooli allows port 25 before reviving Stalwart.</li><li>Replace the studio US-8 with a MikroTik CRS.</li><li>Later: IPv6, cloud relay, third site, AoIP secondary (VLAN 81), Suricata.</li></ul>
 """
 
 D = dict(vlans=vlans, sites=sites, wans=wans, links=links, devs=devs, units=units, uplinks=uplinks,
