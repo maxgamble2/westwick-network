@@ -11,4 +11,6 @@ Nginx Proxy Manager,10.10.1.4,,"Old wildcard DNS target, already disabled"
 Old UniFi TARDIS switch MAC,10.10.0.2,f0:9f:c2:06:32:fa,TARDIS switch is now the CRS354
 Dante DHCP pool by MAC prefix,10.10.8.101-254,00:1d:c1,Replaced by VLAN 80
 iVentoy PXE server,10.10.1.9,,No longer exists; PXE boot options are not copied to the RB5009
+Philips Hue Hub,10.10.4.3,00:17:88:29:71:ff,Retired; OPNsense reservation not carried over
+Hive Heating Hub,10.10.4.4,00:1c:2b:2d:f1:19,Retired; OPNsense reservation not carried over
 Static IP Guests range,10.10.3.101+,,Lewis and George move into Trusted

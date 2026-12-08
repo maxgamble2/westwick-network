@@ -13,8 +13,6 @@ add server=dhcp-vlan10 mac-address=C0:3C:59:00:58:F7 address=10.10.10.31 comment
 add server=dhcp-vlan10 mac-address=F4:81:C4:A3:14:80 address=10.10.10.32 comment="Corinas-iPad: Tablet"
 add server=dhcp-vlan10 mac-address=60:A4:4C:CF:4B:84 address=10.10.10.41 comment="LEWIS-DESKTOP: Guest desktop"
 add server=dhcp-vlan10 mac-address=78:24:AF:9A:4C:A5 address=10.10.10.42 comment="GEORGE-DESKTOP: Guest desktop"
-add server=dhcp-vlan40 mac-address=00:17:88:29:71:FF address=10.10.40.3 comment="hue: Philips Hue Hub"
-add server=dhcp-vlan40 mac-address=00:1C:2B:2D:F1:19 address=10.10.40.4 comment="hive: Hive Heating Hub"
 add server=dhcp-vlan40 mac-address=C8:2B:96:11:4D:60 address=10.10.40.6 comment="shelly-em3-1: Shelly EM3 (1)"
 add server=dhcp-vlan40 mac-address=2C:BC:BB:A6:3C:FB address=10.10.40.7 comment="shellypro3em: Shelly Pro 3EM"
 add server=dhcp-vlan40 mac-address=82:B5:4E:57:92:80 address=10.10.40.8 comment="SLZB-06: Zigbee Coordinator (SLZB-06)"

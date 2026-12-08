@@ -15,8 +15,6 @@ add server=dhcp-legacy mac-address=C0:3C:59:00:58:F7 address=10.10.3.14 comment=
 add server=dhcp-legacy mac-address=F4:81:C4:A3:14:80 address=10.10.3.15 comment="Corina's iPad -> 10.10.10.32"
 add server=dhcp-legacy mac-address=60:A4:4C:CF:4B:84 address=10.10.3.101 comment="Lewis' Desktop -> 10.10.10.41"
 add server=dhcp-legacy mac-address=78:24:AF:9A:4C:A5 address=10.10.3.102 comment="George's Desktop -> 10.10.10.42"
-add server=dhcp-legacy mac-address=00:17:88:29:71:FF address=10.10.4.3 comment="Philips Hue Hub -> 10.10.40.3"
-add server=dhcp-legacy mac-address=00:1C:2B:2D:F1:19 address=10.10.4.4 comment="Hive Heating Hub -> 10.10.40.4"
 add server=dhcp-legacy mac-address=C8:2B:96:11:4D:60 address=10.10.4.6 comment="Shelly EM3 (1) -> 10.10.40.6"
 add server=dhcp-legacy mac-address=2C:BC:BB:A6:3C:FB address=10.10.4.7 comment="Shelly Pro 3EM -> 10.10.40.7"
 add server=dhcp-legacy mac-address=82:B5:4E:57:92:80 address=10.10.4.8 comment="Zigbee Coordinator (SLZB-06) -> 10.10.40.8"

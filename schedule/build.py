@@ -84,8 +84,6 @@ add(W, 30, 3, "wings", "Pelican Wings game server", "Proxmox (LXC)", "", "Static
 # ---- 40 IoT
 add(W, 40, 1, "ww-rb5009", "Gateway", "", "", "Gateway", "", "New")
 add(W, 40, 2, "frontporch-rpi", "Front Porch RPi", "Front Porch", "b8:27:eb:22:ab:06", "Static", "10.10.4.2", "Verify", "Schedule only")
-add(W, 40, 3, "hue", "Philips Hue Hub", "", "00:17:88:29:71:ff", old="10.10.4.3", notes="OPNsense reservation; 2024 schedule listed ATIOS Smartcore here")
-add(W, 40, 4, "hive", "Hive Heating Hub", "", "00:1c:2b:2d:f1:19", old="10.10.4.4", status="Verify", notes="OPNsense reservation; 2024 schedule listed EMS ESP here")
 add(W, 40, 5, "ha", "Home Assistant: IoT interface", "Proxmox (VM)", "", "Static", "", "New", "Second NIC of 10.10.20.5")
 add(W, 40, 6, "shelly-em3-1", "Shelly EM3 (1)", "Dylan", "c8:2b:96:11:4d:60", old="10.10.4.6")
 add(W, 40, 7, "shellypro3em", "Shelly Pro 3EM", "Workshop", "2c:bc:bb:a6:3c:fb", old="10.10.4.7")
@@ -97,8 +95,8 @@ add(W, 40, 13, "", "Kitchen - Google Nest Hub", "Kitchen", "1c:f2:9a:3e:72:36", 
 add(W, 40, 14, "", "Lounge - Google Nest Hub", "Lounge", "1c:f2:9a:43:98:91", old="10.10.4.14")
 add(W, 40, 15, "", "Study - Google Nest Mini", "Study", "d4:f5:47:a0:5f:3f", old="10.10.4.15")
 add(W, 40, 16, "", "Workshop - Google Nest Mini", "Workshop", "7c:d9:5c:1f:e6:2d", old="10.10.4.16")
-add(W, 40, 25, "atios", "ATIOS Smartcore", "Loft Cabinet", "d0:17:b7:01:39:54", "Static", "10.10.4.3", "Verify", "Moved: .3 is the Hue hub. UniFi saw this MAC on Wi-Fi at 10.10.4.3 on 14 Nov 2026, so it clashes with the Hue reservation today")
-add(W, 40, 26, "ems-esp", "EMS ESP (boiler)", "Kitchen", "28:05:a5:50:fc:5c", "Static", "10.10.4.4", "Verify", "Moved: .4 is the Hive hub. UniFi saw this MAC on Wi-Fi at 10.10.4.4 on 7 Dec 2026, so it clashes with the Hive reservation today")
+add(W, 40, 3, "atios", "ATIOS Smartcore", "Loft Cabinet", "d0:17:b7:01:39:54", "Static", "10.10.4.3", "Verify", "Static on device. MAC from the UniFi export (Wi-Fi)")
+add(W, 40, 4, "ems-esp", "EMS ESP (boiler)", "Kitchen", "28:05:a5:50:fc:5c", "Static", "10.10.4.4", "Verify", "Static on device. MAC from the UniFi export (Wi-Fi)")
 add(W, 40, 21, "E1EXD1XD3-E35122", "EV Charger", "", "52:88:35:e3:51:22", old="10.10.4.21", notes="OPNsense hands it DNS 1.1.1.1 and 8.8.8.8")
 add(W, 40, 22, "ENC28J38C9E4", "Doorbell Arduino", "Workshop", "42:55:5e:38:c9:e4", old="10.10.4.22")
 add(W, 40, 23, "westwick-doorbell", "Westwick Doorbell", "Workshop", "a0:b7:65:cc:94:d7", "Static", "10.10.4.23", "Keep", "Static on device: change on the device")
@@ -217,6 +215,8 @@ RETIRED = [
     ("Old UniFi TARDIS switch MAC", "10.10.0.2", "f0:9f:c2:06:32:fa", "TARDIS switch is now the CRS354"),
     ("Dante DHCP pool by MAC prefix", "10.10.8.101-254", "00:1d:c1", "Replaced by VLAN 80"),
     ("iVentoy PXE server", "10.10.1.9", "", "No longer exists; PXE boot options are not copied to the RB5009"),
+    ("Philips Hue Hub", "10.10.4.3", "00:17:88:29:71:ff", "Retired; OPNsense reservation not carried over"),
+    ("Hive Heating Hub", "10.10.4.4", "00:1c:2b:2d:f1:19", "Retired; OPNsense reservation not carried over"),
     ("Static IP Guests range", "10.10.3.101+", "", "Lewis and George move into Trusted"),
 ]
 
