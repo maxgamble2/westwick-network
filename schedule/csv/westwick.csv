@@ -60,7 +60,7 @@ Westwick,40,IoT,10.10.40.26,ems-esp,EMS ESP (boiler),Kitchen,,Static,10.10.4.4,V
 Westwick,40,IoT,10.10.40.21,E1EXD1XD3-E35122,EV Charger,,52:88:35:e3:51:22,Reservation,10.10.4.21,Keep,OPNsense hands it DNS 1.1.1.1 and 8.8.8.8
 Westwick,40,IoT,10.10.40.22,ENC28J38C9E4,Doorbell Arduino,Workshop,42:55:5e:38:c9:e4,Reservation,10.10.4.22,Keep,
 Westwick,40,IoT,10.10.40.23,westwick-doorbell,Westwick Doorbell,Workshop,a0:b7:65:cc:94:d7,Static,10.10.4.23,Keep,Static on device: change on the device
-Westwick,40,IoT,10.10.40.24,squeezelite-westwick,Westwick Hifi ESP32 (Squeezelite),TARDIS,8c:4f:00:60:13:57,Reservation,10.10.7.37,Keep,Moved from AV so it reaches Music Assistant on its own subnet
+Westwick,40,IoT,10.10.40.24,squeezelite-westwick,Westwick Hifi ESP32 (Squeezelite),TARDIS,8c:4f:00:60:13:57,Reservation,,Keep,Moved from AV so it reaches Music Assistant on its own subnet. Not reserved in OPNsense; 2024 schedule had 10.10.7.37
 Westwick,40,IoT,10.10.40.31,maxim-fan,Maxim - Ceiling Fan Sonoff,Maxim's Room,d8:f1:5b:8d:9d:93,Reservation,10.10.4.31,Keep,
 Westwick,40,IoT,10.10.40.32,maxim-shelf,Maxim - Shelf Lights Sonoff,Maxim's Room,80:7d:3a:68:7c:40,Reservation,10.10.4.32,Keep,
 Westwick,40,IoT,10.10.40.33,maxim-dashboard,Maxim - Dashboard,Maxim's Room,44:1b:f6:c0:09:2c,Reservation,10.10.4.33,Keep,
@@ -89,9 +89,9 @@ Westwick,50,VoIP,10.10.50.4,W70B,Yealink W70B DECT base,Study,24:9a:d8:51:df:61,
 Westwick,50,VoIP,10.10.50.11,,Maxim - Desk Phone,Maxim's Room,80:5e:c0:26:34:2c,Reservation,10.10.5.11,Keep,
 Westwick,50,VoIP,10.10.50.12,SIP-T41P,Workshop - Bench Phone (Yealink T41P),Workshop,00:15:65:b0:10:e6,Reservation,10.10.5.12,Keep,
 Westwick,60,Cameras,10.10.60.1,ww-rb5009,Gateway,,,Gateway,,New,No internet for this VLAN
-Westwick,60,Cameras,10.10.60.2,axis-frontdoor,Spare Axis camera (old front door),,ac:cc:8e:c5:a3:ca,Reservation,10.10.6.2,Spare,Retired from front door; may be reused
+Westwick,60,Cameras,10.10.60.2,axis-frontdoor,Spare Axis camera (old front door),,ac:cc:8e:c5:a3:ca,Reservation,,Spare,Retired from front door; may be reused. Not reserved in OPNsense; 2024 schedule had 10.10.6.2
 Westwick,60,Cameras,10.10.60.3,axis-backgarden,Back Garden Camera,Back Garden,00:40:8c:c3:03:90,Reservation,10.10.6.3,Keep,
-Westwick,60,Cameras,10.10.60.11,,Front Door Camera (replacement),Front Door,,Reservation,10.10.6.11,Verify,MAC from ARP export
+Westwick,60,Cameras,10.10.60.11,,Front Door Camera (replacement),Front Door,,Reservation,,Verify,MAC from ARP export. Not reserved in OPNsense; 2024 schedule had 10.10.6.11
 Westwick,70,AV,10.10.70.1,ww-rb5009,Gateway,,,Gateway,,New,
 Westwick,70,AV,10.10.70.2,,BSS BLU-326DA (control),TARDIS,,Static,10.10.7.2,Keep,Static on device
 Westwick,70,AV,10.10.70.3,,Crestron RMC4,TARDIS,00:10:7f:83:22:9e,Static,10.10.7.3,Keep,HA reaches it on CIP TCP 41794. Program holds BLU/Extron IPs: update when readdressing

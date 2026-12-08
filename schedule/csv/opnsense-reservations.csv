@@ -1,0 +1,65 @@
+MAC address,Old IP,Hostname,Description
+68:b5:99:3f:db:48,10.10.2.1,,HP Colour Laserjet
+10:9c:70:0d:43:d5,10.10.2.3,PrusaMINI,Prusa Mini
+04:42:1a:eb:6e:95,10.10.3.1,MAXIM-JONNY,MAXIM-JONNY
+1c:87:2c:46:e2:92,10.10.3.2,MAXIM-GEOFF,MAXIM-GEOFF
+9c:bf:0d:00:41:23,10.10.3.3,MAXIM-PHOENIX,MAXIM-PHOENIX
+9c:b6:d0:f2:7d:6b,10.10.3.4,MAXIM-XPS,MAXIM-XPS
+a8:20:66:1e:00:5d,10.10.3.5,MAXIM-MAC-MINI,
+74:d0:2b:9e:71:38,10.10.3.11,STUDIO-PC,STUDIO-PC
+78:2b:cb:a5:54:f5,10.10.3.12,WORKSHOP-PC,WORKSHOP-PC
+18:66:da:3c:4c:b7,10.10.3.13,LOUNGE-PC,LOUNGE-PC
+c0:3c:59:00:58:f7,10.10.3.14,MICHAEL-LENOVO,Michael Lenovo
+f4:81:c4:a3:14:80,10.10.3.15,Corinas-iPad,Corina's iPad
+60:a4:4c:cf:4b:84,10.10.3.101,LEWIS-DESKTOP,Lewis' Desktop
+78:24:af:9a:4c:a5,10.10.3.102,GEORGE-DESKTOP,George's Desktop
+00:17:88:29:71:ff,10.10.4.3,,Philips Hue Hub
+00:1c:2b:2d:f1:19,10.10.4.4,,Hive Heating Hub
+c8:2b:96:11:4d:60,10.10.4.6,,Shelly EM3 (1)
+2c:bc:bb:a6:3c:fb,10.10.4.7,shellypro3em-2cbcbba63cf8,Shelly Pro 3EM
+82:b5:4e:57:92:80,10.10.4.8,SLZB-06,Zigbee Coordinator (SLZB-06)
+1c:f2:9a:44:47:68,10.10.4.11,,Master Bedroom - Google Nest Hub
+d8:eb:46:89:9e:c4,10.10.4.12,,Maxim - Google Nest Hub
+1c:f2:9a:3e:72:36,10.10.4.13,,Kitchen - Google Nest Hub
+1c:f2:9a:43:98:91,10.10.4.14,,Lounge - Google Nest Hub
+d4:f5:47:a0:5f:3f,10.10.4.15,,Study - Google Nest Mini
+7c:d9:5c:1f:e6:2d,10.10.4.16,,Workshop - Google Nest Mini
+52:88:35:e3:51:22,10.10.4.21,E1EXD1XD3-E35122,EV Charger
+42:55:5e:38:c9:e4,10.10.4.22,ENC28J38C9E4,Doorbell Arduino
+d8:f1:5b:8d:9d:93,10.10.4.31,maxim-fan,Maxim - Ceiling Fan Sonoff
+80:7d:3a:68:7c:40,10.10.4.32,maxim-shelf,Maxim - Shelf Lights Sonoff
+44:1b:f6:c0:09:2c,10.10.4.33,maxim-dashboard,Maxim - Dashboard
+14:c1:9f:d7:6d:f8,10.10.4.34,airdot-d76df8,Maxim - Climate
+20:f8:3b:09:75:01,10.10.4.35,maxim_voice,Maxim - Voice
+78:42:1c:6b:7c:44,10.10.4.41,LOUNGE-LED,Lounge - Telegraph LEDs
+c4:de:e2:b2:d4:ff,10.10.4.42,LOUNGE-TV,Lounge - TV LEDs
+08:b6:1f:ce:bd:f8,10.10.4.43,,Lounge - Shelly Plus HT
+80:f1:b2:86:7e:7f,10.10.4.44,e1-pro-multi-sense-867e7c,Lounge - Presence
+94:b9:7e:c0:72:bf,10.10.4.51,,Studio - Shelly Pro 4
+bc:dd:c2:77:4f:f5,10.10.4.52,,Workbench - Shelly 2.5
+dc:4f:22:c6:9a:61,10.10.4.61,frontdoor,Front Door Switch
+08:b6:1f:cb:6f:1c,10.10.4.71,shellyplusht-08b61fcb6f1c,South Porch - Shelly Plus HT
+c8:c9:a3:70:50:67,10.10.4.81,KITCHEN-EM3,Shelly EM3 - Cooker / Oven
+48:26:4c:bc:c6:46,10.10.4.82,bosch-washer-416080557892009963,Washing Machine
+30:83:98:a9:f0:98,10.10.4.83,kitchen-button,Kitchen - Button
+f0:f5:bd:76:fb:00,10.10.4.84,kitchen-water-monitor,Kitchen - Water Monitor
+d4:8c:49:ef:60:18,10.10.4.85,kitchen-dashboard,Kitchen - Dashboard
+24:9a:d8:51:df:61,10.10.5.3,W70B,DECT Hub
+80:5e:c0:26:34:2c,10.10.5.11,,Maxim - Desk Phone
+00:15:65:b0:10:e6,10.10.5.12,SIP-T41P,Workshop - Bench Phone
+00:40:8c:c3:03:90,10.10.6.3,,Back Garden Camera
+00:05:a6:13:ee:83,10.10.7.11,,Extron HDMI Matrix
+00:10:7f:82:39:25,10.10.7.19,TSS-752-Maxim,TSS-752-Maxim
+00:10:7f:94:0c:df,10.10.7.20,TSS-752-Lounge,Crestron TSS-752 Lounge
+54:60:09:f6:72:2a,10.10.7.28,,Maxim - Chromecast Audio
+54:60:09:e5:0d:a2,10.10.7.29,,Bathroom - Chromecast Audio
+54:60:09:ed:d7:9a,10.10.7.30,,Kitchen - Chromecast Audio
+54:60:09:e1:fb:92,10.10.7.31,,Everywhere - Chromecast Audio
+48:b0:2d:05:5f:0d,10.10.7.32,,Nvidia Shield TV
+00:18:dd:24:20:d7,10.10.7.33,,HD Homerun
+38:86:f7:50:9f:58,10.10.7.34,,Master Bedroom - Google TV
+00:0f:d4:01:e1:cc,10.10.8.1,,BLU 326-DA Dante
+00:1d:c1:10:34:8a,10.10.8.2,,Maxim Lynx Aurora
+00:1d:c1:50:a6:54,10.10.8.3,,Headphone AVIO
+00:1d:c1:80:ac:cc,10.10.8.4,,OpenHAB Interface
+00:1d:c1:52:34:c8,10.10.8.5,,Studio AVIO

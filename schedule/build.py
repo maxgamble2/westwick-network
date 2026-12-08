@@ -103,7 +103,7 @@ add(W, 40, 26, "ems-esp", "EMS ESP (boiler)", "Kitchen", "", "Static", "10.10.4.
 add(W, 40, 21, "E1EXD1XD3-E35122", "EV Charger", "", "52:88:35:e3:51:22", old="10.10.4.21", notes="OPNsense hands it DNS 1.1.1.1 and 8.8.8.8")
 add(W, 40, 22, "ENC28J38C9E4", "Doorbell Arduino", "Workshop", "42:55:5e:38:c9:e4", old="10.10.4.22")
 add(W, 40, 23, "westwick-doorbell", "Westwick Doorbell", "Workshop", "a0:b7:65:cc:94:d7", "Static", "10.10.4.23", "Keep", "Static on device: change on the device")
-add(W, 40, 24, "squeezelite-westwick", "Westwick Hifi ESP32 (Squeezelite)", "TARDIS", "8c:4f:00:60:13:57", old="10.10.7.37", notes="Moved from AV so it reaches Music Assistant on its own subnet")
+add(W, 40, 24, "squeezelite-westwick", "Westwick Hifi ESP32 (Squeezelite)", "TARDIS", "8c:4f:00:60:13:57", old="", notes="Moved from AV so it reaches Music Assistant on its own subnet. Not reserved in OPNsense; 2024 schedule had 10.10.7.37")
 add(W, 40, 31, "maxim-fan", "Maxim - Ceiling Fan Sonoff", "Maxim's Room", "d8:f1:5b:8d:9d:93", old="10.10.4.31")
 add(W, 40, 32, "maxim-shelf", "Maxim - Shelf Lights Sonoff", "Maxim's Room", "80:7d:3a:68:7c:40", old="10.10.4.32")
 add(W, 40, 33, "maxim-dashboard", "Maxim - Dashboard", "Maxim's Room", "44:1b:f6:c0:09:2c", old="10.10.4.33")
@@ -136,9 +136,9 @@ add(W, 50, 12, "SIP-T41P", "Workshop - Bench Phone (Yealink T41P)", "Workshop", 
 
 # ---- 60 Cameras
 add(W, 60, 1, "ww-rb5009", "Gateway", "", "", "Gateway", "", "New", "No internet for this VLAN")
-add(W, 60, 2, "axis-frontdoor", "Spare Axis camera (old front door)", "", "ac:cc:8e:c5:a3:ca", old="10.10.6.2", status="Spare", notes="Retired from front door; may be reused")
+add(W, 60, 2, "axis-frontdoor", "Spare Axis camera (old front door)", "", "ac:cc:8e:c5:a3:ca", old="", status="Spare", notes="Retired from front door; may be reused. Not reserved in OPNsense; 2024 schedule had 10.10.6.2")
 add(W, 60, 3, "axis-backgarden", "Back Garden Camera", "Back Garden", "00:40:8c:c3:03:90", old="10.10.6.3")
-add(W, 60, 11, "", "Front Door Camera (replacement)", "Front Door", "", old="10.10.6.11", status="Verify", notes="MAC from ARP export")
+add(W, 60, 11, "", "Front Door Camera (replacement)", "Front Door", "", old="", status="Verify", notes="MAC from ARP export. Not reserved in OPNsense; 2024 schedule had 10.10.6.11")
 
 # ---- 70 AV
 add(W, 70, 1, "ww-rb5009", "Gateway", "", "", "Gateway", "", "New")
