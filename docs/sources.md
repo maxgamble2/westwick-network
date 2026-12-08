@@ -11,3 +11,6 @@
 - Dante on MikroTik switches with QoS from RouterOS 7.15: forum.mikrotik.com thread "Danteswitch".
 - UniFi Pro AV guidance for Dante (IGMP snooping, querier, QoS on trunks): help.ui.com article 18125733726615.
 - Supermicro X11SDV-4C-TP8F manual (LAN7/LAN8 are 10G SFP+): project document.
+- RouterOS 7.24.7 as the current long-term release: forum.mikrotik.com, "7.24.7 [long-term] is released!" (thread 274639).
+- RB5009 default L2 MTU of 1596 from 7.21.4: forum.mikrotik.com, "v7.21.4 [long-term] is released!" (thread 270024).
+- PPPoE MTU and MRU above 1492: RFC 4638 (rfc-editor.org/rfc/rfc4638).

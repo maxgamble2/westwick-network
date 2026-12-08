@@ -2,7 +2,7 @@
 
 Network design and documentation for the Westwick (main) and Poppycott sites, with room for a third. The documentation is produced in the Teapot Media house style, matching the Clovelly project (github.com/maxgamble2/clovelly-network). This file is the working context for Claude Code: decisions so far, current state, and what is still open.
 
-Status as of 8 December 2026: design agreed, nothing configured yet. Westwick still runs OPNsense on a flat 10.10.0.0/16. Next step is drafting the RouterOS configs.
+Status as of 8 December 2026: design agreed, cutover plan written, RB5009 config drafted (untested). Westwick still runs OPNsense on a flat 10.10.0.0/16. Next: CRS354 config, then hAP ax S, then the RB5009 bench build.
 
 ## Repository layout
 
@@ -15,7 +15,10 @@ Status as of 8 December 2026: design agreed, nothing configured yet. Westwick st
 | `schedule/to_xlsx.py` | Builds `schedule/ip-schedule.xlsx` (git-ignored) for import into the Sheet. |
 | `schedule/binder.py` + `binder_template.html` | Build `site/index.html` from the CSVs. Firewall policy, uplinks, cutover steps and design notes live in `binder.py`. |
 | `site/index.html` | The "Westwick and Poppycott Network" documentation page. Self-contained, logo embedded. |
-| `config/` | RouterOS configs and exports for the RB5009, CRS354 and hAP ax S (to be written). |
+| `config/rb5009.rsc` | Draft RB5009 config in numbered sections, Phase A state (VLAN 10, its DHCP and PPPoE disabled until the swap; section 18 is the swap, 19 is Phase C). |
+| `docs/rb5009-config-explained.md` | Section-by-section explanation of `config/rb5009.rsc` (section numbers match). Keep both in step. |
+| `config/generated/` | Lease scripts from `schedule/leases.py`: `leases-legacy.rsc` (56, on `dhcp-vlan10`), `leases-westwick.rsc` (46, VLANs 40 to 80), `leases-trusted-moves.rsc` (12). |
+| `config/exports/` | Exports of live devices (CRS354 as of 24 November 2026). |
 | `docs/cutover-plan.md` | Phases A, B and C: interim VLAN 10, address lists, per-group steps, tests and rollback. |
 | `docs/history.md` | How the design evolved and why. |
 | `docs/sources.md` | External sources used. |
@@ -72,6 +75,8 @@ Dropped: 5G transit (no 5G backup), the cloud relay (not now), the third site (n
 
 - WireGuard routed, not bridged. Poppycott routes 10.0.0.0/8 into the tunnel. Site-to-site 10.0.255.1/30 and .2; roaming 10.10.250.0/24 (user's phone .2, laptop .3, Trusted plus Management access). Westwick listens on UDP 51820 at the static IP.
 - Tunnel MTU 1432 (1412 over IPv6) with MSS clamping, because Poppycott's PPPoE leaves 1492. Queue VLAN 50 first on Poppycott's 20 Mbps upload.
+- RB5009 runs the latest RouterOS long-term release (7.24.7 as of December 2026).
+- PPPoE set for best performance: ether1 MTU 1508, PPPoE max-mtu and max-mru 1500 (RFC 4638). Trooli does not state support; if it negotiates 1492 that still works, with MSS clamping either way. FastTrack on, no WAN queues.
 - RB5009 at Westwick (hardware, not CHR), WAN on ether1 2.5GbE, 10G DAC from sfp-sfpplus1 to the CRS354. CPU frequency fixed at 1400 MHz. PPPoE is single-core on RouterOS, so 10G on PPPoE would need CHR on dedicated x86; Trooli has no 10G tier, so this is hypothetical.
 - CRS354 stays layer 2: bridge VLAN filtering, ingress filtering, access ports admit untagged only, unused ports in a dead VLAN, management on VLAN 99 only.
 - IPv6 disabled on both routers (`/ipv6/settings/set disable-ipv6=yes`). Revisit later with a static /56 and the VLAN ID as subnet ID.
@@ -105,5 +110,6 @@ CRS354 today (`config/exports/crs354-2026-11-24.rsc`, RouterOS 7.21.3, identity 
 - [ ] Test whether Trooli allows port 25 before reviving Stalwart (its NAT rule has no WAN pass rule today).
 - [ ] Choose the DNS resolver and ad blocker.
 - [ ] Frame casting over SSDP.
-- [ ] Draft configs: RB5009, CRS354, hAP ax S.
+- [ ] Draft configs: CRS354, hAP ax S (RB5009 drafted).
+- [ ] Bench-test the RB5009: proxy ARP across VLANs, the negotiated PPPoE MTU, and the VERIFY items in `config/rb5009.rsc` (CPU frequency value, `dns-none`, CrowdSec list name, PBX SIP port, Home Assistant ports from IoT).
 - [ ] Later: IPv6, cloud relay, third site, AoIP secondary (VLAN 81), Suricata, US-8 replacement, attic switch.

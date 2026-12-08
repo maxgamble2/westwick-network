@@ -1,0 +1,141 @@
+# RB5009 config explained
+
+Section numbers match `config/rb5009.rsc`. The file builds the Phase A state described in `docs/cutover-plan.md`: everything in place beside OPNsense, with VLAN 10, its DHCP server and PPPoE switched off until the swap.
+
+Target: RouterOS 7.24.7 long-term or later. The CRS354 runs 7.21.3 today.
+
+## 1. Identity, clock, IPv6, CPU
+
+Identity `ww-rb5009`, London time, IPv6 off (revisited later with a static /56). The CPU is fixed at 1400 MHz because RouterOS runs PPPoE on a single core, so PPPoE throughput depends on that one core's clock. VERIFY the `cpu-frequency` value the RB5009 accepts on 7.24.
+
+## 2. Interfaces
+
+- ether1 is the WAN, with OPNsense's spoofed MAC (D4:92:5E:9F:11:31) so Trooli sees the same device.
+- ether1's MTU is 1508, so PPPoE can carry 1500-byte packets (section 5). The RB5009's default L2 MTU is 1596, which leaves room.
+- sfp-sfpplus1 is the only trunk, to CRS354 sfp-sfpplus2.
+- ether8 is a local admin port on VLAN 99. ether2 to ether7 are disabled.
+- There is one VLAN interface per VLAN, named by ID (`vlan10` to `vlan99`).
+- Interface lists:
+  - `WAN` holds ether1 and `pppoe-trooli`.
+  - `LAN` holds every routed VLAN. AoIP is left out on purpose, so no rule that names `LAN` can ever reach it.
+  - `MGMT` limits MAC Winbox and neighbour discovery. It includes VLAN 10 until Phase C, because you manage everything from Trusted today.
+
+## 3. Bridge ports and VLANs
+
+The bridge carries every VLAN tagged on sfp-sfpplus1 and VLAN 99 untagged on ether8. VLAN filtering stays off until section 16 so a MAC Winbox session survives the build.
+
+## 4. Addresses
+
+Every VLAN gets .1. VLAN 10 is the exception: it gets 10.10.0.1/16, the address every device on the old flat network already uses as its gateway. It is disabled until the swap, so the RB5009 can be cabled beside OPNsense without both answering.
+
+`send-redirects=no` stops the router telling VLAN 10 devices to talk to each other directly when it forwards between two addresses on the same VLAN.
+
+## 5. PPPoE WAN
+
+For best performance the session asks for a full 1500-byte MTU and MRU instead of PPPoE's usual 1492. This is the RFC 4638 mechanism. The PPPoE header is 8 bytes, so the Ethernet frame on ether1 is 1508 bytes; section 2 allows for that.
+
+Trooli does not state whether it supports this. If it does not, the session comes up at 1492, which still works: section 14 clamps TCP to fit either way. Check after connecting with `/interface pppoe-client monitor pppoe-trooli`, and with `/ping 1.1.1.1 size=1500 do-not-fragment`, which only succeeds at 1500.
+
+Other choices:
+- The default route comes from PPPoE, and peer DNS is ignored.
+- The login is never in the file: set it from the password vault.
+- FastTrack (section 12) carries established connections past the firewall, which matters most for PPPoE throughput on one core.
+- There are no queues on the WAN, so FastTrack applies to all of it.
+
+## 6. DNS and NTP
+
+The router answers DNS for the new VLANs and forwards to AdGuard (`svc-adguard`). VLAN 10 clients are handed 10.10.1.1 directly until AdGuard moves in step B2, exactly as OPNsense does now. The mDNS repeater links VLANs 10 and 70 only, for casting to the Shield. The router is the NTP server for every VLAN, as OPNsense was (10.10.0.1).
+
+## 7. Address lists
+
+Each `svc-*` list holds one service's current address, with its new address in the comment. Every firewall rule that names a service uses its list, so a Phase B move is a single list edit. `admin` holds the two PCs allowed into Management, at their old addresses until step B1. `aa-sip` holds A&A's SIP ranges. `wan-ip` holds the static Trooli address and is added once PPPoE is up; port forwards match it, so the same rules serve the internet and NAT reflection.
+
+## 8. DHCP
+
+| Server | Pool | Notes |
+| --- | --- | --- |
+| `dhcp-vlan10` | 10.10.10.101 to .200 | Network 10.10.0.0/16, gateway 10.10.0.1, DNS 10.10.1.1. Carries the 56 current reservations. Disabled until the swap; 10-minute leases at first |
+| 40, 50, 60, 70 | .101 to .200 | Router as gateway, DNS and NTP |
+| `dhcp-vlan80` | .101 to .200 | No gateway, no DNS: AoIP devices get an address and nothing else |
+| `dhcp-vlan98` | .101 to .200 | 4-hour leases for guests |
+
+Services, DMZ and Management have no DHCP server; their devices are static. Reservations are generated from the IP schedule (`schedule/leases.py`) and imported, never typed by hand. VERIFY `dns-none=yes` on 7.24.
+
+## 9. WireGuard
+
+One interface, `wg0`, on UDP 51820 carries the Poppycott tunnel (10.0.255.1/30) and the roaming peers (10.10.250.0/24). MTU 1432 fits inside Poppycott's 1492-byte PPPoE. Peers go in by hand with their public keys; private keys never leave their devices.
+
+Roaming addresses sit inside 10.10.0.0/16, so during the interim a VLAN 10 device replies to your phone through proxy ARP on `vlan10`, like any other moved address.
+
+## 10. Firewall raw
+
+CrowdSec bans are dropped before connection tracking, so banned addresses cost the router as little as possible. VERIFY the address-list name `cs-routeros-bouncer` writes to.
+
+## 11. Firewall input
+
+The router accepts:
+- WireGuard from the internet
+- DNS, DHCP and NTP from the LAN VLANs and the tunnel
+- SSH and Winbox from Management, the roaming peers and, until Phase C, VLAN 10
+- the API over TLS from the monitoring host
+
+AoIP may only send DHCP requests. Everything else is dropped.
+
+## 12. Firewall forward
+
+Rules are grouped by source. FastTrack, established and related come first; AoIP is dropped in both directions before any accept rule can match it.
+
+- **12a, interim:** VLAN 10 (the old network and Trusted) reaches everything, as the flat network does today. Home Assistant, Plex and the UniFi app may reach devices that have not moved yet. Every rule here starts with `INTERIM` and is removed in Phase C.
+- **12b, Trusted:** internet, Services, PBX web, printers and casting to the Shield. The admin PCs also reach Management at both sites. These rules are shadowed by 12a until Phase C, so they are already tested by the time they matter.
+- **12c, roaming:** your phone and laptop act as Trusted plus Management, at both sites.
+- **12d, Poppycott:**
+  - Poppycott Trusted reaches Services, Home Assistant, Plex and the PBX web interface.
+  - Poppycott VoIP reaches the PBX for SIP and RTP. VERIFY the PBX's SIP port (5060 assumed).
+  - Monitoring reaches Poppycott Management.
+- **12e, Services:** internet; Home Assistant to the Crestron on CIP (TCP 41794); Plex to the HDHomeRun; Frigate to cameras on RTSP and HTTP; monitoring to Management.
+- **12f, DMZ:** internet only. Each published backend gets its own rule as it moves.
+- **12g, IoT:** internet, and Home Assistant on MQTT (1883), Slimproto (3483), the Music Assistant stream (8097) and HA itself (8123). VERIFY these against your Home Assistant setup.
+- **12h to 12j:** VoIP to the internet and the PBX; AV to the internet and Plex; Guest and Management to the internet only.
+- **Cameras:** no rule at all, so cameras have no internet access and reach nothing else.
+
+## 13. NAT
+
+- **Masquerade:** for the internet, plus a second masquerade for reflected connections so replies come back through the router. Reflection stays until split DNS is in place.
+- **Port forwards:** the ones OPNsense has today, to today's addresses; each comment names its Phase B target.
+- **A&A forward:** only accepted from the `aa-sip` ranges, and only from the internet.
+- **Dropped:** Parsec, NoMachine, OpenVPN and Stalwart SMTP are not carried over.
+
+## 14. MSS clamping
+
+Clamps TCP to fit the PPPoE and WireGuard MTUs, so connections never depend on ICMP "too big" messages reaching the sender.
+
+## 15. Bridge settings
+
+The bridge only carries VLANs up to the router, so it does not run bridged traffic through the IP firewall.
+
+## 16. Turn on VLAN filtering
+
+After this the router only accepts tagged frames on the bridge, apart from ether8's VLAN 99. Reconnect at 10.10.99.1.
+
+## 17. Hardening
+
+- Services: only SSH and Winbox, from Management, roaming and (until Phase C) the old network. The API over TLS is off until its certificate exists.
+- MAC Winbox and neighbour discovery: Management only.
+- Off: bandwidth server, proxy, SOCKS, UPnP and cloud DDNS.
+- Users: a named admin and a read-only `mktxp` user. Passwords are in the password vault.
+
+## 18. Phase A swap
+
+Commands to run in the window, in order, after OPNsense's LAN and DHCP are off:
+1. Enable the VLAN 10 address, proxy ARP, `dhcp-vlan10` and PPPoE.
+2. Check the negotiated MTU, then add `wan-ip`.
+
+The full checklist is in `docs/cutover-plan.md`.
+
+## 19. Phase C
+
+Commands to remove the old network in one session:
+- Add 10.10.10.1/24.
+- Narrow the DHCP network to Trusted.
+- Remove the /16, proxy ARP, legacy leases and every `INTERIM` rule.
+- Limit management to VLAN 99 and the roaming peers.
