@@ -30,15 +30,15 @@ def seed(csvname):
 
 WW_BLOCKS = {
     10: [[1, 10, "Network"], [11, 20, "Maxim's Room"], [21, 30, "Studio, Workshop, Lounge"], [31, 40, "Family devices"], [41, 50, "Guests' desktops"], [51, 99, "Unassigned"]],
-    20: [[1, 9, "Core services"], [10, 19, "Hosts and applications"], [20, 99, "Unassigned"]],
-    30: [[1, 9, "Internet-facing"], [10, 99, "Unassigned"]],
+    20: [[1, 10, "Core services"], [11, 20, "Hosts and applications"], [21, 99, "Unassigned"]],
+    30: [[1, 10, "Internet-facing"], [11, 99, "Unassigned"]],
     40: [[1, 10, "Hubs and coordinators"], [11, 20, "Google Nest"], [21, 30, "General"], [31, 40, "Maxim's Room"], [41, 50, "Lounge"], [51, 60, "Studio and Workshop"], [61, 70, "Front Porch"], [71, 80, "South Porch"], [81, 90, "Kitchen"], [91, 99, "Printers"]],
     50: [[1, 10, "PBX and infrastructure"], [11, 99, "Handsets"]],
     60: [[1, 99, "Cameras"]],
-    70: [[1, 9, "Processors"], [10, 18, "Gateways and matrix"], [19, 29, "Touch panels"], [30, 99, "Sources and displays"]],
+    70: [[1, 10, "Processors and gateways"], [11, 30, "Matrix and touch panels"], [31, 99, "Sources and displays"]],
     80: [[1, 20, "Dante and AES67 devices"], [21, 30, "PC network cards (DVS / AES67)"], [31, 99, "Unassigned"]],
-    98: [[1, 9, "Network"], [10, 99, "Guest pool starts at .10"]],
-    99: [[1, 9, "Network"], [10, 19, "Servers and power"], [20, 29, "Management applications"], [30, 99, "Unassigned"]],
+    98: [[1, 10, "Network"], [11, 99, "Unassigned"]],
+    99: [[1, 10, "Network"], [11, 20, "Servers and power"], [21, 30, "Management applications"], [31, 99, "Unassigned"]],
 }
 PC_BLOCKS = {v: [[1, 10, "Network"], [11, 99, "Devices"]] for v in [10, 40, 50, 60, 70, 98, 99]}
 sites = {
@@ -68,10 +68,10 @@ devs = [
     ["Westwick", "Maxim switch", "MikroTik CSS610-8P-2S+", "10.10.99.4", "Maxim's Room"],
     ["Westwick", "Access point", "UniFi U6 Pro", "10.10.99.5", "Lounge"],
     ["Westwick", "Attic switch, planned", "MikroTik CRS, model TBC", "10.10.99.6", "Attic"],
-    ["Westwick", "Hypervisor", "Supermicro X11SDV-4C-TP8F, Proxmox, name TBC", "10.10.99.10 (IPMI .11)", "TARDIS"],
-    ["Westwick", "Backup host", "BeepBoop (old Proxmox)", "10.10.99.12", "TARDIS"],
-    ["Westwick", "UPS and PDU", "UPS network card, Dell PDU", "10.10.99.13 to .14", "TARDIS"],
-    ["Westwick", "UniFi Network application", "VM or LXC", "10.10.99.20", "Proxmox"],
+    ["Westwick", "Hypervisor", "Supermicro X11SDV-4C-TP8F, Proxmox, name TBC", "10.10.99.11 (IPMI .12)", "TARDIS"],
+    ["Westwick", "Backup host", "BeepBoop (old Proxmox)", "10.10.99.13", "TARDIS"],
+    ["Westwick", "UPS and PDU", "UPS network card, Dell PDU", "10.10.99.14 to .15", "TARDIS"],
+    ["Westwick", "UniFi Network application", "VM or LXC", "10.10.99.21", "Proxmox"],
     ["Westwick", "PBX", "FreePBX", "10.10.50.2", "Proxmox"],
     ["Westwick", "Home Assistant", "VM, two interfaces", "10.10.20.5 and 10.10.40.5", "Proxmox"],
     ["Westwick", "Old router", "OPNsense, standby until cutover is proven", "Off the network", "TARDIS"],
@@ -146,7 +146,7 @@ NOTES = """
 <h2>Design summary</h2>
 <p>Each site has its own /16 with the VLAN ID as the third octet, and the same VLAN IDs at every site. A MikroTik RB5009 replaces OPNsense at Westwick and acts as the WireGuard hub; the hAP ax S at Poppycott is a spoke. The tunnel is routed, not bridged, so only traffic the firewall allows crosses it, and casting and other multicast discovery stay inside each house.</p>
 <h2>VLANs</h2>
-<ul><li>Gateway .1, reservations .2 to .99 in the blocks shown in the IP sheets, DHCP pool .100 to .249. Guest's pool starts at .10.</li>
+<ul><li>Gateway .1, reservations .2 to .99 in the blocks shown in the IP sheets, DHCP pool .101 to .200. Blocks always start on a 1.</li>
 <li>Devices keep their old last octet where possible: 10.10.4.31 becomes 10.10.40.31. Anything that was at .1 moved, because .1 is now the gateway.</li>
 <li>Management (99) holds the network gear, hypervisors, IPMI, UPS, PDU and the UniFi application. It is reachable from admin devices and the roaming WireGuard peers only.</li>
 <li>The DMZ (30) holds the public Docker host (Caddy, Authentik, Shlink, Pelican Panel, Stalwart) and Pelican Wings. If either is compromised it reaches only the backends it proxies and CrowdSec.</li>

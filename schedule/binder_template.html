@@ -153,8 +153,8 @@ code{font-family:'Roboto Mono',monospace;font-size:13px;background:var(--row);pa
 <g><rect x="205" y="150" width="210" height="72" rx="10" fill="var(--hex)" fill-opacity=".13" stroke="var(--hex)" stroke-width="2"/><text class="t" x="310" y="176" text-anchor="middle" font-weight="500" font-size="14">MikroTik RB5009</text><text class="t" x="310" y="194" text-anchor="middle" font-size="12">10.10.99.1 · firewall · WG hub</text><text class="q" x="310" y="211" text-anchor="middle" font-size="11.5">DHCP · DNS · mDNS 10↔70</text></g>
 <g><rect class="b" x="205" y="290" width="210" height="72" rx="10"/><text class="t" x="310" y="316" text-anchor="middle" font-weight="500" font-size="13">MikroTik CRS354 · TARDIS</text><text class="q" x="310" y="334" text-anchor="middle" font-size="11.5">10.10.99.2 · layer 2 only</text><text class="q" x="310" y="350" text-anchor="middle" font-size="11.5">IGMP querier for VLAN 80</text></g>
 <g><rect class="b" x="20" y="161" width="164" height="50" rx="10"/><text class="t" x="102" y="182" text-anchor="middle" font-weight="500" font-size="13">Roaming WireGuard</text><text class="q" x="102" y="199" text-anchor="middle" font-size="11.5">10.10.250.0/24</text></g>
-<g><rect class="b" x="20" y="230" width="164" height="50" rx="10"/><text class="t" x="102" y="251" text-anchor="middle" font-weight="500" font-size="13">New Proxmox host</text><text class="q" x="102" y="268" text-anchor="middle" font-size="11.5">10.10.99.10 · SFP+ 10G</text></g>
-<g><rect class="b" x="20" y="301" width="164" height="50" rx="10"/><text class="t" x="102" y="322" text-anchor="middle" font-weight="500" font-size="13">BeepBoop · backups</text><text class="q" x="102" y="339" text-anchor="middle" font-size="11.5">10.10.99.12 · SFP+</text></g>
+<g><rect class="b" x="20" y="230" width="164" height="50" rx="10"/><text class="t" x="102" y="251" text-anchor="middle" font-weight="500" font-size="13">New Proxmox host</text><text class="q" x="102" y="268" text-anchor="middle" font-size="11.5">10.10.99.11 · SFP+ 10G</text></g>
+<g><rect class="b" x="20" y="301" width="164" height="50" rx="10"/><text class="t" x="102" y="322" text-anchor="middle" font-weight="500" font-size="13">BeepBoop · backups</text><text class="q" x="102" y="339" text-anchor="middle" font-size="11.5">10.10.99.13 · SFP+</text></g>
 <g><rect class="b" x="20" y="372" width="164" height="50" rx="10"/><text class="t" x="102" y="393" text-anchor="middle" font-weight="500" font-size="13">U6 Pro · Lounge</text><text class="q" x="102" y="410" text-anchor="middle" font-size="11.5">10.10.99.5 · PoE</text></g>
 <g><rect class="b" x="436" y="230" width="168" height="50" rx="10"/><text class="t" x="520" y="251" text-anchor="middle" font-weight="500" font-size="13">CSS610 · Maxim's Room</text><text class="q" x="520" y="268" text-anchor="middle" font-size="11.5">10.10.99.4 · SFP+ 10G</text></g>
 <g><rect class="b" x="436" y="372" width="168" height="54" rx="10"/><text class="t" x="520" y="393" text-anchor="middle" font-weight="500" font-size="13">US-8 · Studio</text><text class="q" x="520" y="410" text-anchor="middle" font-size="11.5">10.10.99.3 · 1G copper</text></g>
@@ -190,7 +190,7 @@ code{font-family:'Roboto Mono',monospace;font-size:13px;background:var(--row);pa
 <div class="vhead" id="vh-ww"></div>
 <div class="bar"><button data-copy="ww">Copy as CSV</button><button data-reset="ww">Reset sheet</button><button data-free="ww" aria-pressed="false">Show free addresses</button></div>
 <div class="scroll"><table class="ipt"><thead><tr><th>IP</th><th>Description</th><th>Location</th><th>Hostname</th><th>MAC Address</th><th>Previous IP</th><th>Credentials</th><th>DHCP or Static</th><th>Notes</th></tr></thead><tbody id="ip-ww" class="hidefree"></tbody></table></div>
-<p class="note">Cells are editable and saved in this browser only; Copy as CSV moves them into the master spreadsheet. Gateway is .1, reservations use .2 to .99 in the blocks shown, and DHCP hands out .100 to .249. Previous IP is the address on the old flat 10.10.0.0/16 network. Static means set on the device itself, so it must be changed there at cutover. Passwords stay in the vault; Credentials holds the vault entry name.</p>
+<p class="note">Cells are editable and saved in this browser only; Copy as CSV moves them into the master spreadsheet. Gateway is .1, reservations use .2 to .99 in the blocks shown, and DHCP hands out .101 to .200. Previous IP is the address on the old flat 10.10.0.0/16 network. Static means set on the device itself, so it must be changed there at cutover. Passwords stay in the vault; Credentials holds the vault entry name.</p>
 </section>
 
 <section id="s-poppycott" class="sheet" hidden>
@@ -252,7 +252,7 @@ $('#uplinks').innerHTML=D.uplinks.map(r=>`<tr class="${/planned/i.test(r[0]+r[1]
 /* IP sheets */
 const COLS=['IP','Description','Location','Hostname','MAC Address','Previous IP','Credentials','DHCP or Static','Notes'];
 const cur={ww:null,pc:null};
-const KEY=(s,v)=>`tm-westwick-v1-ip-${s}-${v}`;
+const KEY=(s,v)=>`tm-westwick-v2-ip-${s}-${v}`;
 const build=(s,v)=>{const site=D.sites[s];const m=new Map(site.seed[v].map(r=>[r[0],r]));const rows=[];for(let i=1;i<=99;i++){const r=m.get(i);rows.push(r?[`${site.pre}.${v}.${i}`,...r.slice(1)]:[`${site.pre}.${v}.${i}`,'','','','','','','',''])}return rows};
 const load=(s,v)=>{try{const x=localStorage.getItem(KEY(s,v));if(x)return JSON.parse(x)}catch(e){}return build(s,v)};
 const save=(s,v)=>{const rows=[...document.querySelectorAll(`#ip-${s} tr[data-ip]`)].map(tr=>[...tr.cells].map(td=>{const q=td.querySelector('select');return q?q.value:td.textContent}));try{localStorage.setItem(KEY(s,v),JSON.stringify(rows))}catch(e){}return rows};

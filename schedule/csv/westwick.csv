@@ -5,12 +5,12 @@ Westwick,99,Management,10.10.99.3,ww-us8-studio,Studio switch: UniFi US-8,Studio
 Westwick,99,Management,10.10.99.4,ww-css610-maxim,Maxim switch: CSS610-8P-2S+,Maxim's Room,48:8f:5a:f3:fe:b8,Static,10.10.0.4,Keep,SFP+ uplink. SwOS: restrict web UI to VLAN 99
 Westwick,99,Management,10.10.99.5,ww-u6pro-lounge,Access point: UniFi U6 Pro,Lounge,f0:9f:c2:f3:1a:f3,Static,10.10.0.5,Keep,"Port: native VLAN 99, tagged 10, 40, 98"
 Westwick,99,Management,10.10.99.6,ww-switch-attic,Attic switch (future),Attic,,Static,,TBC,Reserved
-Westwick,99,Management,10.10.99.10,ww-pve,"New Proxmox host (Supermicro X11SDV), name TBC",TARDIS,,Static,,New,"10G SFP+ to CRS354, tagged 20, 30, 40, 99"
-Westwick,99,Management,10.10.99.11,ww-pve-ipmi,New Proxmox host: IPMI,TARDIS,,Static,,New,
-Westwick,99,Management,10.10.99.12,beepboop,"BeepBoop (old Proxmox host, backups)",TARDIS,,Static,10.10.0.10,Keep,Retiring to backup duty
-Westwick,99,Management,10.10.99.13,pdu,Dell PDU,TARDIS,00:23:ae:e2:cc:42,Static,10.10.0.11,Keep,
-Westwick,99,Management,10.10.99.14,ups,TARDIS UPS (network card),TARDIS,00:c0:b7:d6:ce:5e,Static,10.10.0.12,Keep,Feed NUT and Uptime Kuma
-Westwick,99,Management,10.10.99.20,unifi,UniFi Network application,Proxmox (VM/LXC),,Static,10.10.0.13,Keep,Manages U6 Pro and US-8
+Westwick,99,Management,10.10.99.11,ww-pve,"New Proxmox host (Supermicro X11SDV), name TBC",TARDIS,,Static,,New,"10G SFP+ to CRS354, tagged 20, 30, 40, 99"
+Westwick,99,Management,10.10.99.12,ww-pve-ipmi,New Proxmox host: IPMI,TARDIS,,Static,,New,
+Westwick,99,Management,10.10.99.13,beepboop,"BeepBoop (old Proxmox host, backups)",TARDIS,,Static,10.10.0.10,Keep,Retiring to backup duty
+Westwick,99,Management,10.10.99.14,pdu,Dell PDU,TARDIS,00:23:ae:e2:cc:42,Static,10.10.0.11,Keep,
+Westwick,99,Management,10.10.99.15,ups,TARDIS UPS (network card),TARDIS,00:c0:b7:d6:ce:5e,Static,10.10.0.12,Keep,Feed NUT and Uptime Kuma
+Westwick,99,Management,10.10.99.21,unifi,UniFi Network application,Proxmox (VM/LXC),,Static,10.10.0.13,Keep,Manages U6 Pro and US-8
 Westwick,10,Trusted,10.10.10.1,ww-rb5009,Gateway,,,Gateway,10.10.0.1,New,"DHCP: DNS resolver, NTP from router, PXE options if iVentoy stays"
 Westwick,10,Trusted,10.10.10.11,MAXIM-JONNY,Workstation,Maxim's Room,04:42:1a:eb:6e:95,Reservation,10.10.3.1,Keep,RME Digiface Dante is its own AoIP device. Parsec/NoMachine forwards retire: use WireGuard
 Westwick,10,Trusted,10.10.10.12,MAXIM-GEOFF,Workstation,Maxim's Room,1c:87:2c:46:e2:92,Reservation,10.10.3.2,Keep,Runs DVS: second NIC in VLAN 80
@@ -31,12 +31,12 @@ Westwick,20,Services,10.10.20.4,plex,Plex Media Server,Proxmox,,Static,10.10.1.3
 Westwick,20,Services,10.10.20.5,ha,Home Assistant (+ Music Assistant),Proxmox (VM),,Static,10.10.4.1,Keep,Second interface 10.10.40.5. Set Music Assistant stream IP to the IoT address
 Westwick,20,Services,10.10.20.6,zwave,Z-Wave JS UI,Proxmox (LXC),,Static,10.10.4.5,Keep,
 Westwick,20,Services,10.10.20.7,frigate,Frigate NVR,Proxmox,,Static,,New,"Location TBC. Rule: Frigate to Cameras, RTSP and HTTP"
-Westwick,20,Services,10.10.20.10,docker,Docker host (internal),Proxmox (VM),,Static,10.10.1.6,Keep,"Portainer, OpenSpeedTest. Public containers move to DMZ"
-Westwick,20,Services,10.10.20.11,gpu,GPU Docker host,Proxmox (VM),,Static,10.10.1.7,Keep,
-Westwick,20,Services,10.10.20.12,caddy-int,Internal Caddy,Proxmox,,Static,,New,Wildcard cert by DNS challenge
-Westwick,20,Services,10.10.20.13,wiki,Wiki,Proxmox (LXC),,Static,10.10.1.15,Keep,
-Westwick,20,Services,10.10.20.14,iventoy,iVentoy PXE server,,,Static,10.10.1.9,TBC,Not in the 2024 schedule; referenced by OPNsense DHCP
-Westwick,20,Services,10.10.20.15,monitor,"Uptime Kuma, Prometheus/mktxp, Grafana",Proxmox,,Static,,TBC,Allowed to Management for polling
+Westwick,20,Services,10.10.20.11,docker,Docker host (internal),Proxmox (VM),,Static,10.10.1.6,Keep,"Portainer, OpenSpeedTest. Public containers move to DMZ"
+Westwick,20,Services,10.10.20.12,gpu,GPU Docker host,Proxmox (VM),,Static,10.10.1.7,Keep,
+Westwick,20,Services,10.10.20.13,caddy-int,Internal Caddy,Proxmox,,Static,,New,Wildcard cert by DNS challenge
+Westwick,20,Services,10.10.20.14,wiki,Wiki,Proxmox (LXC),,Static,10.10.1.15,Keep,
+Westwick,20,Services,10.10.20.15,iventoy,iVentoy PXE server,,,Static,10.10.1.9,TBC,Not in the 2024 schedule; referenced by OPNsense DHCP
+Westwick,20,Services,10.10.20.16,monitor,"Uptime Kuma, Prometheus/mktxp, Grafana",Proxmox,,Static,,TBC,Allowed to Management for polling
 Westwick,30,DMZ,10.10.30.1,ww-rb5009,Gateway,,,Gateway,,New,
 Westwick,30,DMZ,10.10.30.2,dmz-docker,Public Docker host,Proxmox (VM),,Static,10.10.1.6,New,"Public Caddy (80/443), Authentik, Shlink, Pelican Panel, Stalwart. CrowdSec bouncer in Caddy"
 Westwick,30,DMZ,10.10.30.3,wings,Pelican Wings game server,Proxmox (LXC),,Static,10.10.1.8,Keep,"Minecraft TCP/UDP 25565-25575, Factorio UDP 34197-34207"
@@ -55,8 +55,8 @@ Westwick,40,IoT,10.10.40.13,,Kitchen - Google Nest Hub,Kitchen,1c:f2:9a:3e:72:36
 Westwick,40,IoT,10.10.40.14,,Lounge - Google Nest Hub,Lounge,1c:f2:9a:43:98:91,Reservation,10.10.4.14,Keep,
 Westwick,40,IoT,10.10.40.15,,Study - Google Nest Mini,Study,d4:f5:47:a0:5f:3f,Reservation,10.10.4.15,Keep,
 Westwick,40,IoT,10.10.40.16,,Workshop - Google Nest Mini,Workshop,7c:d9:5c:1f:e6:2d,Reservation,10.10.4.16,Keep,
-Westwick,40,IoT,10.10.40.17,atios,ATIOS Smartcore,Loft Cabinet,,Static,10.10.4.3,Verify,Moved: .3 is the Hue hub. Schedule only
-Westwick,40,IoT,10.10.40.18,ems-esp,EMS ESP (boiler),Kitchen,,Static,10.10.4.4,Verify,Moved: .4 is the Hive hub. Schedule only
+Westwick,40,IoT,10.10.40.25,atios,ATIOS Smartcore,Loft Cabinet,,Static,10.10.4.3,Verify,Moved: .3 is the Hue hub. Schedule only
+Westwick,40,IoT,10.10.40.26,ems-esp,EMS ESP (boiler),Kitchen,,Static,10.10.4.4,Verify,Moved: .4 is the Hive hub. Schedule only
 Westwick,40,IoT,10.10.40.21,E1EXD1XD3-E35122,EV Charger,,52:88:35:e3:51:22,Reservation,10.10.4.21,Keep,OPNsense hands it DNS 1.1.1.1 and 8.8.8.8
 Westwick,40,IoT,10.10.40.22,ENC28J38C9E4,Doorbell Arduino,Workshop,42:55:5e:38:c9:e4,Reservation,10.10.4.22,Keep,
 Westwick,40,IoT,10.10.40.23,westwick-doorbell,Westwick Doorbell,Workshop,a0:b7:65:cc:94:d7,Static,10.10.4.23,Keep,Static on device: change on the device

@@ -31,7 +31,7 @@ Published copies on claude.ai (all private to the owner):
 - House style: Teapot Media logo left, large light title right, site name under it, slate rule. Roboto. White sheets. No gradients.
 - Writing: no em dashes, no unsourced statistics, no intensifiers, no filler phrases, plain headings.
 - Preferred hardware: MikroTik routing and switching. Westwick Wi-Fi stays UniFi (one U6 Pro).
-- From the Clovelly project: address blocks start on a 1, not a 0 (DHCP `.101 to .200`). The Westwick schedule does not follow this yet (DHCP `.100 to .249`, blocks such as `.10 to .19`); confirm with the user whether it applies here.
+- Address blocks never start on a 0; they always start on a 1 (`.11 to .20`, not `.10 to .19`; DHCP `.101 to .200`). Confirmed for Westwick and Poppycott on 8 December 2026.
 
 ## Sites
 
@@ -46,7 +46,7 @@ Westwick WAN interface MAC is spoofed to D4:92:5E:9F:11:31 on OPNsense; carry it
 
 ## VLANs
 
-Same IDs at every site, `10.<site>.<vlan>.0/24`, gateway .1, reservations .2 to .99.
+Same IDs at every site, `10.<site>.<vlan>.0/24`, gateway .1, reservations .2 to .99, DHCP .101 to .200 (none on Services, DMZ or Management; no gateway on AoIP).
 
 | VLAN | Name | Westwick | Poppycott | Notes |
 | --- | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ Dropped: 5G transit (no 5G backup), the cloud relay (not now), the third site (n
 - Parsec, NoMachine and OpenVPN port forwards are retired; use WireGuard.
 - DNS: each site resolves locally and forwards gambles.cc across the tunnel. Resolver and ad blocking still to choose (RouterOS adlist, AdGuard Home or Technitium).
 - Monitoring: Uptime Kuma pings 10.11.99.1 over the tunnel; mktxp exporter into Grafana with a read-only API user. NUT from the UPS card.
-- Supermicro X11SDV-4C-TP8F becomes the new Proxmox host (name TBC), SFP+ LAN7/LAN8 to the CRS354. BeepBoop retires to backups. Zestwick is retired.
+- Supermicro X11SDV-4C-TP8F becomes the new Proxmox host (name TBC, 10.10.99.11, IPMI .12), SFP+ LAN7/LAN8 to the CRS354. BeepBoop retires to backups. Zestwick is retired.
 
 ## Cutover
 
@@ -96,6 +96,5 @@ The old flat 10.10.0.0/16 overlaps every new subnet, so move everything in one w
 - [ ] Is iVentoy PXE (10.10.1.9) still used?
 - [ ] Choose the DNS resolver and ad blocker.
 - [ ] Frame casting over SSDP.
-- [ ] Confirm whether the "blocks start on 1" rule applies here.
 - [ ] Draft configs: RB5009, CRS354, hAP ax S.
 - [ ] Later: IPv6, cloud relay, third site, AoIP secondary (VLAN 81), Suricata, US-8 replacement, attic switch.

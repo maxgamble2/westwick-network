@@ -7,15 +7,15 @@ os.makedirs(OUT, exist_ok=True)
 # ---------------------------------------------------------------- VLANs
 VLANS = [
     # vlan, name, westwick, poppycott, dhcp pool, notes
-    (10, "Trusted", True, True, ".100-.249", "PCs, laptops, phones. Reservations .2-.99"),
+    (10, "Trusted", True, True, ".101-.200", "PCs, laptops, phones. Reservations .2 to .99"),
     (20, "Services", True, False, "none", "Hypervisor guests: NAS, Home Assistant, Plex, Frigate, internal Caddy"),
     (30, "DMZ", True, False, "none", "Anything reachable from the internet"),
-    (40, "IoT", True, True, ".100-.249", "Home Assistant has a second interface here"),
-    (50, "VoIP", True, True, ".100-.249", "PBX, handsets, paging. Tagged on every switch"),
-    (60, "Cameras", True, True, ".100-.249", "No internet. Frigate pulls RTSP"),
-    (70, "AV", True, True, ".100-.249", "Crestron, BSS, Extron, TVs, Shield"),
-    (80, "AoIP", True, False, ".100-.249", "Dante and AES67. DHCP with no gateway or DNS; router forwards nothing"),
-    (98, "Guest", True, True, ".10-.249", "Internet only"),
+    (40, "IoT", True, True, ".101-.200", "Home Assistant has a second interface here"),
+    (50, "VoIP", True, True, ".101-.200", "PBX, handsets, paging. Tagged on every switch"),
+    (60, "Cameras", True, True, ".101-.200", "No internet. Frigate pulls RTSP"),
+    (70, "AV", True, True, ".101-.200", "Crestron, BSS, Extron, TVs, Shield"),
+    (80, "AoIP", True, False, ".101-.200", "Dante and AES67. DHCP with no gateway or DNS; router forwards nothing"),
+    (98, "Guest", True, True, ".101-.200", "Internet only"),
     (99, "Management", True, True, "none", "Network gear, hypervisor, IPMI, UPS, PDU"),
 ]
 
@@ -40,12 +40,12 @@ add(W, 99, 3, "ww-us8-studio", "Studio switch: UniFi US-8", "Studio", "70:a7:41:
 add(W, 99, 4, "ww-css610-maxim", "Maxim switch: CSS610-8P-2S+", "Maxim's Room", "48:8f:5a:f3:fe:b8", "Static", "10.10.0.4", "Keep", "SFP+ uplink. SwOS: restrict web UI to VLAN 99")
 add(W, 99, 5, "ww-u6pro-lounge", "Access point: UniFi U6 Pro", "Lounge", "f0:9f:c2:f3:1a:f3", "Static", "10.10.0.5", "Keep", "Port: native VLAN 99, tagged 10, 40, 98")
 add(W, 99, 6, "ww-switch-attic", "Attic switch (future)", "Attic", "", "Static", "", "TBC", "Reserved")
-add(W, 99, 10, "ww-pve", "New Proxmox host (Supermicro X11SDV), name TBC", "TARDIS", "", "Static", "", "New", "10G SFP+ to CRS354, tagged 20, 30, 40, 99")
-add(W, 99, 11, "ww-pve-ipmi", "New Proxmox host: IPMI", "TARDIS", "", "Static", "", "New", "")
-add(W, 99, 12, "beepboop", "BeepBoop (old Proxmox host, backups)", "TARDIS", "", "Static", "10.10.0.10", "Keep", "Retiring to backup duty")
-add(W, 99, 13, "pdu", "Dell PDU", "TARDIS", "00:23:ae:e2:cc:42", "Static", "10.10.0.11", "Keep", "")
-add(W, 99, 14, "ups", "TARDIS UPS (network card)", "TARDIS", "00:c0:b7:d6:ce:5e", "Static", "10.10.0.12", "Keep", "Feed NUT and Uptime Kuma")
-add(W, 99, 20, "unifi", "UniFi Network application", "Proxmox (VM/LXC)", "", "Static", "10.10.0.13", "Keep", "Manages U6 Pro and US-8")
+add(W, 99, 11, "ww-pve", "New Proxmox host (Supermicro X11SDV), name TBC", "TARDIS", "", "Static", "", "New", "10G SFP+ to CRS354, tagged 20, 30, 40, 99")
+add(W, 99, 12, "ww-pve-ipmi", "New Proxmox host: IPMI", "TARDIS", "", "Static", "", "New", "")
+add(W, 99, 13, "beepboop", "BeepBoop (old Proxmox host, backups)", "TARDIS", "", "Static", "10.10.0.10", "Keep", "Retiring to backup duty")
+add(W, 99, 14, "pdu", "Dell PDU", "TARDIS", "00:23:ae:e2:cc:42", "Static", "10.10.0.11", "Keep", "")
+add(W, 99, 15, "ups", "TARDIS UPS (network card)", "TARDIS", "00:c0:b7:d6:ce:5e", "Static", "10.10.0.12", "Keep", "Feed NUT and Uptime Kuma")
+add(W, 99, 21, "unifi", "UniFi Network application", "Proxmox (VM/LXC)", "", "Static", "10.10.0.13", "Keep", "Manages U6 Pro and US-8")
 
 # ---- 10 Trusted
 add(W, 10, 1, "ww-rb5009", "Gateway", "", "", "Gateway", "10.10.0.1", "New", "DHCP: DNS resolver, NTP from router, PXE options if iVentoy stays")
@@ -70,12 +70,12 @@ add(W, 20, 4, "plex", "Plex Media Server", "Proxmox", "", "Static", "10.10.1.3",
 add(W, 20, 5, "ha", "Home Assistant (+ Music Assistant)", "Proxmox (VM)", "", "Static", "10.10.4.1", "Keep", "Second interface 10.10.40.5. Set Music Assistant stream IP to the IoT address")
 add(W, 20, 6, "zwave", "Z-Wave JS UI", "Proxmox (LXC)", "", "Static", "10.10.4.5", "Keep", "")
 add(W, 20, 7, "frigate", "Frigate NVR", "Proxmox", "", "Static", "", "New", "Location TBC. Rule: Frigate to Cameras, RTSP and HTTP")
-add(W, 20, 10, "docker", "Docker host (internal)", "Proxmox (VM)", "", "Static", "10.10.1.6", "Keep", "Portainer, OpenSpeedTest. Public containers move to DMZ")
-add(W, 20, 11, "gpu", "GPU Docker host", "Proxmox (VM)", "", "Static", "10.10.1.7", "Keep", "")
-add(W, 20, 12, "caddy-int", "Internal Caddy", "Proxmox", "", "Static", "", "New", "Wildcard cert by DNS challenge")
-add(W, 20, 13, "wiki", "Wiki", "Proxmox (LXC)", "", "Static", "10.10.1.15", "Keep", "")
-add(W, 20, 14, "iventoy", "iVentoy PXE server", "", "", "Static", "10.10.1.9", "TBC", "Not in the 2024 schedule; referenced by OPNsense DHCP")
-add(W, 20, 15, "monitor", "Uptime Kuma, Prometheus/mktxp, Grafana", "Proxmox", "", "Static", "", "TBC", "Allowed to Management for polling")
+add(W, 20, 11, "docker", "Docker host (internal)", "Proxmox (VM)", "", "Static", "10.10.1.6", "Keep", "Portainer, OpenSpeedTest. Public containers move to DMZ")
+add(W, 20, 12, "gpu", "GPU Docker host", "Proxmox (VM)", "", "Static", "10.10.1.7", "Keep", "")
+add(W, 20, 13, "caddy-int", "Internal Caddy", "Proxmox", "", "Static", "", "New", "Wildcard cert by DNS challenge")
+add(W, 20, 14, "wiki", "Wiki", "Proxmox (LXC)", "", "Static", "10.10.1.15", "Keep", "")
+add(W, 20, 15, "iventoy", "iVentoy PXE server", "", "", "Static", "10.10.1.9", "TBC", "Not in the 2024 schedule; referenced by OPNsense DHCP")
+add(W, 20, 16, "monitor", "Uptime Kuma, Prometheus/mktxp, Grafana", "Proxmox", "", "Static", "", "TBC", "Allowed to Management for polling")
 
 # ---- 30 DMZ
 add(W, 30, 1, "ww-rb5009", "Gateway", "", "", "Gateway", "", "New")
@@ -98,8 +98,8 @@ add(W, 40, 13, "", "Kitchen - Google Nest Hub", "Kitchen", "1c:f2:9a:3e:72:36", 
 add(W, 40, 14, "", "Lounge - Google Nest Hub", "Lounge", "1c:f2:9a:43:98:91", old="10.10.4.14")
 add(W, 40, 15, "", "Study - Google Nest Mini", "Study", "d4:f5:47:a0:5f:3f", old="10.10.4.15")
 add(W, 40, 16, "", "Workshop - Google Nest Mini", "Workshop", "7c:d9:5c:1f:e6:2d", old="10.10.4.16")
-add(W, 40, 17, "atios", "ATIOS Smartcore", "Loft Cabinet", "", "Static", "10.10.4.3", "Verify", "Moved: .3 is the Hue hub. Schedule only")
-add(W, 40, 18, "ems-esp", "EMS ESP (boiler)", "Kitchen", "", "Static", "10.10.4.4", "Verify", "Moved: .4 is the Hive hub. Schedule only")
+add(W, 40, 25, "atios", "ATIOS Smartcore", "Loft Cabinet", "", "Static", "10.10.4.3", "Verify", "Moved: .3 is the Hue hub. Schedule only")
+add(W, 40, 26, "ems-esp", "EMS ESP (boiler)", "Kitchen", "", "Static", "10.10.4.4", "Verify", "Moved: .4 is the Hive hub. Schedule only")
 add(W, 40, 21, "E1EXD1XD3-E35122", "EV Charger", "", "52:88:35:e3:51:22", old="10.10.4.21", notes="OPNsense hands it DNS 1.1.1.1 and 8.8.8.8")
 add(W, 40, 22, "ENC28J38C9E4", "Doorbell Arduino", "Workshop", "42:55:5e:38:c9:e4", old="10.10.4.22")
 add(W, 40, 23, "westwick-doorbell", "Westwick Doorbell", "Workshop", "a0:b7:65:cc:94:d7", "Static", "10.10.4.23", "Keep", "Static on device: change on the device")

@@ -1,11 +1,11 @@
 VLAN,Name,Westwick,Poppycott,Gateway,DHCP pool,Notes
-10,Trusted,10.10.10.0/24,10.11.10.0/24,.1,.100-.249,"PCs, laptops, phones. Reservations .2-.99"
+10,Trusted,10.10.10.0/24,10.11.10.0/24,.1,.101-.200,"PCs, laptops, phones. Reservations .2 to .99"
 20,Services,10.10.20.0/24,,.1,none,"Hypervisor guests: NAS, Home Assistant, Plex, Frigate, internal Caddy"
 30,DMZ,10.10.30.0/24,,.1,none,Anything reachable from the internet
-40,IoT,10.10.40.0/24,10.11.40.0/24,.1,.100-.249,Home Assistant has a second interface here
-50,VoIP,10.10.50.0/24,10.11.50.0/24,.1,.100-.249,"PBX, handsets, paging. Tagged on every switch"
-60,Cameras,10.10.60.0/24,10.11.60.0/24,.1,.100-.249,No internet. Frigate pulls RTSP
-70,AV,10.10.70.0/24,10.11.70.0/24,.1,.100-.249,"Crestron, BSS, Extron, TVs, Shield"
-80,AoIP,10.10.80.0/24,,.1,.100-.249,Dante and AES67. DHCP with no gateway or DNS; router forwards nothing
-98,Guest,10.10.98.0/24,10.11.98.0/24,.1,.10-.249,Internet only
+40,IoT,10.10.40.0/24,10.11.40.0/24,.1,.101-.200,Home Assistant has a second interface here
+50,VoIP,10.10.50.0/24,10.11.50.0/24,.1,.101-.200,"PBX, handsets, paging. Tagged on every switch"
+60,Cameras,10.10.60.0/24,10.11.60.0/24,.1,.101-.200,No internet. Frigate pulls RTSP
+70,AV,10.10.70.0/24,10.11.70.0/24,.1,.101-.200,"Crestron, BSS, Extron, TVs, Shield"
+80,AoIP,10.10.80.0/24,,.1,.101-.200,Dante and AES67. DHCP with no gateway or DNS; router forwards nothing
+98,Guest,10.10.98.0/24,10.11.98.0/24,.1,.101-.200,Internet only
 99,Management,10.10.99.0/24,10.11.99.0/24,.1,none,"Network gear, hypervisor, IPMI, UPS, PDU"
