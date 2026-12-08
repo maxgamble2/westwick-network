@@ -1,0 +1,13 @@
+# RouterOS and OPNsense backups contain credentials; keep them out of the repo
+*.backup
+config-*.xml
+opnsense*.xml
+# Generated spreadsheet (rebuild with schedule/to_xlsx.py)
+schedule/ip-schedule.xlsx
+# Local Claude Code settings
+.claude/settings.local.json
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+__pycache__/

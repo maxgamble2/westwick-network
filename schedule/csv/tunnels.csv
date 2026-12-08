@@ -1,0 +1,6 @@
+Link,Address,Device,Notes
+WireGuard site-to-site,10.0.255.1/30,Westwick RB5009,Hub. Listens on UDP 51820 at the static Trooli IP
+WireGuard site-to-site,10.0.255.2/30,Poppycott hAP ax S,Spoke. Routes 10.0.0.0/8 into the tunnel
+WireGuard roaming,10.10.250.1/24,Westwick RB5009,Roaming interface
+WireGuard roaming,10.10.250.2/32,Your phone,Trusted + Management access
+WireGuard roaming,10.10.250.3/32,Your laptop,Trusted + Management access

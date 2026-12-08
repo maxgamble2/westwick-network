@@ -1,0 +1,15 @@
+# Design history
+
+1. Two sites on a cohesive plan: one /16 per site, VLAN ID as the third octet, same VLAN IDs everywhere, 10.12.0.0/16 kept for a third site.
+2. Routed WireGuard chosen over a bridged link so only permitted traffic and no multicast crosses between houses.
+3. OPNsense to be replaced for usability; RouterOS chosen to match the CRS354. CHR on the Supermicro considered and rejected for Westwick because a host failure would take down the router and remote access with it. RB5009 chosen for 2 Gbps PPPoE.
+4. PPPoE on RouterOS is single-core, so a future 10G line on PPPoE would need CHR on dedicated x86; Trooli has no 10G tier.
+5. Intrusion detection without OPNsense: CrowdSec with Caddy AppSec and a RouterOS bouncer; Suricata on a mirror port later.
+6. Caddy split into a public instance in a new DMZ (VLAN 30) and an internal one in Services.
+7. 5G backup, cloud relay and third site considered, then dropped for now.
+8. Dante VLAN renamed AoIP and moved to 80 to cover AES67.
+9. Poppycott router confirmed as hAP ax S on 70/20 PPPoE; judged sufficient.
+10. IPv6 deferred and disabled.
+11. 2024 IP schedule and OPNsense backup merged into the new schedule; Chromecast Audios, Google TV dongle, openHAB, Zestwick, Parsec/NoMachine/OpenVPN forwards retired.
+12. Casting limited to the Nvidia Shield; mDNS repeated between VLANs 10 and 70 only.
+13. Documentation rebuilt in the Clovelly binder style; repository created on the Clovelly pattern.

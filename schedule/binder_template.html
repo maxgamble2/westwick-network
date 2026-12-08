@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Westwick and Poppycott Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Teapot Media house documentation, calm and exact (matches the Clovelly binder)
+   IDEA: the house spreadsheet sheets bound into one tabbed binder, two sites under one cover
+   PICTURE: a clean two-site topology drawing and real-looking router faceplates
+   COLOUR and TYPE: white sheets on a soft grey desk, slate ink, brand pink for selection; Roboto + Roboto Mono for addresses
+   LAYOUT: sheet header (logo, big light title, site), ruled; tables and panels beneath */
+:root{color-scheme:light dark;
+--desk:light-dark(#eef0f3,#0f1115);--sheet:light-dark(#fff,#191c22);--ink:light-dark(#3c4043,#e6e7ea);--muted:light-dark(#7d838b,#9aa0a8);
+--rule:light-dark(#7a8296,#5d6475);--row:light-dark(#f6f7f9,#1f232a);--line:light-dark(#e1e4e8,#2d323b);--axis:light-dark(#9aa0a6,#7d838f);
+--pink:#ec1c8c;--v10:#8e7cc3;--v20:#c27ba0;--v30:#e69138;--v40:#6fa8dc;--v50:#f1c232;--v60:#6aa84f;--v70:#45818e;--v80:#b45f06;--v98:#cc4125;--v99:#a3a8b0;
+--trunk:#85200c;--w1:#3d85c6;--wg:#ec1c8c;--hex:#3d85c6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+.mono{font-family:'Roboto Mono',ui-monospace,monospace;font-size:13.5px}
+nav{position:sticky;top:0;z-index:5;background:var(--desk);border-bottom:1px solid var(--line)}
+nav .in{max-width:1180px;margin:0 auto;padding:8px max(3vw,12px);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav .in>a:first-child{margin-left:auto}nav .in>a:last-child{margin-right:auto}
+nav a{flex:none;padding:9px 16px;min-height:40px;display:flex;align-items:center;color:var(--muted);text-decoration:none;font-weight:500;font-size:14px;border-radius:999px}
+nav a:hover{color:var(--ink);background:var(--sheet)}
+nav a[aria-current]{color:#fff;background:var(--pink)}
+a:focus-visible,button:focus-visible,select:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding:22px max(3vw,12px) 60px}
+.sheet{background:var(--sheet);border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 28px rgba(20,24,40,.07);padding:clamp(18px,3.5vw,40px)}
+section[hidden]{display:none}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.logo{background:#fff;border-radius:6px;padding:4px 6px;width:min(230px,52vw)}.logo img{display:block;width:100%}
+h1{font-weight:300;font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0;text-align:right;flex:1;text-wrap:balance;letter-spacing:-.01em}
+.site{text-align:right;font-size:13px;font-weight:500;margin:8px 0 0}
+hr.r{border:0;border-top:2px solid var(--rule);margin:6px 0 28px}
+h2{font-weight:400;font-size:19px;margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;border-top:1px solid var(--line)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:500;font-size:12.5px;color:var(--muted);padding:8px 12px;border-bottom:1.5px solid var(--rule);text-align:left;white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:hover{background:var(--row)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap}
+.chip i{width:12px;height:12px;border-radius:3px;flex:none}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--row);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+.dim td{color:var(--muted)}
+.wans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.wan{border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.wan .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.wan b{font-size:17px;font-weight:500}.wan .sp{font-size:26px;font-weight:300;white-space:nowrap}
+.wan dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0 0;font-size:13.5px}.wan dt{color:var(--muted)}.wan dd{margin:0}
+.wan .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+dl.cred{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;font-style:italic;color:var(--muted);font-size:14px;margin:28px 0 0}
+dl.cred dt{text-align:right}dl.cred dd{margin:0}
+.fig.hide-planned .planned{display:none}
+tr.planned td{color:var(--muted)}
+.figbar{display:flex;justify-content:center;margin:0 0 14px}
+.toggle{font:500 14px Roboto;min-height:40px;padding:6px 16px 6px 10px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.toggle .sw{width:34px;height:20px;border-radius:999px;background:var(--line);position:relative;transition:background .2s}.toggle .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .2s}
+.toggle[aria-pressed=true] .sw{background:var(--pink)}.toggle[aria-pressed=true] .sw::after{transform:translateX(14px)}
+@media(prefers-reduced-motion:reduce){.toggle .sw,.toggle .sw::after{transition:none}}
+.fig svg{max-width:960px;margin:0 auto;width:100%;height:auto;display:block}
+svg .t{fill:var(--ink)}svg .q{fill:var(--muted)}svg .b{fill:var(--sheet);stroke:var(--axis);stroke-width:1.25}svg .grp{fill:var(--row);stroke:var(--line)}
+/* faceplates */
+.unit{margin:6px 0 34px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.unit h3{font-weight:500;font-size:16px;margin:0 0 4px}.unit .sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.chassis{display:inline-flex;align-items:center;gap:28px;background:#eceef0;border:1px solid #c2c7cd;border-radius:6px;padding:16px 24px;box-shadow:inset 0 -4px 0 #d9dde1;max-width:100%;overflow-x:auto;color:#5f656d}
+.brand{font:700 11px/1 Roboto;letter-spacing:.04em;color:#7a8088;align-self:center;writing-mode:vertical-rl;transform:rotate(180deg)}
+.ports{display:flex;gap:10px}
+.port{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:46px}
+.port .silk{font:500 9px/1 Roboto;color:#7a8088;height:9px;white-space:nowrap}
+.port .n{font:500 10px/1 'Roboto Mono';color:#5f656d}
+.jack{position:relative;width:46px;height:38px;background:#1c1f24;border-radius:2px;box-shadow:inset 0 0 0 2px #9aa1a9,inset 0 0 0 3px #111}
+.jack::after{content:"";position:absolute;bottom:3px;left:50%;width:14px;height:6px;transform:translateX(-50%);background:#30353d;border-radius:1px}
+.plug{position:absolute;inset:4px 5px 11px;background:var(--c);border-radius:2px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);color:#fff;font:700 12px/1 Roboto;display:flex;align-items:center;justify-content:center;padding-bottom:2px}
+.vl{position:absolute;inset:4px 5px 11px;display:flex;align-items:center;justify-content:center;font:700 12px/1 Roboto;z-index:1}
+.cage .vl{inset:0}
+.cage{position:relative;width:66px;height:32px;background:#c9ced4;border:1px solid #969da5;border-radius:2px}
+.cage::before{content:"";position:absolute;inset:5px 4px;background:#1c1f24;border-radius:1px}
+.mod{position:absolute;inset:5px 4px;background:var(--c);border-radius:1px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);color:#fff;font:700 12px/1 Roboto;display:flex;align-items:center;justify-content:center}
+.port[aria-pressed=true] .jack,.port[aria-pressed=true] .cage{outline:2px solid var(--pink);outline-offset:2px}
+.port:hover .jack,.port:hover .cage{filter:brightness(1.15)}
+.detail{margin-top:14px;width:min(100%,520px);text-align:left;border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:14px;min-height:66px}
+.detail dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0}.detail dt{color:var(--muted)}.detail dd{margin:0}
+.detail .hint{color:var(--muted);margin:8px 0}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:13px;margin:4px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+/* IP sheets */
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 16px}
+.bar button{font:500 14px Roboto;min-height:40px;padding:6px 16px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.bar button i{width:10px;height:10px;border-radius:3px}
+.bar button:hover{border-color:var(--rule)}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.vhead{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:center;margin:0 0 14px;font-size:14px;color:var(--muted)}
+.vhead b{color:var(--ink);font-weight:500;font-size:17px}
+.ipt td{padding:5px 10px}.ipt td:nth-child(2){min-width:200px}.ipt td:first-child{white-space:nowrap}.hidefree tr.empty{display:none}
+.ipt td:nth-child(9){min-width:300px;font-size:13px;color:var(--muted)}.ipt td:nth-child(3),.ipt td:nth-child(4){white-space:nowrap}
+.ipt tr.grp-h td{background:var(--row);padding:10px 12px 8px;border-bottom:1.5px solid var(--line)}.ipt tr.grp-h:hover{background:none}
+.grp-h .rng{color:var(--muted);margin-left:12px;font-size:12.5px}.grp-h .cnt{float:right;color:var(--muted);font-size:12.5px}
+.ipt td[contenteditable]{min-width:90px;outline:none;border-radius:4px}.ipt td[contenteditable]:focus{box-shadow:inset 0 0 0 2px var(--v40);background:var(--sheet)}
+.ipt select{font:500 12.5px Roboto;border:0;border-radius:999px;padding:4px 10px;min-width:108px;background:var(--row);color:var(--muted);cursor:pointer}
+.ipt select.st{background:#d9ead3;color:#2f6b1c}.ipt select.rs{background:#d6e6f6;color:#1c4587}.ipt select.dh{background:#fff2cc;color:#7f6000}
+.note{color:var(--muted);font-size:13px;margin:12px auto 0;max-width:80ch;text-align:center}
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:0 0 18px}
+.tot{border:1px solid var(--line);border-radius:10px;padding:12px 16px}.tot span{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px}.tot span i{width:10px;height:10px;border-radius:3px}.tot b{font-size:24px;font-weight:400}
+.st-k{background:#6aa84f}.st-v{background:#f1c232}.st-n{background:#3d85c6}.st-t{background:#a3a8b0}.st-s{background:#8e7cc3}.st-r{background:#cc4125}
+.notes{max-width:780px;margin:0 auto}.notes p,.notes li{max-width:72ch}.notes ul,.notes ol{padding-left:20px;margin:0}.notes li{margin:4px 0}
+code{font-family:'Roboto Mono',monospace;font-size:13px;background:var(--row);padding:1px 5px;border-radius:4px}
+@media(max-width:600px){h1,.site{text-align:left}table{font-size:13px}.chassis{gap:14px;padding:10px 12px}}
+@media print{nav{display:none}section[hidden]{display:block}body{background:#fff}.sheet{box-shadow:none;margin-bottom:24px}}
+</style></head><body>
+<nav aria-label="Sheets"><div class="in" id="tabs"></div></nav>
+<main>
+
+<section id="s-overview" class="sheet">
+<header>@@LOGO@@<h1>Network Overview</h1></header>
+<p class="site">Westwick · Poppycott</p><hr class="r">
+<div class="scroll"><table><thead><tr><th>VLAN</th><th>Description</th><th>Westwick</th><th>Poppycott</th><th>DHCP Range</th><th>Gateway</th><th>Wi-Fi</th></tr></thead><tbody id="vlans"></tbody></table></div>
+<p class="note">One /16 per site, third octet = VLAN ID: 10.10.x.0/24 at Westwick, 10.11.x.0/24 at Poppycott, 10.12.0.0/16 held for a third site.</p>
+<h2>WAN</h2>
+<div class="wans" id="wans"></div>
+<h2>Site link</h2>
+<div class="scroll"><table><thead><tr><th>Link</th><th>Addresses</th><th>Carries</th><th>Notes</th></tr></thead><tbody id="links"></tbody></table></div>
+<h2>Key devices</h2>
+<div class="scroll"><table><thead><tr><th>Site</th><th>Device</th><th>Model</th><th>IP</th><th>Location</th></tr></thead><tbody id="devs"></tbody></table></div>
+<dl class="cred"><dt>MGMT User:</dt><dd>See password vault</dd><dt>Device MGMT Password:</dt><dd>See password vault</dd><dt>WiFi Password:</dt><dd>See password vault</dd><dt>Guest WiFi Password:</dt><dd>See password vault</dd><dt>PPPoE logins:</dt><dd>See password vault</dd></dl>
+</section>
+
+<section id="s-topology" class="sheet" hidden>
+<header>@@LOGO@@<h1>Topology</h1></header>
+<p class="site">Westwick · Poppycott</p><hr class="r">
+<div class="figbar"><button class="toggle" id="tog-planned" aria-pressed="true"><span class="sw"></span>Show planned add-ons</button></div>
+<div class="fig" id="topo"><svg viewBox="0 0 900 560" role="img" aria-label="Westwick RB5009 and CRS354 core, joined to the Poppycott hAP ax S by a routed WireGuard tunnel">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--axis)"/></marker><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--w1)"/></marker><marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--wg)"/></marker></defs>
+<rect class="grp" x="10" y="16" width="606" height="460" rx="12"/><text class="q" x="26" y="36" font-size="12" font-weight="500">Westwick · 10.10.0.0/16</text>
+<rect class="grp" x="634" y="16" width="256" height="460" rx="12"/><text class="q" x="650" y="36" font-size="12" font-weight="500">Poppycott · 10.11.0.0/16</text>
+<g fill="none">
+<path d="M310 100V146" stroke="var(--w1)" stroke-width="2" marker-end="url(#arw)"/>
+<path d="M310 222V286" stroke="var(--trunk)" stroke-width="4"/>
+<path d="M205 326H192M192 255V397M192 255H184M192 326H184M192 397H184" stroke="var(--axis)" stroke-width="1.25"/>
+<path d="M415 326H428M428 255V397M428 255H436M428 397H436" stroke="var(--axis)" stroke-width="1.25"/>
+<path class="planned" d="M428 326H436" stroke="var(--axis)" stroke-width="1.25" stroke-dasharray="5 4"/>
+<path class="planned" d="M310 362V448H520V430" stroke="var(--v80)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<path d="M415 186H651" stroke="var(--wg)" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#arg)" marker-start="url(#arg)"/>
+<path d="M184 186H201" stroke="var(--wg)" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#arg)"/>
+<path d="M755 100V146" stroke="var(--w1)" stroke-width="2" marker-end="url(#arw)"/>
+<path d="M755 222V250M702 250H808M702 250V286M808 250V286M755 250V368" stroke="var(--axis)" stroke-width="1.25"/>
+</g>
+<text class="q" x="320" y="128" font-size="12">ether1 · 2.5GbE · PPPoE</text>
+<text class="q" x="320" y="258" font-size="12">10G trunk</text>
+<text class="t" x="533" y="176" text-anchor="middle" font-size="12" font-weight="500">WireGuard · routed</text>
+<text class="q planned" x="318" y="468" font-size="12">Planned: AoIP-only cable to the studio (VLAN 80)</text>
+<g><rect class="b" x="205" y="50" width="210" height="50" rx="10"/><text class="t" x="310" y="71" text-anchor="middle" font-weight="500" font-size="13">Trooli ONT</text><text class="q" x="310" y="88" text-anchor="middle" font-size="11.5">2 Gbps · PPPoE · static IPv4</text></g>
+<g><rect x="205" y="150" width="210" height="72" rx="10" fill="var(--hex)" fill-opacity=".13" stroke="var(--hex)" stroke-width="2"/><text class="t" x="310" y="176" text-anchor="middle" font-weight="500" font-size="14">MikroTik RB5009</text><text class="t" x="310" y="194" text-anchor="middle" font-size="12">10.10.99.1 · firewall · WG hub</text><text class="q" x="310" y="211" text-anchor="middle" font-size="11.5">DHCP · DNS · mDNS 10↔70</text></g>
+<g><rect class="b" x="205" y="290" width="210" height="72" rx="10"/><text class="t" x="310" y="316" text-anchor="middle" font-weight="500" font-size="13">MikroTik CRS354 · TARDIS</text><text class="q" x="310" y="334" text-anchor="middle" font-size="11.5">10.10.99.2 · layer 2 only</text><text class="q" x="310" y="350" text-anchor="middle" font-size="11.5">IGMP querier for VLAN 80</text></g>
+<g><rect class="b" x="20" y="161" width="164" height="50" rx="10"/><text class="t" x="102" y="182" text-anchor="middle" font-weight="500" font-size="13">Roaming WireGuard</text><text class="q" x="102" y="199" text-anchor="middle" font-size="11.5">10.10.250.0/24</text></g>
+<g><rect class="b" x="20" y="230" width="164" height="50" rx="10"/><text class="t" x="102" y="251" text-anchor="middle" font-weight="500" font-size="13">New Proxmox host</text><text class="q" x="102" y="268" text-anchor="middle" font-size="11.5">10.10.99.10 · SFP+ 10G</text></g>
+<g><rect class="b" x="20" y="301" width="164" height="50" rx="10"/><text class="t" x="102" y="322" text-anchor="middle" font-weight="500" font-size="13">BeepBoop · backups</text><text class="q" x="102" y="339" text-anchor="middle" font-size="11.5">10.10.99.12 · SFP+</text></g>
+<g><rect class="b" x="20" y="372" width="164" height="50" rx="10"/><text class="t" x="102" y="393" text-anchor="middle" font-weight="500" font-size="13">U6 Pro · Lounge</text><text class="q" x="102" y="410" text-anchor="middle" font-size="11.5">10.10.99.5 · PoE</text></g>
+<g><rect class="b" x="436" y="230" width="168" height="50" rx="10"/><text class="t" x="520" y="251" text-anchor="middle" font-weight="500" font-size="13">CSS610 · Maxim's Room</text><text class="q" x="520" y="268" text-anchor="middle" font-size="11.5">10.10.99.4 · SFP+ 10G</text></g>
+<g><rect class="b" x="436" y="372" width="168" height="54" rx="10"/><text class="t" x="520" y="393" text-anchor="middle" font-weight="500" font-size="13">US-8 · Studio</text><text class="q" x="520" y="410" text-anchor="middle" font-size="11.5">10.10.99.3 · 1G copper</text></g>
+<g class="planned"><rect class="b" x="436" y="301" width="168" height="50" rx="10" stroke-dasharray="5 4"/><text class="t" x="520" y="322" text-anchor="middle" font-weight="500" font-size="13">Attic switch</text><text class="q" x="520" y="339" text-anchor="middle" font-size="11.5">10.10.99.6 · planned</text></g>
+<g><rect class="b" x="655" y="50" width="200" height="50" rx="10"/><text class="t" x="755" y="71" text-anchor="middle" font-weight="500" font-size="13">Poppycott line</text><text class="q" x="755" y="88" text-anchor="middle" font-size="11.5">70 / 20 Mbps · PPPoE</text></g>
+<g><rect x="655" y="150" width="200" height="72" rx="10" fill="var(--hex)" fill-opacity=".13" stroke="var(--hex)" stroke-width="2"/><text class="t" x="755" y="176" text-anchor="middle" font-weight="500" font-size="14">MikroTik hAP ax S</text><text class="t" x="755" y="194" text-anchor="middle" font-size="12">10.11.99.1 · WG spoke</text><text class="q" x="755" y="211" text-anchor="middle" font-size="11.5">Router + Wi-Fi 6 AP</text></g>
+<g><rect class="b" x="655" y="290" width="94" height="50" rx="10"/><text class="t" x="702" y="311" text-anchor="middle" font-weight="500" font-size="13">Phone</text><text class="q" x="702" y="328" text-anchor="middle" font-size="11.5">VLAN 50</text></g>
+<g><rect class="b" x="761" y="290" width="94" height="50" rx="10"/><text class="t" x="808" y="311" text-anchor="middle" font-weight="500" font-size="13">TV</text><text class="q" x="808" y="328" text-anchor="middle" font-size="11.5">VLAN 70</text></g>
+<g><rect class="b" x="655" y="368" width="200" height="50" rx="10"/><text class="t" x="755" y="389" text-anchor="middle" font-weight="500" font-size="13">Laptops and phones</text><text class="q" x="755" y="406" text-anchor="middle" font-size="11.5">Wi-Fi · VLANs 10 and 98</text></g>
+<line x1="24" y1="506" x2="56" y2="506" stroke="var(--w1)" stroke-width="2"/><text class="t" x="66" y="510" font-size="13">PPPoE internet</text>
+<line x1="200" y1="506" x2="232" y2="506" stroke="var(--trunk)" stroke-width="4"/><text class="t" x="242" y="510" font-size="13">VLAN trunk</text>
+<line x1="360" y1="506" x2="392" y2="506" stroke="var(--wg)" stroke-width="2.5" stroke-dasharray="8 5"/><text class="t" x="402" y="510" font-size="13">WireGuard, routed (no multicast)</text>
+<g class="planned"><rect x="24" y="526" width="32" height="16" rx="4" fill="none" stroke="var(--axis)" stroke-dasharray="5 4"/><text class="t" x="66" y="538" font-size="13">Planned add-on</text></g>
+</svg></div>
+<p class="note">Casting discovery stays inside each house: mDNS is repeated only between VLANs 10 and 70 at Westwick, and WireGuard carries no multicast.</p>
+</section>
+
+<section id="s-switches" class="sheet" hidden>
+<header>@@LOGO@@<h1>Switch Layout</h1></header>
+<p class="site">Westwick · Poppycott</p><hr class="r">
+<div id="units"></div>
+<div class="legend" id="legend"></div>
+<p class="note">Select a port for its details. Coloured plugs mark ports with a cable fitted; empty ports show their VLAN in coloured text. T = trunk.</p>
+<h2>Switch uplinks · Westwick</h2>
+<div class="scroll"><table><thead><tr><th>From</th><th>To</th><th>Medium</th><th>Carries</th></tr></thead><tbody id="uplinks"></tbody></table></div>
+<p class="note">CRS354, CSS610 and US-8 port numbers are not surveyed yet; the faceplates for those switches go here once they are.</p>
+</section>
+
+<section id="s-westwick" class="sheet" hidden>
+<header>@@LOGO@@<h1>Westwick IP Schedule</h1></header>
+<p class="site">Westwick · 10.10.0.0/16</p><hr class="r">
+<div class="bar" id="pick-ww"></div>
+<div class="vhead" id="vh-ww"></div>
+<div class="bar"><button data-copy="ww">Copy as CSV</button><button data-reset="ww">Reset sheet</button><button data-free="ww" aria-pressed="false">Show free addresses</button></div>
+<div class="scroll"><table class="ipt"><thead><tr><th>IP</th><th>Description</th><th>Location</th><th>Hostname</th><th>MAC Address</th><th>Previous IP</th><th>Credentials</th><th>DHCP or Static</th><th>Notes</th></tr></thead><tbody id="ip-ww" class="hidefree"></tbody></table></div>
+<p class="note">Cells are editable and saved in this browser only; Copy as CSV moves them into the master spreadsheet. Gateway is .1, reservations use .2 to .99 in the blocks shown, and DHCP hands out .100 to .249. Previous IP is the address on the old flat 10.10.0.0/16 network. Static means set on the device itself, so it must be changed there at cutover. Passwords stay in the vault; Credentials holds the vault entry name.</p>
+</section>
+
+<section id="s-poppycott" class="sheet" hidden>
+<header>@@LOGO@@<h1>Poppycott IP Schedule</h1></header>
+<p class="site">Poppycott · 10.11.0.0/16</p><hr class="r">
+<div class="bar" id="pick-pc"></div>
+<div class="vhead" id="vh-pc"></div>
+<div class="bar"><button data-copy="pc">Copy as CSV</button><button data-reset="pc">Reset sheet</button><button data-free="pc" aria-pressed="false">Show free addresses</button></div>
+<div class="scroll"><table class="ipt"><thead><tr><th>IP</th><th>Description</th><th>Location</th><th>Hostname</th><th>MAC Address</th><th>Previous IP</th><th>Credentials</th><th>DHCP or Static</th><th>Notes</th></tr></thead><tbody id="ip-pc" class="hidefree"></tbody></table></div>
+<p class="note">Same scheme as Westwick with 10.11 in place of 10.10. VLANs 40 and 60 are configured with nothing on them yet, so IoT and cameras can be added by assigning a port or SSID.</p>
+</section>
+
+<section id="s-firewall" class="sheet" hidden>
+<header>@@LOGO@@<h1>Firewall and Services</h1></header>
+<p class="site">Westwick · Poppycott</p><hr class="r">
+<h2>Policy between VLANs and sites</h2>
+<div class="scroll"><table><thead><tr><th>Source</th><th>Destination</th><th>Rule</th></tr></thead><tbody id="fw"></tbody></table></div>
+<p class="note">Default deny between VLANs and on the tunnel. Every rule applies at both sites unless it names one.</p>
+<h2>Published services · Westwick</h2>
+<div class="scroll"><table><thead><tr><th>Service</th><th>Protocol</th><th>WAN ports</th><th>Target</th><th>Allowed source</th><th>Status</th></tr></thead><tbody id="pub"></tbody></table></div>
+<p class="note">Poppycott publishes nothing; its only inbound traffic is the WireGuard tunnel it opens itself.</p>
+</section>
+
+<section id="s-migration" class="sheet" hidden>
+<header>@@LOGO@@<h1>Migration</h1></header>
+<p class="site">Westwick · from OPNsense to RB5009</p><hr class="r">
+<div id="mig-tot"></div>
+<h2>Rows to check before cutover</h2>
+<div class="scroll"><table><thead><tr><th>Status</th><th>New IP</th><th>Device</th><th>Previous IP</th><th>Why</th></tr></thead><tbody id="mig"></tbody></table></div>
+<h2>Cutover order</h2>
+<div class="notes"><ol id="cut"></ol></div>
+<h2>Retired</h2>
+<div class="scroll"><table><thead><tr><th>Item</th><th>Old IP</th><th>MAC</th><th>Notes</th></tr></thead><tbody id="ret"></tbody></table></div>
+</section>
+
+<section id="s-notes" class="sheet" hidden>
+<header>@@LOGO@@<h1>Design Notes</h1></header>
+<p class="site">Westwick · Poppycott</p><hr class="r">
+<div class="notes">@@NOTES@@</div>
+</section>
+</main>
+<script>
+{
+const D=@@DATA@@;
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const $=s=>document.querySelector(s);
+const VC=v=>`var(--v${v})`;
+/* overview */
+$('#vlans').innerHTML=D.vlans.map(x=>`<tr><td><span class="chip"><i style="background:${VC(x.id)}"></i>${x.id}</span></td><td>${esc(x.d)}</td><td class="mono">${esc(x.ww||'Not used')}</td><td class="mono">${esc(x.pc||'Not used')}</td><td class="mono">${esc(x.dh)}</td><td class="mono">${esc(x.gw)}</td><td>${esc(x.wifi)}</td></tr>`).join('');
+$('#wans').innerHTML=D.wans.map(x=>`<div class="wan"><div class="h"><b><span class="dot" style="background:var(--w1)"></span>${esc(x.w)}</b><span class="sp">${esc(x.sp)}</span></div><dl>${x.f.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`).join('');
+$('#links').innerHTML=D.links.map(r=>`<tr><td><span class="chip"><i style="background:var(--wg)"></i>${esc(r[0])}</span></td><td class="mono">${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+$('#devs').innerHTML=D.devs.map(r=>`<tr class="${/planned/i.test(r[1])?'planned':''}"><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="mono">${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join('');
+/* faceplates */
+$('#units').innerHTML=D.units.map((u,ui)=>`<div class="unit"><h3>${esc(u.name)}</h3><p class="sub">${esc(u.sub)}</p><div class="chassis"><span class="brand">MikroTik</span>${u.groups.map((g,gi)=>`<div class="ports">${g.map((p,pi)=>{const s=p.k==='s';const c=p.v==='T'?'var(--trunk)':p.v==='W'?'var(--w1)':p.v===''?'var(--axis)':VC(p.v);const lbl=p.v===''?'–':p.v;return `<button class="port" id="p-${ui}-${gi}-${pi}" aria-pressed="false" aria-label="Port ${esc(p.n)}: ${esc(p.dev)}"><span class="silk">${esc(p.silk||'')}</span><span class="n">${esc(p.n)}</span>${s?`<span class="cage">${p.on?`<span class="mod" style="--c:${c}">${lbl}</span>`:`<span class="vl" style="color:color-mix(in srgb,${c} 55%,#fff)">${lbl}</span>`}</span>`:`<span class="jack">${p.on?`<span class="plug" style="--c:${c}">${lbl}</span>`:`<span class="vl" style="color:color-mix(in srgb,${c} 55%,#fff)">${lbl}</span>`}</span>`}</button>`}).join('')}</div>`).join('')}</div><div class="detail" id="d-${ui}" aria-live="polite"><p class="hint">Select a port.</p></div></div>`).join('');
+$('#legend').innerHTML=[...D.vlans.map(x=>[VC(x.id),`VLAN ${x.id} ${x.d}`]),['var(--trunk)','Trunk'],['var(--w1)','WAN']].map(([c,t])=>`<span><i style="background:${c}"></i>${esc(t)}</span>`).join('');
+document.querySelectorAll('.port').forEach(b=>b.addEventListener('click',()=>{const [,ui,gi,pi]=b.id.split('-').map(Number);const p=D.units[ui].groups[gi][pi];b.closest('.unit').querySelectorAll('.port').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');
+ $('#d-'+ui).innerHTML=`<dl><dt>Port</dt><dd class="mono">${esc(p.name)}</dd><dt>Connects to</dt><dd>${esc(p.dev)}</dd><dt>Mode</dt><dd>${esc(p.mode)}</dd><dt>VLANs</dt><dd>${esc(p.vls)}</dd></dl>`;}));
+$('#uplinks').innerHTML=D.uplinks.map(r=>`<tr class="${/planned/i.test(r[0]+r[1])?'planned':''}"><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+/* IP sheets */
+const COLS=['IP','Description','Location','Hostname','MAC Address','Previous IP','Credentials','DHCP or Static','Notes'];
+const cur={ww:null,pc:null};
+const KEY=(s,v)=>`tm-westwick-v1-ip-${s}-${v}`;
+const build=(s,v)=>{const site=D.sites[s];const m=new Map(site.seed[v].map(r=>[r[0],r]));const rows=[];for(let i=1;i<=99;i++){const r=m.get(i);rows.push(r?[`${site.pre}.${v}.${i}`,...r.slice(1)]:[`${site.pre}.${v}.${i}`,'','','','','','','',''])}return rows};
+const load=(s,v)=>{try{const x=localStorage.getItem(KEY(s,v));if(x)return JSON.parse(x)}catch(e){}return build(s,v)};
+const save=(s,v)=>{const rows=[...document.querySelectorAll(`#ip-${s} tr[data-ip]`)].map(tr=>[...tr.cells].map(td=>{const q=td.querySelector('select');return q?q.value:td.textContent}));try{localStorage.setItem(KEY(s,v),JSON.stringify(rows))}catch(e){}return rows};
+const cls=x=>x==='Static'?'st':x==='Reservation'?'rs':x==='DHCP'?'dh':'';
+const oct=ip=>Number(ip.split('.')[3]);
+const isEmpty=r=>r.slice(1,7).concat(r.slice(8)).every(c=>!String(c).trim());
+const render=s=>{const site=D.sites[s],v=cur[s];const vl=D.vlans.find(x=>x.id===v);const rows=load(s,v);
+ $('#vh-'+s).innerHTML=`<span class="chip"><i style="background:${VC(v)}"></i><b>VLAN ${v} · ${esc(vl.d)}</b></span><span class="mono">${site.pre}.${v}.0/24</span><span>Gateway <span class="mono">${site.pre}.${v}.1</span></span><span>DHCP <span class="mono">${esc(vl.dh)}</span></span>`;
+ $('#ip-'+s).innerHTML=site.blocks[v].map(([a,b,t])=>{const rs=rows.filter(r=>oct(r[0])>=a&&oct(r[0])<=b);const used=rs.filter(r=>!isEmpty(r)).length;return `<tr class="grp-h"><td colspan="9"><span class="chip">${esc(t)}</span><span class="rng mono">.${a} to .${b}</span><span class="cnt">${used} in use</span></td></tr>`+rs.map(r=>`<tr data-ip class="${isEmpty(r)?'empty':''}">${r.map((x,i)=>i===0?`<td class="mono">${esc(x)}</td>`:i===7?`<td><select class="${cls(x)}" aria-label="DHCP or Static for ${esc(r[0])}"><option></option>${['Static','Reservation','DHCP'].map(o=>`<option${o===x?' selected':''}>${o}</option>`).join('')}</select></td>`:`<td contenteditable="true"${i===4||i===5?' class="mono"':''}>${esc(x)}</td>`).join('')}</tr>`).join('')}).join('');
+ document.querySelectorAll(`#pick-${s} button`).forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.v)===v)));};
+['ww','pc'].forEach(s=>{const site=D.sites[s];cur[s]=site.vl[0];
+ $('#pick-'+s).innerHTML=site.vl.map(v=>`<button data-v="${v}" aria-pressed="false"><i style="background:${VC(v)}"></i>${v} ${esc(D.vlans.find(x=>x.id===v).d)}</button>`).join('');
+ $('#pick-'+s).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur[s]=Number(b.dataset.v);render(s)});
+ const tb=$('#ip-'+s);tb.addEventListener('input',e=>{save(s,cur[s]);const tr=e.target.closest('tr');if(tr)tr.classList.toggle('empty',isEmpty([...tr.cells].map(td=>td.textContent)))});
+ tb.addEventListener('change',e=>{if(e.target.tagName==='SELECT')e.target.className=cls(e.target.value);save(s,cur[s])});render(s)});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const s=b.dataset.copy;const rows=save(s,cur[s]);const csv=[['VLAN',...COLS],...rows.map(r=>[cur[s],...r])].map(r=>r.map(c=>/[",\n]/.test(String(c))?'"'+String(c).replace(/"/g,'""')+'"':c).join(',')).join('\n');try{await navigator.clipboard.writeText(csv);b.textContent='Copied'}catch(e){b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy as CSV',1500)}));
+document.querySelectorAll('[data-free]').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));$('#ip-'+b.dataset.free).classList.toggle('hidefree',!on);b.textContent=on?'Hide free addresses':'Show free addresses'}));
+document.querySelectorAll('[data-reset]').forEach(b=>b.addEventListener('click',()=>{const s=b.dataset.reset;if(b.dataset.armed){try{localStorage.removeItem(KEY(s,cur[s]))}catch(e){}render(s);b.textContent='Reset sheet';delete b.dataset.armed}else{b.dataset.armed=1;b.textContent='Click again to reset'}}));
+/* firewall */
+$('#fw').innerHTML=D.fw.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+const SC={Keep:'st-k',Verify:'st-v',New:'st-n',TBC:'st-t',Spare:'st-s',Retire:'st-r'};
+const pill=s=>`<span class="chip"><i class="${SC[s]||''}"></i>${esc(s)}</span>`;
+$('#pub').innerHTML=D.pub.map(r=>`<tr class="${r[5]==='Retire'?'dim':''}"><td>${esc(r[0])}${r[6]?`<br><span class="q" style="color:var(--muted);font-size:12.5px">${esc(r[6])}</span>`:''}</td><td>${esc(r[1])}</td><td class="mono">${esc(r[2])}</td><td class="mono">${esc(r[3])}</td><td class="mono">${esc(r[4])}</td><td>${pill(r[5])}</td></tr>`).join('');
+/* migration */
+const cnt=k=>D.status.filter(r=>r[0]===k).length;
+$('#mig-tot').innerHTML=`<div class="totals">${['Keep','New','Verify','TBC','Spare'].map(k=>`<div class="tot"><span><i class="${SC[k]}"></i>${k}</span><b>${cnt(k)}</b></div>`).join('')}<div class="tot"><span><i class="st-r"></i>Retired</span><b>${D.ret.length}</b></div></div>`;
+$('#mig').innerHTML=D.status.filter(r=>['Verify','TBC','Spare'].includes(r[0])).map(r=>`<tr><td>${pill(r[0])}</td><td class="mono">${esc(r[1])}</td><td>${esc(r[2])}</td><td class="mono">${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join('');
+$('#cut').innerHTML=D.cut.map(x=>`<li>${esc(x)}</li>`).join('');
+$('#ret').innerHTML=D.ret.map(r=>`<tr><td>${esc(r[0])}</td><td class="mono">${esc(r[1])}</td><td class="mono">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+/* planned toggle */
+{const b=$('#tog-planned'),f=$('#topo');let on=true;try{if(localStorage.getItem('tm-westwick-planned')==='0')on=false}catch(e){}const set=v=>{on=v;b.setAttribute('aria-pressed',String(v));f.classList.toggle('hide-planned',!v);try{localStorage.setItem('tm-westwick-planned',v?'1':'0')}catch(e){}};set(on);b.addEventListener('click',()=>set(!on));}
+/* tabs */
+const V=[['overview','Network Overview'],['topology','Topology'],['switches','Switch Layout'],['westwick','Westwick IPs'],['poppycott','Poppycott IPs'],['firewall','Firewall'],['migration','Migration'],['notes','Design Notes']];
+$('#tabs').innerHTML=V.map(([k,t])=>`<a href="#${k}">${t}</a>`).join('');
+const show=()=>{const h=location.hash.slice(1);const c=V.some(v=>v[0]===h)?h:'overview';V.forEach(([k])=>{$('#s-'+k).hidden=k!==c});document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const act=$('#tabs a[aria-current]');if(act)act.scrollIntoView({block:'nearest',inline:'nearest'})};
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});show();
+}
+</script></body></html>

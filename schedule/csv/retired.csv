@@ -1,0 +1,13 @@
+Item,Old IP,MAC,Notes
+OPNsense router,10.10.0.1,,Replaced by RB5009. Keep on standby until cutover is proven
+Zestwick iDRAC,10.10.0.14,f0:1f:af:f0:3a:cb,Server retired
+Maxim - Chromecast Audio,10.10.7.28,54:60:09:f6:72:2a,Legacy; Music Assistant replaces it
+Bathroom - Chromecast Audio,10.10.7.29,54:60:09:e5:0d:a2,Legacy
+Kitchen - Chromecast Audio,10.10.7.30,54:60:09:ed:d7:9a,Legacy
+Everywhere - Chromecast Audio,10.10.7.31,54:60:09:e1:fb:92,Legacy
+Master Bedroom - Google TV,10.10.7.34,38:86:f7:50:9f:58,Dongle removed
+openHAB Dante interface,10.10.8.4,00:1d:c1:80:ac:cc,openHAB gone. Hardware could be reused in VLAN 80
+Nginx Proxy Manager,10.10.1.4,,"Old wildcard DNS target, already disabled"
+Old UniFi TARDIS switch MAC,10.10.0.2,f0:9f:c2:06:32:fa,TARDIS switch is now the CRS354
+Dante DHCP pool by MAC prefix,10.10.8.101-254,00:1d:c1,Replaced by VLAN 80
+Static IP Guests range,10.10.3.101+,,Lewis and George move into Trusted

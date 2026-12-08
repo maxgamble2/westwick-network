@@ -1,0 +1,11 @@
+Service,Protocol,WAN ports,Target,Allowed source,Status,Notes
+"Public Caddy (websites, Shlink, Authentik, Pelican Panel)",TCP,"80, 443",10.10.30.2,Any,Keep,Was the Docker host 10.10.1.6. Add UDP 443 if using HTTP/3
+Minecraft (Pelican Wings),TCP/UDP,25565-25575,10.10.30.3,Any,Keep,
+Factorio (Pelican Wings),UDP,34197-34207,10.10.30.3,Any,Keep,
+A&A SIP and RTP,UDP,"5000-5099, 10000-20000",10.10.50.2,"81.187.30.110-119, 90.155.3.0/24, 90.155.103.0/24",Keep,Address list aa-sip
+WireGuard,UDP,51820,RB5009 (input),Any,New,Site-to-site and roaming
+Stalwart SMTP,TCP,25,10.10.30.2,Any,TBC,Not running. Test whether Trooli allows port 25 first
+Plex,TCP,32400,10.10.20.4,Any,TBC,"Decide: keep forward, WireGuard only, or via public Caddy"
+Parsec to MAXIM-JONNY,UDP,8000-8010,,Any,Retire,Use Parsec's relay or WireGuard
+NoMachine to MAXIM-JONNY,TCP/UDP,4000,,Any,Retire,Use over WireGuard
+OpenVPN,UDP,1194,,Any,Retire,Replaced by WireGuard
