@@ -49,7 +49,7 @@ add(W, 99, 21, "unifi", "UniFi Network application", "Proxmox (VM/LXC)", "", "St
 
 # ---- 10 Trusted
 add(W, 10, 1, "ww-rb5009", "Gateway", "", "", "Gateway", "10.10.0.1", "New", "DHCP: router as DNS and NTP")
-add(W, 10, 11, "MAXIM-JONNY", "Workstation", "Maxim's Room", "04:42:1a:eb:6e:95", old="10.10.3.1", notes="RME Digiface Dante is its own AoIP device. Parsec/NoMachine forwards retire: use WireGuard")
+add(W, 10, 11, "MAXIM-JONNY", "Workstation", "Maxim's Room", "04:42:1a:eb:6e:95", old="10.10.3.1", notes="RME Digiface Dante is its own AoIP device. Parsec/NoMachine forwards dropped at the router swap: use over WireGuard")
 add(W, 10, 12, "MAXIM-GEOFF", "Workstation", "Maxim's Room", "1c:87:2c:46:e2:92", old="10.10.3.2", notes="Runs DVS: second NIC in VLAN 80")
 add(W, 10, 13, "MAXIM-PHOENIX", "Workstation", "Maxim's Room", "9c:bf:0d:00:41:23", old="10.10.3.3", status="Verify", notes="OPNsense MAC; 2024 schedule had 14:ac:60:29:87:cf")
 add(W, 10, 14, "MAXIM-XPS", "Laptop", "Maxim's Room", "9c:b6:d0:f2:7d:6b", old="10.10.3.4")
@@ -198,8 +198,8 @@ PUBLISHED = [
     ("WireGuard", "UDP", "51820", "RB5009 (input)", "Any", "New", "Site-to-site and roaming"),
     ("Stalwart SMTP", "TCP", "25", "10.10.30.2", "Any", "TBC", "Not running. Test whether Trooli allows port 25 first"),
     ("Plex", "TCP", "32400", "10.10.20.4", "Any", "TBC", "Decide: keep forward, WireGuard only, or via public Caddy"),
-    ("Parsec to MAXIM-JONNY", "UDP", "8000-8010", "", "Any", "Retire", "Use Parsec's relay or WireGuard"),
-    ("NoMachine to MAXIM-JONNY", "TCP/UDP", "4000", "", "Any", "Retire", "Use over WireGuard"),
+    ("Parsec to MAXIM-JONNY", "UDP", "8000-8010", "", "Any", "Retire", "Dropped at the router swap; use over WireGuard"),
+    ("NoMachine to MAXIM-JONNY", "TCP/UDP", "4000", "", "Any", "Retire", "Dropped at the router swap; use over WireGuard"),
     ("OpenVPN", "UDP", "1194", "", "Any", "Retire", "Replaced by WireGuard"),
 ]
 

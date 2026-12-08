@@ -6,6 +6,6 @@ A&A SIP and RTP,UDP,"5000-5099, 10000-20000",10.10.50.2,"81.187.30.110-119, 90.1
 WireGuard,UDP,51820,RB5009 (input),Any,New,Site-to-site and roaming
 Stalwart SMTP,TCP,25,10.10.30.2,Any,TBC,Not running. Test whether Trooli allows port 25 first
 Plex,TCP,32400,10.10.20.4,Any,TBC,"Decide: keep forward, WireGuard only, or via public Caddy"
-Parsec to MAXIM-JONNY,UDP,8000-8010,,Any,Retire,Use Parsec's relay or WireGuard
-NoMachine to MAXIM-JONNY,TCP/UDP,4000,,Any,Retire,Use over WireGuard
+Parsec to MAXIM-JONNY,UDP,8000-8010,,Any,Retire,Dropped at the router swap; use over WireGuard
+NoMachine to MAXIM-JONNY,TCP/UDP,4000,,Any,Retire,Dropped at the router swap; use over WireGuard
 OpenVPN,UDP,1194,,Any,Retire,Replaced by WireGuard

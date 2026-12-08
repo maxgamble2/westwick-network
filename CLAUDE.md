@@ -25,7 +25,7 @@ Current reservations come from the OPNsense config, not the 2024 spreadsheet. Th
 
 Published copies on claude.ai (all private to the owner):
 
-- Page: https://claude.ai/artifact/EE86cQKiozGKbSvXjcmRAr (slug `6b1bd858-d667-4265-affa-ad699980d6eb`, last version `1796771572-7230`, published 8 December 2026 from `site/index.html`).
+- Page: https://claude.ai/artifact/EE86cQKiozGKbSvXjcmRAr (slug `6b1bd858-d667-4265-affa-ad699980d6eb`, last version `1796771661-05ca`, published 8 December 2026 from `site/index.html`).
 - IP schedule Sheet: https://claude.ai/artifact/1vuUKiSJKQjLyQ2JyUA9BP (slug `0786c19a-6681-4700-8d29-43963184ba52`). Status column is a dropdown used as the migration checklist.
 - Whiteboard: https://claude.ai/artifact/LzDDeBh5bduFRL4j2s41Ny (slug `a1da8f1b-3869-4385-a38f-00a3b2393732`). Topology, VLAN table, firewall table, open questions and to-do list.
 
@@ -80,7 +80,7 @@ Dropped: 5G transit (no 5G backup), the cloud relay (not now), the third site (n
 - AoIP: Studio PC's USB Dante interface and MAXIM-JONNY's RME Digiface Dante are their own VLAN 80 devices. MAXIM-GEOFF, Lounge PC and Workshop PC run DVS and need a second network port on VLAN 80; may move to AES67 (PTPv2, needs AES67 mode on Dante devices). US-8 studio uplink is 1G copper; a separate AoIP-only cable from the CRS354 to the studio is planned, and the US-8 should later be replaced by a MikroTik CRS.
 - Intrusion detection: CrowdSec reading Caddy and PBX logs, caddy-crowdsec-bouncer with AppSec in the public Caddy, cs-routeros-bouncer pushing bans to the RB5009 raw table over api-ssl. Suricata on a CRS354 mirror port later.
 - Public Caddy in the DMZ, internal Caddy in Services with a wildcard certificate by DNS challenge. Split DNS replaces OPNsense NAT reflection.
-- Parsec, NoMachine and OpenVPN port forwards are retired; use WireGuard.
+- Parsec, NoMachine and OpenVPN port forwards are dropped at the router swap (Phase A); WireGuard roaming (phone and laptop) is live and tested from day 1.
 - DNS: each site resolves locally and forwards gambles.cc across the tunnel. Resolver and ad blocking still to choose (RouterOS adlist, AdGuard Home or Technitium).
 - Monitoring: Uptime Kuma pings 10.11.99.1 over the tunnel; mktxp exporter into Grafana with a read-only API user. NUT from the UPS card.
 - Supermicro X11SDV-4C-TP8F becomes the new Proxmox host (name TBC, 10.10.99.11, IPMI .12), SFP+ LAN7/LAN8 to the CRS354. BeepBoop retires to backups. Zestwick is retired.

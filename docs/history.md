@@ -13,3 +13,5 @@
 11. 2024 IP schedule and OPNsense backup merged into the new schedule; Chromecast Audios, Google TV dongle, openHAB, Zestwick, Parsec/NoMachine/OpenVPN forwards retired.
 12. Casting limited to the Nvidia Shield; mDNS repeated between VLANs 10 and 70 only.
 13. Documentation rebuilt in the Clovelly binder style; repository created on the Clovelly pattern.
+14. iVentoy confirmed gone; PXE boot options not carried to the RB5009.
+15. Parsec and NoMachine forwards dropped at the router swap rather than kept through the interim; WireGuard roaming goes live in Phase A.

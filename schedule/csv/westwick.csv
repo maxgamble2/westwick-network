@@ -12,7 +12,7 @@ Westwick,99,Management,10.10.99.14,pdu,Dell PDU,TARDIS,00:23:ae:e2:cc:42,Static,
 Westwick,99,Management,10.10.99.15,ups,TARDIS UPS (network card),TARDIS,00:c0:b7:d6:ce:5e,Static,10.10.0.12,Keep,Feed NUT and Uptime Kuma
 Westwick,99,Management,10.10.99.21,unifi,UniFi Network application,Proxmox (VM/LXC),,Static,10.10.0.13,Keep,Manages U6 Pro and US-8
 Westwick,10,Trusted,10.10.10.1,ww-rb5009,Gateway,,,Gateway,10.10.0.1,New,DHCP: router as DNS and NTP
-Westwick,10,Trusted,10.10.10.11,MAXIM-JONNY,Workstation,Maxim's Room,04:42:1a:eb:6e:95,Reservation,10.10.3.1,Keep,RME Digiface Dante is its own AoIP device. Parsec/NoMachine forwards retire: use WireGuard
+Westwick,10,Trusted,10.10.10.11,MAXIM-JONNY,Workstation,Maxim's Room,04:42:1a:eb:6e:95,Reservation,10.10.3.1,Keep,RME Digiface Dante is its own AoIP device. Parsec/NoMachine forwards dropped at the router swap: use over WireGuard
 Westwick,10,Trusted,10.10.10.12,MAXIM-GEOFF,Workstation,Maxim's Room,1c:87:2c:46:e2:92,Reservation,10.10.3.2,Keep,Runs DVS: second NIC in VLAN 80
 Westwick,10,Trusted,10.10.10.13,MAXIM-PHOENIX,Workstation,Maxim's Room,9c:bf:0d:00:41:23,Reservation,10.10.3.3,Verify,OPNsense MAC; 2024 schedule had 14:ac:60:29:87:cf
 Westwick,10,Trusted,10.10.10.14,MAXIM-XPS,Laptop,Maxim's Room,9c:b6:d0:f2:7d:6b,Reservation,10.10.3.4,Keep,
