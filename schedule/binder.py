@@ -97,8 +97,8 @@ units = [
         [P("s", "SFP", "sfp1", "", 0, "Spare 2.5G SFP cage", "Disabled", "None")]]),
 ]
 uplinks = [
-    ["RB5009 sfp-sfpplus1", "CRS354 sfp-sfpplus4 (today: OPNsense, VLAN 10 untagged)", "10G DAC", "All VLANs tagged"],
-    ["CRS354 sfp-sfpplus2 or sfp-sfpplus3 (sfp-sfpplus3 is labelled CHR today)", "New Proxmox host LAN7 or LAN8", "10G SFP+", "20, 30, 40, 99 tagged"],
+    ["RB5009 sfp-sfpplus1", "CRS354 sfp-sfpplus2", "10G DAC", "All VLANs tagged"],
+    ["CRS354 sfp-sfpplus3, and sfp-sfpplus4 once OPNsense is gone", "New Proxmox host LAN7 or LAN8", "10G SFP+", "20, 30, 40, 99 tagged"],
     ["CRS354 QSFP+ 1 (qsfpplus1-1 to -4, 802.3ad bond)", "BeepBoop", "4 x 10G LACP", "99 tagged; 20 while services move"],
     ["CRS354 sfp-sfpplus1", "CSS610 · Maxim's Room", "10G SFP+", "10, 40, 50, 70, 80, 98, 99 tagged"],
     ["CRS354 copper", "US-8 · Studio", "1G", "10, 40, 50, 70, 99 tagged; 80 until the AoIP cable is in"],
@@ -130,16 +130,14 @@ pub = rows("published.csv")
 status = [[r[10], r[3], r[5] + (f" ({r[4]})" if r[4] and r[4] not in r[5] else ""), r[9], r[11]]
           for r in rows("westwick.csv") + rows("poppycott.csv") if not r[5].startswith("Gateway")]
 cut = [
-    "Survey: export the OPNsense ARP table, DHCP leases and the UniFi client list; fill in the missing MACs and the CRS354 port numbers.",
-    "Build the RB5009 off the live network: VLAN interfaces on sfp-sfpplus1, DHCP scopes, firewall, WireGuard, mDNS repeater on 10 and 70. Leave the PPPoE client and DHCP servers disabled.",
-    "Configure the CRS354 bridge with VLAN filtering, the trunks in Switch Layout, and IGMP snooping with the querier on VLAN 80.",
-    "The old flat 10.10.0.0/16 overlaps every new subnet, so devices on it treat new addresses as local. Move everything in one window; proxy ARP on a temporary legacy interface is the fallback if that is not possible.",
-    "In the window: disable DHCP and the LAN on OPNsense but leave it powered; set the RB5009 ether1 MAC to D4:92:5E:9F:11:31; enable PPPoE; enable DHCP with 10-minute leases for the first day. Parsec, NoMachine and OpenVPN forwards are not carried over.",
-    "Before leaving the house, connect your phone and laptop over WireGuard roaming from outside (mobile data) and reach MAXIM-JONNY and the Management VLAN.",
-    "Readdress devices that hold a static address on the device itself (Static in the IP sheets), and update the Crestron program for the new BLU-800, BLU-326DA and Extron addresses.",
+    "Survey: fill in the missing MACs and which device is on each CRS354 port.",
+    "Phase A preparation: build the RB5009 on the bench, then connect its sfp-sfpplus1 to CRS354 sfp-sfpplus2 (trunk, VLAN 10 tagged with the rest) while OPNsense stays on sfp-sfpplus4. Keep its VLAN 10 addresses, DHCP and PPPoE disabled so the two routers never answer at once.",
+    "Phase A swap: disable OPNsense LAN and DHCP but leave it powered; set RB5009 ether1 MAC to D4:92:5E:9F:11:31 and move the WAN cable; enable PPPoE, 10.10.0.1/16 and 10.10.10.1/24 on VLAN 10, proxy ARP, and DHCP with the 56 current reservations and 10-minute leases for the first day. Parsec, NoMachine and OpenVPN forwards are not carried over.",
+    "Before leaving the house, connect your phone and laptop over WireGuard roaming from outside (mobile data) and reach MAXIM-JONNY and the Management VLAN. Everything else should work exactly as before.",
+    "Phase B, a group at a time, weeks apart if needed: Trusted devices change only their reservation (same VLAN, new address). Other groups move port or SSID to their VLAN, take their new reservation, and the service address list follows them. Readdress devices with a static address on the device itself, and update the Crestron program for the new BLU-800, BLU-326DA and Extron addresses.",
     "Recreate the published services on the DMZ and check them from outside the house.",
     "Bring up Poppycott: VLANs on the hAP ax S, WireGuard to Westwick, phone registration to 10.10.50.2.",
-    "Export all three configurations to the git repository, then raise DHCP lease times.",
+    "Phase C: once nothing answers on the old ranges, remove 10.10.0.1/16, proxy ARP and the old leases from VLAN 10; disconnect OPNsense from sfp-sfpplus4; move switch management to VLAN 99 only; export all three configurations to the repository and raise lease times.",
 ]
 ret = rows("retired.csv")
 

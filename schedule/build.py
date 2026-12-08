@@ -99,7 +99,7 @@ add(W, 40, 3, "atios", "ATIOS Smartcore", "Loft Cabinet", "d0:17:b7:01:39:54", "
 add(W, 40, 4, "ems-esp", "EMS ESP (boiler)", "Kitchen", "28:05:a5:50:fc:5c", "Static", "10.10.4.4", "Verify", "Static on device. MAC from the UniFi export (Wi-Fi)")
 add(W, 40, 21, "E1EXD1XD3-E35122", "EV Charger", "", "52:88:35:e3:51:22", old="10.10.4.21", notes="OPNsense hands it DNS 1.1.1.1 and 8.8.8.8")
 add(W, 40, 22, "ENC28J38C9E4", "Doorbell Arduino", "Workshop", "42:55:5e:38:c9:e4", old="10.10.4.22")
-add(W, 40, 23, "westwick-doorbell", "Westwick Doorbell", "Workshop", "a0:b7:65:cc:94:d7", "Static", "10.10.4.23", "Keep", "Static on device: change on the device")
+add(W, 40, 23, "westwick-doorbell", "Westwick Doorbell", "Workshop", "a0:b7:65:cc:94:d7", "Static", "10.10.4.23", "Keep", "Static on device: change on the device. CRS354 ether1, PoE forced on at high voltage (needed by the doorbell)")
 add(W, 40, 24, "squeezelite-westwick", "Westwick Hifi ESP32 (Squeezelite)", "TARDIS", "8c:4f:00:60:13:57", old="", notes="Moved from AV so it reaches Music Assistant on its own subnet. Not reserved in OPNsense; 2024 schedule had 10.10.7.37")
 add(W, 40, 31, "maxim-fan", "Maxim - Ceiling Fan Sonoff", "Maxim's Room", "d8:f1:5b:8d:9d:93", old="10.10.4.31")
 add(W, 40, 32, "maxim-shelf", "Maxim - Shelf Lights Sonoff", "Maxim's Room", "80:7d:3a:68:7c:40", old="10.10.4.32")
