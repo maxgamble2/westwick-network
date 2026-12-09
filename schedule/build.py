@@ -171,10 +171,10 @@ add(P, 99, 1, "pc-hap", "Router + AP: hAP ax S (gateway)", "", "", "Gateway", ""
 add(P, 10, 1, "pc-hap", "Gateway", "", "", "Gateway", "", "New", "Wi-Fi: laptops, phones")
 add(P, 40, 1, "pc-hap", "Gateway", "", "", "Gateway", "", "New", "Created empty for future IoT")
 add(P, 50, 1, "pc-hap", "Gateway", "", "", "Gateway", "", "New", "Queue VoIP first on the 20 Mbps upload")
-add(P, 50, 11, "", "Poppycott phone", "", "", "Reservation", "", "New", "Registers to PBX 10.10.50.2 over the tunnel. MAC TBC")
+add(P, 50, 11, "", "Poppycott phone", "", "", "Reservation", "", "New", "Registers to PBX 10.10.50.2 over the tunnel. Wired to ether2 (assumed). MAC TBC")
 add(P, 60, 1, "pc-hap", "Gateway", "", "", "Gateway", "", "New", "Created empty for future cameras")
 add(P, 70, 1, "pc-hap", "Gateway", "", "", "Gateway", "", "New")
-add(P, 70, 11, "", "Poppycott TV", "", "", "Reservation", "", "New", "MAC TBC")
+add(P, 70, 11, "", "Poppycott TV", "", "", "Reservation", "", "New", "On the Poppycott SSID (Trusted) until wired to ether3; reservation applies once wired. MAC TBC")
 add(P, 98, 1, "pc-hap", "Gateway", "", "", "Gateway", "", "New", "Internet only")
 
 # ---------------------------------------------------------------- tunnels

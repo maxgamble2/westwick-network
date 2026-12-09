@@ -53,8 +53,8 @@ wans = [
     dict(w="Westwick · Trooli", sp="2 Gbps", f=[["Role", "All Westwick traffic; WireGuard hub"], ["Interface", "RB5009 ether1 (2.5GbE)"],
          ["Addressing", "PPPoE, static public IPv4"], ["WAN MAC", "D4:92:5E:9F:11:31, carried over from OPNsense"],
          ["Inbound", "Caddy, game servers, A&A SIP, WireGuard"]]),
-    dict(w="Poppycott", sp="70 / 20 Mbps", f=[["Role", "All Poppycott traffic"], ["Interface", "hAP ax S WAN port"],
-         ["Addressing", "PPPoE"], ["Tunnel MTU", "1432 (1412 if the tunnel runs over IPv6)"], ["Inbound", "None; the tunnel is opened from Poppycott"]]),
+    dict(w="Poppycott", sp="70 / 20 Mbps", f=[["Role", "All Poppycott traffic"], ["Interface", "hAP ax S ether1"],
+         ["Addressing", "EE over Openreach FTTP: PPPoE on VLAN 101, ONT on ether1"], ["Tunnel MTU", "1432 (1412 if the tunnel runs over IPv6)"], ["Inbound", "None; the tunnel is opened from Poppycott"]]),
 ]
 links = [
     ["Site to site", "10.0.255.1 ↔ 10.0.255.2 /30", "Routed 10.0.0.0/8; no multicast", "Westwick listens on UDP 51820 at the static IP; Poppycott dials out"],
@@ -89,10 +89,10 @@ units = [
          *[P("j", str(i), f"ether{i}", "", 0, "Spare, not in use", "Disabled", "None") for i in range(2, 8)],
          P("j", "8", "ether8", "99", 0, "Break-glass management port", "Access", "99 untagged")]]),
     dict(name="MikroTik hAP ax S", sub="Poppycott router and access point · 10.11.99.1", groups=[
-        [P("j", "1", "ether1", "W", 1, "Poppycott line", "WAN", "PPPoE"),
-         P("j", "2", "ether2", "50", 0, "Phone, if wired", "Access", "50 untagged"),
-         P("j", "3", "ether3", "70", 0, "TV, if wired", "Access", "70 untagged"),
-         P("j", "4", "ether4", "10", 0, "Spare", "Access", "10 untagged"),
+        [P("j", "1", "ether1", "W", 1, "Openreach ONT", "WAN", "EE PPPoE on VLAN 101"),
+         P("j", "2", "ether2", "50", 1, "Phone", "Access", "50 untagged"),
+         P("j", "3", "ether3", "70", 0, "TV, once wired (on Wi-Fi for now)", "Access", "70 untagged"),
+         P("j", "4", "ether4", "10", 0, "Spare Trusted port", "Access", "10 untagged"),
          P("j", "5", "ether5", "99", 0, "Break-glass management port", "Access", "99 untagged")],
         [P("s", "SFP", "sfp1", "", 0, "Spare 2.5G SFP cage", "Disabled", "None")]]),
 ]

@@ -2,7 +2,7 @@
 
 Network design and documentation for the Westwick (main) and Poppycott sites, with room for a third. The documentation is produced in the Teapot Media house style, matching the Clovelly project (github.com/maxgamble2/clovelly-network). This file is the working context for Claude Code: decisions so far, current state, and what is still open.
 
-Status as of 8 December 2026: design agreed, cutover plan written, RB5009 config drafted (untested). Westwick still runs OPNsense on a flat 10.10.0.0/16. Next: CRS354 config, then hAP ax S, then the RB5009 bench build.
+Status as of 9 December 2026: design agreed, cutover plan written, RB5009 and hAP ax S configs drafted (untested). The RB5009 is being bench-built in a separate Claude Code session on maxim-phoenix-linux. Westwick still runs OPNsense on a flat 10.10.0.0/16. The full CRS354 config waits until later (user's call, 9 December 2026).
 
 ## Repository layout
 
@@ -17,6 +17,8 @@ Status as of 8 December 2026: design agreed, cutover plan written, RB5009 config
 | `site/index.html` | The "Westwick and Poppycott Network" documentation page. Self-contained, logo embedded. |
 | `config/rb5009.rsc` | Draft RB5009 config in numbered sections, Phase A state (VLAN 10, its DHCP and PPPoE disabled until the swap; section 18 is the swap, 19 is Phase C). |
 | `docs/rb5009-config-explained.md` | Section-by-section explanation of `config/rb5009.rsc` (section numbers match). Keep both in step. |
+| `config/pc-hap.rsc` | Draft Poppycott hAP ax S config in numbered sections. |
+| `docs/pc-hap-config-explained.md` | Section-by-section explanation of `config/pc-hap.rsc`, with tests. Keep both in step. |
 | `config/crs354-phase-a.rsc` | The only CRS354 change for Phase A: sfp-sfpplus2 as the RB5009 trunk (all VLANs tagged; applied 9 December 2026), plus an optional fix for the switch's /32 management address (not applied). |
 | `config/generated/` | Lease scripts from `schedule/leases.py`: `leases-legacy.rsc` (56, on `dhcp-vlan10`), `leases-westwick.rsc` (46, VLANs 40 to 80), `leases-trusted-moves.rsc` (12). |
 | `config/exports/` | Exports of live devices: CRS354 full export (24 November 2026) and its bridge VLAN table after adding sfp-sfpplus2 (9 December 2026; the switch clock reads 24 November because it has no NTP). |
@@ -47,7 +49,7 @@ Published copies on claude.ai (all private to the owner):
 | | Westwick | Poppycott | Third site |
 | --- | --- | --- | --- |
 | Prefix | 10.10.0.0/16 | 10.11.0.0/16 | 10.12.0.0/16 (reserved) |
-| WAN | Trooli 2 Gbps PPPoE, static IPv4, untagged | PPPoE 70 down / 20 up | |
+| WAN | Trooli 2 Gbps PPPoE, static IPv4, untagged | EE over Openreach FTTP, 70 down / 20 up: ONT on ether1, PPPoE on VLAN 101 | |
 | Router | RB5009UG+S+IN (replaces OPNsense) | hAP ax S (router and Wi-Fi AP) | |
 | Role | WireGuard hub | WireGuard spoke | Spoke |
 
@@ -105,12 +107,14 @@ CRS354 today (`config/exports/crs354-2026-11-24.rsc`, RouterOS 7.21.3, identity 
 - [ ] Export the OPNsense ARP table, DHCP leases and UniFi client list; fill missing MACs (CRS354, front door camera, Frame, RME Digiface, three DVS NICs).
 - [ ] Survey CRS354 access ports (which device is on each of ether1 to ether48), CSS610 ports. US-8: port 1 uplink, 2 Studio PC, 3 Shelly Pro 4, 8 Lounge presence.
 - [ ] Name the new Proxmox host.
-- [ ] SSID names for Poppycott (Westwick keeps its three).
+- [ ] Confirm Poppycott SSIDs: assumed `Poppycott` (Trusted) and `Poppycott - Guest` (VLAN 98). The TV uses `Poppycott` until wired to ether3; the phone is assumed wired to ether2.
+- [ ] Export the old hAP ax S config before resetting it (it had speed drops) and compare its PPPoE and Wi-Fi settings with `config/pc-hap.rsc`.
+- [ ] Measure Poppycott upload and set the queue limits in `config/pc-hap.rsc` section 13.
 - [ ] Identify unscheduled wired MACs seen by UniFi: 04:f4:1c:90:ba:6a and :87 (probably the CRS354 and CSS610), 00:1d:c1:1a:ac:2c (Audinate, probably the RME Digiface), 00:16:91:01:9c:2c (Moser-Baer), b4:3a:45:a4:f0:27, 10:51:db:8c:20:7b, 50:78:7d:16:98:73 and :9a:4f, 08:3b:c1:64:65:80. The retired openHAB Dante interface (00:1d:c1:80:ac:cc) was still seen on 29 October 2026.
 - [ ] Confirm where Plex runs (10.10.1.3 or 10.10.1.7) and its remote access.
 - [ ] Test whether Trooli allows port 25 before reviving Stalwart (its NAT rule has no WAN pass rule today).
 - [ ] Choose the DNS resolver and ad blocker.
 - [ ] Frame casting over SSDP.
-- [ ] Draft configs: CRS354, hAP ax S (RB5009 drafted).
+- [ ] Draft the full CRS354 config (later).
 - [ ] Bench-test the RB5009: proxy ARP across VLANs, the negotiated PPPoE MTU, and the VERIFY items in `config/rb5009.rsc` (CPU frequency value, `dns-none`). PBX SIP is UDP 5060 (confirmed). IoT to Home Assistant is MQTT plus Music Assistant; the rest goes through Caddy, and the `IOT-DROP` log rule finds anything missed in step B4. CrowdSec is deferred.
 - [ ] Later: IPv6, cloud relay, third site, AoIP secondary (VLAN 81), Suricata, US-8 replacement, attic switch.

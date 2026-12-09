@@ -258,6 +258,8 @@ add chain=forward action=accept in-interface=wg0 src-address=10.11.10.0/24 dst-a
 add chain=forward action=accept in-interface=wg0 src-address=10.11.10.0/24 dst-address-list=svc-pbx protocol=tcp dst-port=80,443
 add chain=forward action=accept in-interface=wg0 src-address=10.11.50.0/24 dst-address-list=svc-pbx protocol=udp dst-port=5060,10000-20000 comment="Poppycott VoIP: SIP (5060) and RTP"
 add chain=forward action=accept src-address-list=svc-monitor dst-address=10.11.99.0/24 comment="Monitoring: Poppycott Management"
+add chain=forward action=accept in-interface=wg0 src-address=10.0.255.2 dst-address-list=svc-adguard protocol=udp dst-port=53 comment="Poppycott router: gambles.cc lookups"
+add chain=forward action=accept in-interface=wg0 src-address=10.0.255.2 dst-address-list=svc-adguard protocol=tcp dst-port=53
 
 # 12e. Services
 add chain=forward action=accept in-interface=vlan20 out-interface-list=WAN comment="Services: internet"

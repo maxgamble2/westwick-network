@@ -22,3 +22,4 @@
 20. RB5009 config drafted for the Phase A state. RouterOS long-term 7.24.7 chosen; PPPoE asks for a 1500-byte MTU (RFC 4638) with 1492 as the fallback.
 21. PBX SIP confirmed as UDP 5060. IoT to Home Assistant narrowed to MQTT and Music Assistant (the rest goes through Caddy), with a log rule for step B4. CrowdSec deferred. CRS354 Phase A change limited to the RB5009 trunk.
 22. CRS354 sfp-sfpplus2 configured as the RB5009 trunk (9 December 2026), the first live change.
+23. Poppycott hAP ax S config drafted: EE over Openreach FTTP (PPPoE on VLAN 101, 1500-byte MTU requested), two SSIDs, DFS skipped on 5 GHz, CAKE on the upload with calls first inside the tunnel. Westwick gained a rule so the Poppycott router can resolve gambles.cc over the tunnel.

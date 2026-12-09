@@ -92,6 +92,7 @@ Rules are grouped by source. FastTrack, established and related come first; AoIP
   - Poppycott Trusted reaches Services, Home Assistant, Plex and the PBX web interface.
   - Poppycott VoIP reaches the PBX for SIP (UDP 5060) and RTP.
   - Monitoring reaches Poppycott Management.
+  - The Poppycott router (10.0.255.2) reaches the resolver for gambles.cc names.
 - **12e, Services:** internet; Home Assistant to the Crestron on CIP (TCP 41794); Plex to the HDHomeRun; Frigate to cameras on RTSP and HTTP; monitoring to Management.
 - **12f, DMZ:** internet only. Each published backend gets its own rule as it moves.
 - **12g, IoT:** internet, and Home Assistant on MQTT (1883), Slimproto (3483) and the Music Assistant stream (8097). Most Home Assistant traffic goes through Caddy, so the wall dashboards will need the internal Caddy once it exists. A disabled log rule (`IOT-DROP`) sits before the final drop: turn it on during step B4 to see anything else IoT devices need.
