@@ -23,3 +23,4 @@
 21. PBX SIP confirmed as UDP 5060. IoT to Home Assistant narrowed to MQTT and Music Assistant (the rest goes through Caddy), with a log rule for step B4. CrowdSec deferred. CRS354 Phase A change limited to the RB5009 trunk.
 22. CRS354 sfp-sfpplus2 configured as the RB5009 trunk (9 December 2026), the first live change.
 23. Poppycott hAP ax S config drafted: EE over Openreach FTTP (PPPoE on VLAN 101, 1500-byte MTU requested), two SSIDs, DFS skipped on 5 GHz, CAKE on the upload with calls first inside the tunnel. Westwick gained a rule so the Poppycott router can resolve gambles.cc over the tunnel.
+24. Trooli fixed address confirmed as assigned over PPPoE; the RB5009 fills `wan-ip` from the session (PPP profile on-up) instead of by hand.

@@ -36,6 +36,8 @@ For best performance the session asks for a full 1500-byte MTU and MRU instead o
 
 Trooli does not state whether it supports this. If it does not, the session comes up at 1492, which still works: section 14 clamps TCP to fit either way. Check after connecting with `/interface pppoe-client monitor pppoe-trooli`, and with `/ping 1.1.1.1 size=1500 do-not-fragment`, which only succeeds at 1500.
 
+Trooli assigns its fixed address through PPPoE, so it is never typed in. The `trooli` PPP profile copies the address into the `wan-ip` list each time the session comes up (section 7).
+
 Other choices:
 - The default route comes from PPPoE, and peer DNS is ignored.
 - The login is never in the file: set it from the password vault.
@@ -48,7 +50,7 @@ The router answers DNS for the new VLANs and forwards to AdGuard (`svc-adguard`)
 
 ## 7. Address lists
 
-Each `svc-*` list holds one service's current address, with its new address in the comment. Every firewall rule that names a service uses its list, so a Phase B move is a single list edit. `admin` holds the two PCs allowed into Management, at their old addresses until step B1. `aa-sip` holds A&A's SIP ranges. `wan-ip` holds the static Trooli address and is added once PPPoE is up; port forwards match it, so the same rules serve the internet and NAT reflection.
+Each `svc-*` list holds one service's current address, with its new address in the comment. Every firewall rule that names a service uses its list, so a Phase B move is a single list edit. `admin` holds the two PCs allowed into Management, at their old addresses until step B1. `aa-sip` holds A&A's SIP ranges. `wan-ip` holds Trooli's fixed address, filled in by the PPPoE profile (section 5); port forwards match it, so the same rules serve the internet and NAT reflection.
 
 ## 8. DHCP
 
@@ -129,7 +131,7 @@ After this the router only accepts tagged frames on the bridge, apart from ether
 
 Commands to run in the window, in order, after OPNsense's LAN and DHCP are off:
 1. Enable the VLAN 10 address, proxy ARP, `dhcp-vlan10` and PPPoE.
-2. Check the negotiated MTU, then add `wan-ip`.
+2. Check the negotiated MTU and that `wan-ip` holds Trooli's address.
 
 The full checklist is in `docs/cutover-plan.md`.
 

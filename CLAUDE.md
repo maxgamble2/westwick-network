@@ -49,7 +49,7 @@ Published copies on claude.ai (all private to the owner):
 | | Westwick | Poppycott | Third site |
 | --- | --- | --- | --- |
 | Prefix | 10.10.0.0/16 | 10.11.0.0/16 | 10.12.0.0/16 (reserved) |
-| WAN | Trooli 2 Gbps PPPoE, static IPv4, untagged | EE over Openreach FTTP, 70 down / 20 up: ONT on ether1, PPPoE on VLAN 101 | |
+| WAN | Trooli 2 Gbps PPPoE, untagged; fixed IPv4 assigned by Trooli over PPPoE (the RB5009's `trooli` PPP profile copies it into `wan-ip`) | EE over Openreach FTTP, 70 down / 20 up: ONT on ether1, PPPoE on VLAN 101 | |
 | SSIDs | `Westwick`, `Westwick - Guest`, `WESTWICK_IOT` | `Poppycott` (Trusted), `Poppycott - Guest` (VLAN 98). Phone wired to ether2; TV on `Poppycott` until wired to ether3 | |
 | Router | RB5009UG+S+IN (replaces OPNsense) | hAP ax S (router and Wi-Fi AP) | |
 | Role | WireGuard hub | WireGuard spoke | Spoke |

@@ -103,8 +103,11 @@ add address=10.10.99.1/24 interface=vlan99 comment=Management
 # session comes up at 1492 instead; check with: /interface pppoe-client monitor pppoe-trooli
 # Disabled until the swap. Set the login from the password vault:
 #   /interface pppoe-client set pppoe-trooli user=... password=...
+# Trooli assigns its fixed address through PPPoE. Each time the session comes up, the profile
+# copies that address into the wan-ip list used by port forwards and NAT reflection.
+/ppp profile add name=trooli on-up=":local a \$\"local-address\"; /ip firewall address-list remove [find list=wan-ip]; /ip firewall address-list add list=wan-ip address=\$a comment=\"Set by PPPoE (profile trooli)\""
 /interface pppoe-client
-add name=pppoe-trooli interface=ether1 max-mtu=1500 max-mru=1500 add-default-route=yes default-route-distance=1 use-peer-dns=no disabled=yes comment="Trooli FTTP, static IPv4"
+add name=pppoe-trooli interface=ether1 profile=trooli max-mtu=1500 max-mru=1500 add-default-route=yes default-route-distance=1 use-peer-dns=no disabled=yes comment="Trooli FTTP, fixed IPv4 assigned by PPPoE"
 /interface list member add list=WAN interface=pppoe-trooli
 
 # ================================================================ 6. DNS and NTP
@@ -144,8 +147,8 @@ add list=svc-monitor address=10.10.20.16 comment="Uptime Kuma, mktxp, Grafana (n
 add list=aa-sip address=81.187.30.110-81.187.30.119 comment="A&A SIP"
 add list=aa-sip address=90.155.3.0/24 comment="A&A SIP"
 add list=aa-sip address=90.155.103.0/24 comment="A&A SIP"
-# wan-ip: the static Trooli address, for port forwards and NAT reflection. Add it once PPPoE is up:
-#   /ip firewall address-list add list=wan-ip address=<static IP> comment="Trooli static"
+# wan-ip: the fixed Trooli address, for port forwards and NAT reflection. Filled in by the
+# PPP profile in section 5 each time PPPoE connects.
 
 # ================================================================ 8. DHCP
 /ip pool
@@ -357,7 +360,8 @@ set api-ssl disabled=yes
 #   /interface pppoe-client enable pppoe-trooli
 #   /interface pppoe-client monitor pppoe-trooli once
 #       (mtu and mru 1500 if Trooli supports RFC 4638; 1492 if not, which still works)
-#   /ip firewall address-list add list=wan-ip address=<static IP> comment="Trooli static"
+#   /ip firewall address-list print where list=wan-ip
+#       (the PPPoE profile has filled in Trooli's address)
 #   /ping 1.1.1.1 size=1500 do-not-fragment
 #       (succeeds at 1500 only when the session is at 1500)
 # After the first day: /ip dhcp-server set dhcp-vlan10 lease-time=1h
