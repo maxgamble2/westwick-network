@@ -68,6 +68,8 @@ Services and DMZ have no DHCP server; their devices are static. Management has o
 
 One interface, `wg0`, on UDP 51820 carries the Poppycott tunnel (10.0.255.1/30) and the roaming peers (10.10.250.0/24). MTU 1432 fits inside Poppycott's 1492-byte PPPoE. Peers go in by hand with their public keys; private keys never leave their devices.
 
+The Poppycott peer was added on 9 December 2026. It has no endpoint on this side: Poppycott has no fixed address, so it connects in to `westwick.gambles.cc` and its 25-second keepalive holds the tunnel open. Its allowed addresses (10.0.255.2/32 and 10.11.0.0/16) are what this router will accept from it and route to it. The roaming peers are not added yet.
+
 Roaming addresses sit inside 10.10.0.0/16, so during the interim a VLAN 10 device replies to your phone through proxy ARP on `vlan10`, like any other moved address.
 
 ## 10. Firewall raw
@@ -94,7 +96,9 @@ Rules are grouped by source. FastTrack, established and related come first; AoIP
 - **12c, roaming:** your phone and laptop act as Trusted plus Management, at both sites.
 - **12d, Poppycott:**
   - Poppycott Trusted reaches Services, Home Assistant, Plex and the PBX web interface.
+  - Until step B2, Services are still at 10.10.1.x on VLAN 10, so an `INTERIM` rule lets Poppycott Trusted reach that range (the NAS, and the internal Caddy behind the gambles.cc sites).
   - Poppycott VoIP reaches the PBX for SIP (UDP 5060) and RTP.
+  - The PBX reaches the Poppycott phone, for incoming calls. Until the PBX moves to VLAN 50 (step B5), the 12a interim rule already allows this.
   - Monitoring reaches Poppycott Management.
   - The Poppycott router (10.0.255.2) reaches the resolver for gambles.cc names.
 - **12e, Services:** internet; Home Assistant to the Crestron on CIP (TCP 41794); Plex to the HDHomeRun; Frigate to cameras on RTSP and HTTP; monitoring to Management.

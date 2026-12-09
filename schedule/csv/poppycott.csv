@@ -1,10 +1,10 @@
 Site,VLAN,VLAN name,IP address,Hostname,Description,Location,MAC address,Assignment,Old IP,Status,Notes
 Poppycott,99,Management,10.11.99.1,poppycott-router,Router + AP: hAP ax S (gateway),,,Gateway,,New,WireGuard spoke to Westwick. Tunnel MTU 1432
-Poppycott,10,Trusted,10.11.10.1,poppycott-router,Gateway,,,Gateway,,New,"Wi-Fi: laptops, phones"
+Poppycott,10,Trusted,10.11.10.1,poppycott-router,Gateway,,,Gateway,,New,"Everything at home: Wi-Fi, and ether2 to a switch for the TV, streamers and Home Assistant"
+Poppycott,10,Trusted,10.11.10.11,,Poppycott TV,,,Reservation,,New,On Trusted (Wi-Fi or the ether2 switch). MAC TBC
 Poppycott,40,IoT,10.11.40.1,poppycott-router,Gateway,,,Gateway,,New,Created empty for future IoT
 Poppycott,50,VoIP,10.11.50.1,poppycott-router,Gateway,,,Gateway,,New,Queue VoIP first on the 20 Mbps upload
-Poppycott,50,VoIP,10.11.50.11,,Poppycott phone,,,Reservation,,New,"Registers to PBX 10.10.50.2 over the tunnel. Wired to ether5, powered by PoE. MAC TBC"
+Poppycott,50,VoIP,10.11.50.11,SIP-T41P,Poppycott phone: Yealink T41P,,00:15:65:b0:0a:5a,Reservation,,New,"Registers to the PBX over the tunnel (10.10.5.1 until B5, then 10.10.50.2). ether4, own power adapter"
 Poppycott,60,Cameras,10.11.60.1,poppycott-router,Gateway,,,Gateway,,New,Created empty for future cameras
-Poppycott,70,AV,10.11.70.1,poppycott-router,Gateway,,,Gateway,,New,
-Poppycott,70,AV,10.11.70.11,,Poppycott TV,,,Reservation,,New,On the Poppycott SSID (Trusted) until wired to ether3; reservation applies once wired. MAC TBC
+Poppycott,70,AV,10.11.70.1,poppycott-router,Gateway,,,Gateway,,New,"Created empty, for a larger router or managed switch later"
 Poppycott,98,Guest,10.11.98.1,poppycott-router,Gateway,,,Gateway,,New,Internet only

@@ -77,7 +77,7 @@ devs = [
     ["Westwick", "Old router", "OPNsense, standby until cutover is proven", "Off the network", "TARDIS"],
     ["Poppycott", "Router and access point", "MikroTik hAP ax S", "10.11.99.1", "To confirm"],
     ["Poppycott", "Phone", "Registers to the Westwick PBX", "10.11.50.11", "To confirm"],
-    ["Poppycott", "TV", "", "10.11.70.11", "To confirm"],
+    ["Poppycott", "TV", "On Trusted", "10.11.10.11", "To confirm"],
 ]
 ALL = "10, 20, 30, 40, 50, 60, 70, 80, 98, 99 tagged"
 def P(k, n, name, v, on, dev, mode, vls, silk=""):
@@ -90,10 +90,10 @@ units = [
          P("j", "8", "ether8", "99", 0, "Break-glass management port", "Access", "99 untagged")]]),
     dict(name="MikroTik hAP ax S", sub="Poppycott router and access point · 10.11.99.1", groups=[
         [P("j", "1", "ether1", "W", 1, "Openreach ONT", "WAN", "EE PPPoE, untagged"),
-         P("j", "2", "ether2", "99", 0, "Break-glass management port", "Access", "99 untagged"),
-         P("j", "3", "ether3", "70", 0, "TV, once wired (on Wi-Fi for now)", "Access", "70 untagged"),
-         P("j", "4", "ether4", "10", 0, "Spare Trusted port", "Access", "10 untagged"),
-         P("j", "5", "ether5", "50", 1, "Phone (powered by PoE)", "Access", "50 untagged; PoE out")],
+         P("j", "2", "ether2", "10", 1, "Unmanaged switch: TV, streamers, Home Assistant", "Access", "10 untagged"),
+         P("j", "3", "ether3", "99", 0, "Break-glass management port", "Access", "99 untagged"),
+         P("j", "4", "ether4", "50", 1, "Phone (own power adapter)", "Access", "50 untagged"),
+         P("j", "5", "ether5", "T", 0, "AP port, for the UniFi AC LR if needed", "Trunk", "99 untagged; 10 and 98 tagged; 24 V passive PoE")],
         [P("s", "SFP", "sfp1", "", 0, "Spare 2.5G SFP cage", "Disabled", "None")]]),
 ]
 uplinks = [
@@ -133,7 +133,7 @@ cut = [
     "Survey: fill in the missing MACs and which device is on each CRS354 port.",
     "Done 9 December 2026. Phase A preparation: build the RB5009 on the bench, then connect its sfp-sfpplus1 to CRS354 sfp-sfpplus2 (trunk, VLAN 10 tagged with the rest) while OPNsense stays on sfp-sfpplus4. Keep its VLAN 10 addresses, DHCP and PPPoE disabled so the two routers never answer at once.",
     "Done 9 December 2026 (OPNsense unplugged, not reconfigured; Trooli grants the 1500-byte PPPoE MTU; the remaining Phase A tests and the temporary ether7 fallback are in docs/rb5009-swap-night.md). Phase A swap: disable OPNsense LAN and DHCP but leave it powered; set RB5009 ether1 MAC to D4:92:5E:9F:11:31 and move the WAN cable; enable PPPoE, 10.10.0.1/16 on VLAN 10 with proxy ARP, and DHCP with the 56 current reservations and 10-minute leases for the first day. Parsec, NoMachine and OpenVPN forwards are not carried over.",
-    "Not done yet: the WireGuard peers are still to add. Before leaving the house, connect your phone and laptop over WireGuard roaming from outside (mobile data) and reach MAXIM-JONNY and the Management VLAN. Everything else should work exactly as before.",
+    "Not done yet: the roaming WireGuard peers are still to add (the Poppycott peer is in and tested). Before leaving the house, connect your phone and laptop over WireGuard roaming from outside (mobile data) and reach MAXIM-JONNY and the Management VLAN. Everything else should work exactly as before.",
     "Phase B, a group at a time, weeks apart if needed: Trusted devices change only their reservation (same VLAN, new address, /16 mask until Phase C). Other groups move port or SSID to their VLAN, take their new reservation, and the service address list follows them. Readdress devices with a static address on the device itself, and update the Crestron program for the new BLU-800, BLU-326DA and Extron addresses.",
     "Recreate the published services on the DMZ and check them from outside the house.",
     "Bring up Poppycott: VLANs on the hAP ax S, WireGuard to Westwick, phone registration to 10.10.50.2.",

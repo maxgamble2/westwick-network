@@ -43,7 +43,7 @@ The router went into service later the same night: see `rb5009-swap-night.md`. T
 
 - PPPoE against Trooli itself: whether Trooli grants the 1500-byte MTU (it works at 1492 if not), and the real login.
 - Throughput over PPPoE. Without PPPoE the router fills the 2.5 Gbit port with about half of one core; PPPoE adds work per packet on one core, so the 2 Gbps line needs a speed test on swap night.
-- WireGuard: there are no peers yet.
+- WireGuard roaming: no phone or laptop peers yet. The Poppycott peer was added and tested on 9 December 2026, with Poppycott on the Westwick LAN (see `docs/pc-hap-config-explained.md`).
 - The 10G DAC link to the CRS354.
 - Rules that match a source address list of live devices (`svc-ha`, `svc-plex`, `admin`, `roaming`), because the laptop must not take a live address.
 

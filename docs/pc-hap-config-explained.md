@@ -19,19 +19,23 @@ Identity `poppycott-router` (matching `westwick-router`), London time, IPv6 off 
 | Port | Use |
 | --- | --- |
 | ether1 | Openreach ONT. PPPoE runs untagged |
-| ether2 | Admin port, VLAN 99 |
-| ether3 | TV once wired, VLAN 70 |
-| ether4 | Spare Trusted port, VLAN 10 |
-| ether5 | Phone, VLAN 50. PoE out on: the phone is powered from it, and ether5 is the only PoE-out port |
+| ether2 | Trusted, VLAN 10. Feeds an unmanaged switch for the TV, the streaming player, the audio streamer and Home Assistant |
+| ether3 | Management port, VLAN 99 |
+| ether4 | Phone, VLAN 50. The Yealink T41P runs from its own adapter: the router's PoE out is passive (about 24 V) and the phone needs 802.3af |
+| ether5 | AP port: Management untagged (for the AP's own address), Trusted and Guest tagged. PoE out on (`auto-on`), for the UniFi AC LR kept in reserve in case the hAP's Wi-Fi does not cover the house from its cupboard; the AC LR runs on 24 V passive |
 | sfp1 | Spare, disabled |
 
-ether1 has MTU 1508 so PPPoE can carry full 1500-byte packets (section 5). VLANs 40 and 60 exist with nothing on them, ready for IoT and cameras.
+ether1 has MTU 1508 so PPPoE can carry full 1500-byte packets (section 5).
+
+Everything at home is on Trusted, for simplicity (user's call, 9 December 2026); only guests and the phone are kept apart. VLANs 40 (IoT), 60 (Cameras) and 70 (AV) stay configured, with DHCP and firewall rules but no ports, so a larger router or a managed switch can use them later without a redesign.
+
+The AC LR would need, besides this port: the `Poppycott` and `Poppycott - Guest` networks on VLANs 10 and 98 in the UniFi app's Poppycott site, a rule at each end letting Poppycott Management reach the UniFi app at Westwick (TCP 8080, UDP 3478), and the hAP's own Wi-Fi turned off.
 
 ## 3. Wi-Fi
 
 Two SSIDs on both radios (confirmed 9 December 2026):
 
-- **Poppycott:** Trusted, WPA2 and WPA3. The TV joins this until it is wired.
+- **Poppycott:** Trusted, WPA2 and WPA3.
 - **Poppycott - Guest:** VLAN 98, client isolation, internet only.
 
 5 GHz runs at up to 80 MHz and skips DFS channels. A radar detection on a DFS channel forces a channel change and a gap in service, which is one possible cause of the speed drops seen with the old config. 2.4 GHz is fixed at 20 MHz. On this unit `wifi1` is the 2.4 GHz radio and `wifi2` the 5 GHz one (checked with `/interface wifi radio print`). Fast roaming stays off: there is one access point. The `Poppycott` passphrase stays the same as before, so existing devices rejoin without being set up again.
@@ -52,11 +56,11 @@ Gateway .1 on every VLAN, pools .101 to .200 (Management included, for setup and
 
 Internet names resolve locally (1.1.1.1 and 9.9.9.9), so Poppycott keeps working when the tunnel is down. Names under gambles.cc go over the tunnel to Westwick's resolver; the address changes in step B2. The exception is `westwick.gambles.cc`, the tunnel endpoint: it always comes from public DNS, because the tunnel cannot carry the query that opens it, and AdGuard would answer with an internal address. Static DNS entries match in order, so it is listed first.
 
-The mDNS repeater links Trusted, AV and Guest, so guests can find and cast to the TV. It links every listed VLAN with every other, so a guest device can see the names Trusted devices announce, but the firewall stops it connecting to them.
+The mDNS repeater links Trusted and AV, as at Westwick; it does nothing until something is on AV. The TV is on Trusted, so guests cannot cast to it: that would mean letting Guest into Trusted.
 
 ## 9. WireGuard
 
-Poppycott dials out to `westwick.gambles.cc` (Westwick's fixed Trooli address); nothing is open to the internet here. All of 10.0.0.0/8 routes into the tunnel, so a third site needs no change at Poppycott. MTU 1432, as at Westwick. Westwick's public key is in the config (a public key is not a secret). A 25-second keepalive holds the tunnel open so Westwick admin can reach Poppycott. Westwick needs a matching peer for this router (allowed 10.0.255.2/32 and 10.11.0.0/16).
+Poppycott dials out to `westwick.gambles.cc` (Westwick's fixed Trooli address); nothing is open to the internet here. All of 10.0.0.0/8 routes into the tunnel, so a third site needs no change at Poppycott. MTU 1432, as at Westwick. Westwick's public key is in the config (a public key is not a secret). A 25-second keepalive holds the tunnel open so Westwick admin can reach Poppycott. Westwick's peer for this router (allowed 10.0.255.2/32 and 10.11.0.0/16) was added on 9 December 2026.
 
 ### What crosses between the sites
 
@@ -76,11 +80,11 @@ AdGuard answers gambles.cc names with Caddy's internal address, so a Poppycott l
 
 ## 11. Firewall
 
-- **Input:** DNS, DHCP and NTP from the LAN; mDNS from Trusted, AV and Guest for the repeater; SSH and Winbox from VLAN 99 and from `westwick-admin` over the tunnel; the API over TLS from the same list, for monitoring later (the service stays off until then).
+- **Input:** DNS, DHCP and NTP from the LAN; mDNS from Trusted and AV for the repeater; SSH and Winbox from VLAN 99 and from `westwick-admin` over the tunnel; the API over TLS from the same list, for monitoring later (the service stays off until then).
 - **Forward:**
   - Trusted reaches the internet and the tunnel. Westwick's firewall decides what Poppycott may reach there.
   - VoIP reaches the internet and the Westwick PBX, at its current and future address. The PBX can open connections to the phone, so incoming call audio is not dropped while the phone has not yet sent any.
-  - Guest reaches the internet and the AV VLAN, so guests can cast to the TV once it is wired. While the TV is on Wi-Fi it is on Trusted, and guests cannot cast to it.
+  - Guest reaches the internet only.
   - IoT, AV and Management reach the internet only.
   - Cameras reach nothing.
   - Westwick admin and monitoring reach Management.
@@ -101,7 +105,7 @@ The limits (18 and 17 Mbps) are placeholders: VERIFY with a speed test and set t
 
 ## 14. Turn on VLAN filtering
 
-After this, reconnect on ether2 at 10.11.99.1.
+After this, reconnect on ether3 at 10.11.99.1.
 
 ## 15. Hardening
 
@@ -116,7 +120,7 @@ The PPPoE password and Wi-Fi passphrases come from the password vault; `Poppycot
 - [ ] `/interface pppoe-client monitor pppoe-ee once` shows the session up, and the MTU (1500 or 1492).
 - [ ] A speed test on Ethernet near 70 down and 20 up; set the queue limits from it.
 - [ ] A speed test on 5 GHz Wi-Fi in the room with the TV.
-- [ ] The tunnel is up (`/interface wireguard peers print` shows a recent handshake); 10.10.0.1 answers a ping.
+- [ ] The tunnel is up from EE (`/interface wireguard peers print` shows a recent handshake); 10.10.0.1 answers a ping. Tested from the Westwick LAN on 9 December 2026.
 - [ ] A gambles.cc name resolves from a Poppycott laptop.
 - [ ] The phone registers to the PBX; a call while a large upload runs stays clear.
 - [ ] A guest device gets internet and cannot reach a Trusted device or anything at Westwick.
@@ -134,7 +138,37 @@ Built on the router from this file plus the secrets: a reset with no defaults, w
 | mDNS repeater | Pass. Repeated between Trusted, AV and Guest both ways; not to IoT, Cameras or Management |
 | DNS forwarding | Pass. `westwick.gambles.cc` goes only to public DNS; other gambles.cc names go to Westwick's resolver; other names never go to Westwick |
 | Wi-Fi | Both SSIDs up on both radios; 2.4 GHz on channel 1, 5 GHz on channel 161 at 80 MHz (no DFS) |
-| PoE on ether5 | On, waiting for a device |
+| PoE on ether5 | The router powered the T41P (`powered-on`, pair B) but the phone did not start, because the port gives passive PoE and the phone needs 802.3af. The phone moved to its own adapter |
 
-Not tested on the bench: PPPoE against EE, internet access from each VLAN (no WAN), the tunnel (Westwick has no peer for this router yet), Wi-Fi with a client, the phone, CAKE and speed.
+Ports changed later the same day to the layout in section 2 (the bench results above were with the earlier layout: admin on ether2, TV on ether3, Trusted on ether4, phone on ether5, guest casting to AV).
+
+### Tunnel test, 9 December 2026
+
+With the router still at Westwick, `ether1` was patched into a Westwick port and given a temporary address (10.10.0.250, with routes only to Westwick's public address and the two public DNS servers), PPPoE off. The RB5009 had a temporary rule accepting WireGuard from that address on its public address. Both were removed afterwards and PPPoE switched back on. The tests ran from the router itself, using each VLAN's gateway address as the source, so they test Westwick's firewall, not Poppycott's.
+
+| Test | Result |
+| --- | --- |
+| Endpoint and handshake | Pass. `westwick.gambles.cc` resolved through public DNS to 37.25.44.163; handshake within seconds |
+| Tunnel MTU | Pass. 1432-byte packets with don't-fragment cross; 1433 does not |
+| Poppycott Trusted to Westwick | Pass. Home Assistant (web), Plex (32400), the NAS, AdGuard, the PBX web interface, and `https://ha.gambles.cc` through the internal Caddy |
+| Poppycott Trusted to other Westwick devices | Blocked, as designed (a Westwick PC, Westwick Management) |
+| Poppycott Guest, IoT and Management to Westwick | Blocked, as designed |
+| gambles.cc names | Pass. `ha.gambles.cc` resolves to 10.10.1.6 through Westwick's resolver; other names resolve publicly |
+| Westwick to Poppycott | Pass. The RB5009 and a Westwick laptop ping Poppycott. SSH from the laptop's unreserved Wi-Fi address was refused, as designed: only `westwick-admin` may log in |
+
+### Phone test, 9 December 2026
+
+With the same temporary setup, the Yealink T41P on ether4 (own adapter, 10.11.50.11 reserved) registered to the PBX at 10.10.5.1 over the tunnel and made calls to Westwick and to a mobile through A&A.
+
+| Finding | Fix |
+| --- | --- |
+| The router's PoE powered the phone but it did not start: the port gives passive 24 V and the T41P needs 802.3af | The phone runs from its own adapter (section 2) |
+| The hAP's SIP helper was handling the phone's SIP | Turned off (section 15), as on the RB5009 |
+| One-way audio: FreePBX did not count 10.11.0.0/16 as local, so it gave the phone Westwick's public address for audio | User added `10.0.0.0/8` to FreePBX's local networks and restarted Asterisk. Audio now goes to 10.10.5.1 through the tunnel |
+| The phone's time was wrong: on the bench the router could not reach its NTP pool, and after syncing it flagged its time as unsynchronised for a while | Settles by itself once the router has internet. The hAP has no battery-backed clock, so after a power cut the phone's time is wrong for a few minutes |
+| The phone's auto-provisioning asks for a gambles.cc name over HTTPS (the internal Caddy at 10.10.1.6), which VoIP may not reach, so it shows "Update skipped" | Open: leave it, turn auto-provisioning off on the phone, or provision from the PBX directly with a narrow rule at each end |
+
+With those fixed, a two-minute call to a mobile carried audio both ways on both legs (phone to PBX, PBX to A&A) at a steady 50 packets a second. A drop in the phone's outgoing audio after toggling the speaker was in the phone: its packets kept flowing. Try the handset alone, the 36.83.0.160 firmware, or a factory reset.
+
+Not tested on the bench: PPPoE against EE, internet access from each VLAN (no WAN), admin login over the tunnel from a `westwick-admin` address, Wi-Fi with a client, the new port layout with devices on ether2 and ether5, CAKE and speed.
 

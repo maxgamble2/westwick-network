@@ -198,9 +198,11 @@ add address=10.10.99.0/24 gateway=10.10.99.1 dns-server=10.10.99.1 ntp-server=10
 add address=10.0.255.1/30 interface=wg0 comment="Site-to-site"
 add address=10.10.250.1/24 interface=wg0 comment="Roaming"
 /ip route add dst-address=10.11.0.0/16 gateway=wg0 comment=Poppycott
-# Peers: paste each public key (the private keys stay on the devices). Not in this file:
-#   /interface wireguard peers
-#   add interface=wg0 name=poppycott public-key="..." allowed-address=10.0.255.2/32,10.11.0.0/16 persistent-keepalive=25s
+# Peers: each device's public key (the private keys stay on the devices).
+# Poppycott has no endpoint here: it has no fixed address, so it connects in and keeps the tunnel open.
+/interface wireguard peers
+add interface=wg0 name=poppycott public-key="b05LuTrcmjxw84wrOSHWIDh58Z4Uq2leVgtQG+onSng=" allowed-address=10.0.255.2/32,10.11.0.0/16 persistent-keepalive=25s comment="Poppycott router"
+# Roaming peers, not added yet:
 #   add interface=wg0 name=phone public-key="..." allowed-address=10.10.250.2/32
 #   add interface=wg0 name=laptop public-key="..." allowed-address=10.10.250.3/32
 # This router's public key: /interface wireguard print
@@ -273,6 +275,8 @@ add chain=forward action=accept in-interface=wg0 src-address=10.11.50.0/24 dst-a
 add chain=forward action=accept src-address-list=svc-monitor dst-address=10.11.99.0/24 comment="Monitoring: Poppycott Management"
 add chain=forward action=accept in-interface=wg0 src-address=10.0.255.2 dst-address-list=svc-adguard protocol=udp dst-port=53 comment="Poppycott router: gambles.cc lookups"
 add chain=forward action=accept in-interface=wg0 src-address=10.0.255.2 dst-address-list=svc-adguard protocol=tcp dst-port=53
+add chain=forward action=accept in-interface=wg0 src-address=10.11.10.0/24 dst-address=10.10.1.0/24 comment="INTERIM: Poppycott Trusted to Services still in 10.10.1.x until B2"
+add chain=forward action=accept src-address-list=svc-pbx dst-address=10.11.50.0/24 out-interface=wg0 comment="PBX: Poppycott phone (incoming calls)"
 
 # 12e. Services
 add chain=forward action=accept in-interface=vlan20 out-interface-list=WAN comment="Services: internet"

@@ -14,10 +14,10 @@
 #   1. Upgrade to the long-term channel, then /system routerboard upgrade and reboot.
 #   2. Export the old config first and keep it (not in git if it holds secrets).
 #   3. Reset to a blank config: /system reset-configuration no-defaults=yes skip-backup=yes
-#   4. Connect a laptop to ether2 and log in with Winbox by MAC address.
+#   4. Connect a laptop to ether3 and log in with Winbox by MAC address.
 #   5. Paste sections 1 to 13 in order.
 #   6. Paste section 14. VLAN filtering comes on; the MAC session drops. Set the laptop to
-#      10.11.99.10/24 on ether2 and reconnect to 10.11.99.1.
+#      10.11.99.10/24 on ether3 and reconnect to 10.11.99.1.
 #   7. Paste section 15 (hardening), create your own admin user, then disable admin.
 #   8. Set the secrets from the vault (section 16), plug the ONT into ether1, then run the
 #      tests in docs/pc-hap-config-explained.md.
@@ -31,12 +31,16 @@
 # MTU 1508 on ether1 lets PPPoE carry full 1500-byte packets (RFC 4638, section 5).
 /interface ethernet
 set [find default-name=ether1] comment="WAN: Openreach ONT" mtu=1508
-set [find default-name=ether2] comment="Admin port: VLAN 99 untagged"
-set [find default-name=ether3] comment="TV, once wired (VLAN 70)"
-set [find default-name=ether4] comment="Trusted (VLAN 10)"
-set [find default-name=ether5] comment="Phone, wired and powered (VLAN 50)"
+set [find default-name=ether2] comment="Trusted (VLAN 10)"
+set [find default-name=ether3] comment="Management: VLAN 99 untagged"
+set [find default-name=ether4] comment="Phone (VLAN 50)"
+set [find default-name=ether5] comment="AP: Management untagged, Trusted and Guest tagged"
 set [find default-name=sfp1] disabled=yes comment=Spare
-# ether5 is the only PoE-out port; the phone takes its power from it.
+# Everything at home is on Trusted: ether2 feeds an unmanaged switch for the TV, streamers and
+# Home Assistant. VLANs 40, 60 and 70 stay configured with no ports, for a larger router or a
+# managed switch later.
+# ether5's PoE out is passive (about 24 V, no negotiation). It suits the UniFi AC LR kept in
+# reserve (24 V passive); the Yealink T41P needs 802.3af, so the phone uses its own adapter.
 /interface ethernet poe set ether5 poe-out=auto-on
 
 
@@ -68,7 +72,7 @@ add list=MGMT interface=vlan99
 
 # ================================================================ 3. Wi-Fi
 # Two SSIDs on both radios: Poppycott (Trusted) and Poppycott - Guest (client isolation).
-# The TV joins Poppycott until it is wired to ether3. IoT SSID added when needed.
+# IoT SSID added when needed.
 # DFS channels skipped: a radar detection forces a channel change and a gap in service.
 # On this unit wifi1 is the 2.4 GHz radio and wifi2 the 5 GHz one (checked 9 December 2026).
 /interface wifi security
@@ -85,23 +89,23 @@ add name=wifi2-guest master-interface=wifi2 configuration=cfg-guest disabled=no
 
 # ================================================================ 4. Bridge ports and VLANs
 /interface bridge port
-add bridge=bridge interface=ether2 pvid=99 frame-types=admit-only-untagged-and-priority-tagged comment="Admin port"
-add bridge=bridge interface=ether3 pvid=70 frame-types=admit-only-untagged-and-priority-tagged comment="TV, once wired"
-add bridge=bridge interface=ether4 pvid=10 frame-types=admit-only-untagged-and-priority-tagged comment="Trusted"
-add bridge=bridge interface=ether5 pvid=50 frame-types=admit-only-untagged-and-priority-tagged comment="Phone (PoE)"
+add bridge=bridge interface=ether2 pvid=10 frame-types=admit-only-untagged-and-priority-tagged comment="Trusted"
+add bridge=bridge interface=ether3 pvid=99 frame-types=admit-only-untagged-and-priority-tagged comment="Management port"
+add bridge=bridge interface=ether4 pvid=50 frame-types=admit-only-untagged-and-priority-tagged comment="Phone"
+add bridge=bridge interface=ether5 pvid=99 frame-types=admit-all comment="AP: 99 untagged, 10 and 98 tagged"
 add bridge=bridge interface=wifi1 pvid=10 comment="Poppycott 2.4 GHz"
 add bridge=bridge interface=wifi2 pvid=10 comment="Poppycott 5 GHz"
 add bridge=bridge interface=wifi1-guest pvid=98 comment="Guest 2.4 GHz"
 add bridge=bridge interface=wifi2-guest pvid=98 comment="Guest 5 GHz"
 
 /interface bridge vlan
-add bridge=bridge vlan-ids=10 tagged=bridge untagged=ether4,wifi1,wifi2
+add bridge=bridge vlan-ids=10 tagged=bridge,ether5 untagged=ether2,wifi1,wifi2
 add bridge=bridge vlan-ids=40 tagged=bridge
-add bridge=bridge vlan-ids=50 tagged=bridge untagged=ether5
+add bridge=bridge vlan-ids=50 tagged=bridge untagged=ether4
 add bridge=bridge vlan-ids=60 tagged=bridge
-add bridge=bridge vlan-ids=70 tagged=bridge untagged=ether3
-add bridge=bridge vlan-ids=98 tagged=bridge untagged=wifi1-guest,wifi2-guest
-add bridge=bridge vlan-ids=99 tagged=bridge untagged=ether2
+add bridge=bridge vlan-ids=70 tagged=bridge
+add bridge=bridge vlan-ids=98 tagged=bridge,ether5 untagged=wifi1-guest,wifi2-guest
+add bridge=bridge vlan-ids=99 tagged=bridge untagged=ether3,ether5
 
 # ================================================================ 5. PPPoE WAN
 # EE full fibre: untagged on ether1, CHAP, EE's published generic login (the same for every
@@ -153,9 +157,10 @@ add address=10.11.70.0/24 gateway=10.11.70.1 dns-server=10.11.70.1 ntp-server=10
 add address=10.11.98.0/24 gateway=10.11.98.1 dns-server=1.1.1.1,9.9.9.9 ntp-server=10.11.98.1 comment=Guest
 add address=10.11.99.0/24 gateway=10.11.99.1 dns-server=10.11.99.1 ntp-server=10.11.99.1 domain=gambles.cc comment=Management
 
+/ip dhcp-server lease
+add server=dhcp-vlan50 mac-address=00:15:65:B0:0A:5A address=10.11.50.11 comment="Poppycott phone (Yealink T41P)"
 # Reservations (MACs to confirm):
-#   /ip dhcp-server lease add server=dhcp-vlan50 mac-address=<phone MAC> address=10.11.50.11 comment="Poppycott phone"
-#   /ip dhcp-server lease add server=dhcp-vlan70 mac-address=<TV MAC> address=10.11.70.11 comment="Poppycott TV (once wired)"
+#   /ip dhcp-server lease add server=dhcp-vlan10 mac-address=<TV MAC> address=10.11.10.11 comment="Poppycott TV"
 
 # ================================================================ 8. DNS and NTP
 # Internet names resolve locally, so Poppycott works when the tunnel is down.
@@ -167,9 +172,9 @@ add address=10.11.99.0/24 gateway=10.11.99.1 dns-server=10.11.99.1 ntp-server=10
 /ip dns static
 add name=westwick.gambles.cc type=FWD forward-to=1.1.1.1 comment="Tunnel endpoint: public DNS only"
 add name=gambles.cc type=FWD forward-to=10.10.1.1 match-subdomain=yes comment="Westwick resolver over the tunnel. B2: 10.10.20.2"
-# Cast discovery between Trusted, AV and Guest, so guests can cast to the TV. The repeater
-# links every listed VLAN with every other; the firewall still decides who can connect.
-/ip dns set mdns-repeat-ifaces=vlan10,vlan70,vlan98
+# Cast discovery between Trusted and AV, as at Westwick. The TV is on Trusted, so guests do not
+# cast. The repeater links every listed VLAN with every other; the firewall decides who connects.
+/ip dns set mdns-repeat-ifaces=vlan10,vlan70
 
 /system ntp client set enabled=yes
 /system ntp client servers add address=uk.pool.ntp.org
@@ -207,9 +212,8 @@ add chain=input action=accept protocol=icmp
 add chain=input action=accept in-interface-list=LAN protocol=udp dst-port=53,67,123 comment="DNS, DHCP, NTP"
 add chain=input action=accept in-interface-list=LAN protocol=tcp dst-port=53
 # The mDNS repeater only sees packets the input chain lets in.
-add chain=input action=accept in-interface=vlan10 protocol=udp dst-address=224.0.0.251 dst-port=5353 comment="mDNS repeater: Trusted, AV and Guest"
+add chain=input action=accept in-interface=vlan10 protocol=udp dst-address=224.0.0.251 dst-port=5353 comment="mDNS repeater: Trusted and AV"
 add chain=input action=accept in-interface=vlan70 protocol=udp dst-address=224.0.0.251 dst-port=5353
-add chain=input action=accept in-interface=vlan98 protocol=udp dst-address=224.0.0.251 dst-port=5353
 add chain=input action=accept in-interface=vlan99 protocol=tcp dst-port=22,8291 comment="Management: SSH, Winbox"
 add chain=input action=accept in-interface=wg0 src-address-list=westwick-admin protocol=tcp dst-port=22,8291,8729 comment="From Westwick admin and monitoring (8729: API over TLS, off until monitoring is set up)"
 add chain=input action=drop comment="Input: drop the rest"
@@ -223,7 +227,6 @@ add chain=forward action=accept in-interface=vlan50 out-interface=wg0 dst-addres
 add chain=forward action=accept in-interface=wg0 src-address-list=westwick-pbx out-interface=vlan50 comment="Westwick PBX: phone (incoming calls)"
 add chain=forward action=accept in-interface=vlan40 out-interface-list=WAN comment="IoT: internet"
 add chain=forward action=accept in-interface=vlan70 out-interface-list=WAN comment="AV: internet"
-add chain=forward action=accept in-interface=vlan98 out-interface=vlan70 comment="Guest: cast to the TV (AV)"
 add chain=forward action=accept in-interface=vlan98 out-interface-list=WAN comment="Guest: internet"
 add chain=forward action=accept in-interface=vlan99 out-interface-list=WAN comment="Management: internet (updates)"
 add chain=forward action=accept in-interface=wg0 src-address-list=westwick-admin out-interface=vlan99 comment="Westwick admin and monitoring: Management"
@@ -253,7 +256,7 @@ add name=tunnel-voip parent=tunnel-up packet-mark=voip priority=1 limit-at=1M ma
 add name=tunnel-rest parent=tunnel-up packet-mark=no-mark priority=8 max-limit=17M
 
 # ================================================================ 14. Turn on VLAN filtering
-# The MAC Winbox session drops here. Reconnect on ether2 at 10.11.99.1.
+# The MAC Winbox session drops here. Reconnect on ether3 at 10.11.99.1.
 /interface bridge set bridge vlan-filtering=yes frame-types=admit-only-vlan-tagged
 
 # ================================================================ 15. Hardening
@@ -281,6 +284,10 @@ set reverse-proxy disabled=yes
 # Users (passwords: see password vault):
 #   /user add name=<you> group=full
 #   /user disable admin
+
+# The SIP helper rewrites SIP packets and can break calls. Nothing is NATed between the phone and
+# the PBX (the tunnel is routed), so it has nothing to fix. Off, as on the RB5009.
+/ip firewall service-port set sip disabled=yes
 
 # ================================================================ 16. Secrets and go-live (from the password vault)
 #   /interface pppoe-client set pppoe-ee password=...

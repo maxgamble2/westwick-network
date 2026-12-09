@@ -1,4 +1,4 @@
-# 2026-11-18 09:03:04 by RouterOS 7.24.7
+# 2026-12-09 20:32:00 by RouterOS 7.24.7
 # software id = F4B7-Y3F9
 #
 # model = E62iUGS-2axD5axT
@@ -8,10 +8,11 @@ add comment="vlan-filtering turned on in section 14" frame-types=\
     admit-only-vlan-tagged name=bridge vlan-filtering=yes
 /interface ethernet
 set [ find default-name=ether1 ] comment="WAN: Openreach ONT" mtu=1508
-set [ find default-name=ether2 ] comment="Admin port: VLAN 99 untagged"
-set [ find default-name=ether3 ] comment="TV, once wired (VLAN 70)"
-set [ find default-name=ether4 ] comment="Trusted (VLAN 10)"
-set [ find default-name=ether5 ] comment="Phone, wired and powered (VLAN 50)"
+set [ find default-name=ether2 ] comment="Trusted (VLAN 10)"
+set [ find default-name=ether3 ] comment="Management: VLAN 99 untagged"
+set [ find default-name=ether4 ] comment="Phone (VLAN 50)"
+set [ find default-name=ether5 ] comment=\
+    "AP: Management untagged, Trusted and Guest tagged"
 set [ find default-name=sfp1 ] comment=Spare disabled=yes
 /interface pppoe-client
 add add-default-route=yes allow=chap comment="EE full fibre" disabled=no \
@@ -77,30 +78,32 @@ add cake-nat=yes kind=cake name=cake-up
 add comment="All upload, just under the line" max-limit=18M name=wan-up \
     parent=pppoe-ee queue=cake-up
 /interface bridge port
-add bridge=bridge comment="Admin port" frame-types=\
-    admit-only-untagged-and-priority-tagged interface=ether2 pvid=99
 add bridge=bridge comment=Trusted frame-types=\
-    admit-only-untagged-and-priority-tagged interface=ether4 pvid=10
-add bridge=bridge comment="Phone (PoE)" frame-types=\
-    admit-only-untagged-and-priority-tagged interface=ether5 pvid=50
+    admit-only-untagged-and-priority-tagged interface=ether2 pvid=10
+add bridge=bridge comment=Phone frame-types=\
+    admit-only-untagged-and-priority-tagged interface=ether4 pvid=50
+add bridge=bridge comment="AP: 99 untagged, 10 and 98 tagged" interface=\
+    ether5 pvid=99
 add bridge=bridge comment="Poppycott 2.4 GHz" interface=wifi1 pvid=10
 add bridge=bridge comment="Poppycott 5 GHz" interface=wifi2 pvid=10
 add bridge=bridge comment="Guest 2.4 GHz" interface=wifi1-guest pvid=98
 add bridge=bridge comment="Guest 5 GHz" interface=wifi2-guest pvid=98
-add bridge=bridge comment="TV, once wired" frame-types=\
-    admit-only-untagged-and-priority-tagged interface=ether3 pvid=70
+add bridge=bridge comment="Management port" frame-types=\
+    admit-only-untagged-and-priority-tagged interface=ether3 pvid=99
 /ip neighbor discovery-settings
 set discover-interface-list=MGMT
 /ipv6 settings
 set disable-ipv6=yes
 /interface bridge vlan
-add bridge=bridge tagged=bridge untagged=ether4,wifi1,wifi2 vlan-ids=10
+add bridge=bridge tagged=bridge,ether5 untagged=ether2,wifi1,wifi2 vlan-ids=\
+    10
 add bridge=bridge tagged=bridge vlan-ids=40
-add bridge=bridge tagged=bridge untagged=ether5 vlan-ids=50
+add bridge=bridge tagged=bridge untagged=ether4 vlan-ids=50
 add bridge=bridge tagged=bridge vlan-ids=60
-add bridge=bridge tagged=bridge untagged=ether3 vlan-ids=70
-add bridge=bridge tagged=bridge untagged=wifi1-guest,wifi2-guest vlan-ids=98
-add bridge=bridge tagged=bridge untagged=ether2 vlan-ids=99
+add bridge=bridge tagged=bridge vlan-ids=70
+add bridge=bridge tagged=bridge,ether5 untagged=wifi1-guest,wifi2-guest \
+    vlan-ids=98
+add bridge=bridge tagged=bridge untagged=ether3,ether5 vlan-ids=99
 /interface list member
 add interface=vlan10 list=LAN
 add interface=vlan40 list=LAN
@@ -129,6 +132,9 @@ add address=10.0.255.2/30 comment=Site-to-site interface=wg0 network=\
     10.0.255.0
 /ip cloud
 set update-time=no
+/ip dhcp-server lease
+add address=10.11.50.11 comment="Poppycott phone (Yealink T41P)" mac-address=\
+    00:15:65:B0:0A:5A server=dhcp-vlan50
 /ip dhcp-server network
 add address=10.11.10.0/24 comment=Trusted dns-server=10.11.10.1 domain=\
     gambles.cc gateway=10.11.10.1 ntp-server=10.11.10.1
@@ -145,8 +151,8 @@ add address=10.11.98.0/24 comment=Guest dns-server=1.1.1.1,9.9.9.9 gateway=\
 add address=10.11.99.0/24 comment=Management dns-server=10.11.99.1 domain=\
     gambles.cc gateway=10.11.99.1 ntp-server=10.11.99.1
 /ip dns
-set allow-remote-requests=yes mdns-repeat-ifaces=vlan10,vlan70,vlan98 \
-    servers=1.1.1.1,9.9.9.9
+set allow-remote-requests=yes mdns-repeat-ifaces=vlan10,vlan70 servers=\
+    1.1.1.1,9.9.9.9
 /ip dns static
 add comment="Tunnel endpoint: public DNS only" forward-to=1.1.1.1 name=\
     westwick.gambles.cc type=FWD
@@ -177,7 +183,7 @@ add action=accept chain=input protocol=icmp
 add action=accept chain=input comment="DNS, DHCP, NTP" dst-port=53,67,123 \
     in-interface-list=LAN protocol=udp
 add action=accept chain=input dst-port=53 in-interface-list=LAN protocol=tcp
-add action=accept chain=input comment="mDNS repeater: Trusted, AV and Guest" \
+add action=accept chain=input comment="mDNS repeater: Trusted and AV" \
     dst-address=224.0.0.251 dst-port=5353 in-interface=vlan10 protocol=udp
 add action=accept chain=input dst-address=224.0.0.251 dst-port=5353 \
     in-interface=vlan70 protocol=udp
@@ -209,8 +215,6 @@ add action=accept chain=forward comment="IoT: internet" in-interface=vlan40 \
     out-interface-list=WAN
 add action=accept chain=forward comment="AV: internet" in-interface=vlan70 \
     out-interface-list=WAN
-add action=accept chain=forward comment="Guest: cast to the TV (AV)" \
-    in-interface=vlan98 out-interface=vlan70
 add action=accept chain=forward comment="Guest: internet" in-interface=vlan98 \
     out-interface-list=WAN
 add action=accept chain=forward comment="Management: internet (updates)" \
@@ -234,6 +238,8 @@ add action=mark-packet chain=prerouting connection-mark=voip new-packet-mark=\
     voip passthrough=no
 /ip firewall nat
 add action=masquerade chain=srcnat comment=Internet out-interface-list=WAN
+/ip firewall service-port
+set sip disabled=yes
 /ip route
 add comment="Westwick and future sites" dst-address=10.0.0.0/8 gateway=wg0
 /ip service
@@ -253,9 +259,6 @@ set strong-crypto=yes
 set time-zone-autodetect=no time-zone-name=Europe/London
 /system identity
 set name=poppycott-router
-/system keymat-provider
-add disabled=yes key-size=0 name=default qkd-cache-size=0 qkd-certificate=*0 \
-    type=qkd
 /system ntp client
 set enabled=yes
 /system ntp server

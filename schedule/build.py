@@ -169,13 +169,13 @@ add(W, 98, 1, "westwick-router", "Gateway", "", "", "Gateway", "", "New", "Inter
 
 # ---- Poppycott
 add(P, 99, 1, "poppycott-router", "Router + AP: hAP ax S (gateway)", "", "", "Gateway", "", "New", "WireGuard spoke to Westwick. Tunnel MTU 1432")
-add(P, 10, 1, "poppycott-router", "Gateway", "", "", "Gateway", "", "New", "Wi-Fi: laptops, phones")
+add(P, 10, 1, "poppycott-router", "Gateway", "", "", "Gateway", "", "New", "Everything at home: Wi-Fi, and ether2 to a switch for the TV, streamers and Home Assistant")
+add(P, 10, 11, "", "Poppycott TV", "", "", "Reservation", "", "New", "On Trusted (Wi-Fi or the ether2 switch). MAC TBC")
 add(P, 40, 1, "poppycott-router", "Gateway", "", "", "Gateway", "", "New", "Created empty for future IoT")
 add(P, 50, 1, "poppycott-router", "Gateway", "", "", "Gateway", "", "New", "Queue VoIP first on the 20 Mbps upload")
-add(P, 50, 11, "", "Poppycott phone", "", "", "Reservation", "", "New", "Registers to PBX 10.10.50.2 over the tunnel. Wired to ether5, powered by PoE. MAC TBC")
+add(P, 50, 11, "SIP-T41P", "Poppycott phone: Yealink T41P", "", "00:15:65:b0:0a:5a", "Reservation", "", "New", "Registers to the PBX over the tunnel (10.10.5.1 until B5, then 10.10.50.2). ether4, own power adapter")
 add(P, 60, 1, "poppycott-router", "Gateway", "", "", "Gateway", "", "New", "Created empty for future cameras")
-add(P, 70, 1, "poppycott-router", "Gateway", "", "", "Gateway", "", "New")
-add(P, 70, 11, "", "Poppycott TV", "", "", "Reservation", "", "New", "On the Poppycott SSID (Trusted) until wired to ether3; reservation applies once wired. MAC TBC")
+add(P, 70, 1, "poppycott-router", "Gateway", "", "", "Gateway", "", "New", "Created empty, for a larger router or managed switch later")
 add(P, 98, 1, "poppycott-router", "Gateway", "", "", "Gateway", "", "New", "Internet only")
 
 # ---------------------------------------------------------------- tunnels
