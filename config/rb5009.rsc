@@ -177,8 +177,9 @@ add address=10.10.40.0/24 gateway=10.10.40.1 dns-server=10.10.40.1 ntp-server=10
 add address=10.10.50.0/24 gateway=10.10.50.1 dns-server=10.10.50.1 ntp-server=10.10.50.1 domain=gambles.cc comment=VoIP
 add address=10.10.60.0/24 gateway=10.10.60.1 dns-server=10.10.60.1 ntp-server=10.10.60.1 domain=gambles.cc comment=Cameras
 add address=10.10.70.0/24 gateway=10.10.70.1 dns-server=10.10.70.1 ntp-server=10.10.70.1 domain=gambles.cc comment="AV and TVs"
-add address=10.10.80.0/24 dns-none=yes comment="AoIP: no gateway, no DNS"
-add address=10.10.98.0/24 gateway=10.10.98.1 dns-server=10.10.98.1 comment=Guest
+# A network with no ntp-server gets one picked by RouterOS, so say so either way.
+add address=10.10.80.0/24 dns-none=yes ntp-none=yes comment="AoIP: no gateway, no DNS"
+add address=10.10.98.0/24 gateway=10.10.98.1 dns-server=10.10.98.1 ntp-server=10.10.98.1 comment=Guest
 add address=10.10.99.0/24 gateway=10.10.99.1 dns-server=10.10.99.1 ntp-server=10.10.99.1 domain=gambles.cc comment=Management
 
 # Reservations are generated from the IP schedule by schedule/leases.py. Upload and import:
@@ -218,6 +219,9 @@ add chain=input action=accept in-interface-list=LAN protocol=udp dst-port=53,67,
 add chain=input action=accept in-interface-list=LAN protocol=tcp dst-port=53
 add chain=input action=accept in-interface=wg0 protocol=udp dst-port=53
 add chain=input action=accept in-interface=wg0 protocol=tcp dst-port=53
+# The mDNS repeater (section 6) only sees packets the input chain lets in.
+add chain=input action=accept in-interface=vlan10 protocol=udp dst-address=224.0.0.251 dst-port=5353 comment="mDNS repeater: Trusted and AV"
+add chain=input action=accept in-interface=vlan70 protocol=udp dst-address=224.0.0.251 dst-port=5353
 add chain=input action=accept in-interface=vlan99 protocol=tcp dst-port=22,8291 comment="Management: SSH, Winbox"
 add chain=input action=accept src-address-list=roaming protocol=tcp dst-port=22,8291
 add chain=input action=accept in-interface=vlan10 protocol=tcp dst-port=22,8291 comment="Phase A and B only: remove in Phase C"
@@ -353,6 +357,8 @@ set reverse-proxy disabled=yes
 /tool bandwidth-server set enabled=no
 /ip proxy set enabled=no
 /ip socks set enabled=no
+# The SIP helper rewrites SIP packets through NAT. OPNsense has none, and the PBX handles NAT itself.
+/ip firewall service-port set sip disabled=yes
 /ip upnp set enabled=no
 # ddns-enabled takes auto or yes; auto stays off while back-to-home is disabled.
 /ip cloud set ddns-enabled=auto update-time=no
@@ -379,7 +385,8 @@ set reverse-proxy disabled=yes
 # ================================================================ 19. Phase C (old network removed)
 # Run in one session once every device has moved (docs/cutover-plan.md, Phase C).
 #   /ip address add address=10.10.10.1/24 interface=vlan10 comment=Trusted
-#   /ip dhcp-server network set [find address=10.10.0.0/16] address=10.10.10.0/24 gateway=10.10.10.1 dns-server=10.10.10.1 ntp-server=10.10.10.1 comment=Trusted
+#   (find by comment: [find address=10.10.0.0/16] matches nothing on 7.24.7)
+#   /ip dhcp-server network set [find comment~"VLAN 10 interim"] address=10.10.10.0/24 gateway=10.10.10.1 dns-server=10.10.10.1 ntp-server=10.10.10.1 comment=Trusted
 #   /ip address remove [find comment~"VLAN 10 interim"]
 #   /interface vlan set vlan10 arp=enabled
 #   /ip dhcp-server lease remove [find comment~" -> "]

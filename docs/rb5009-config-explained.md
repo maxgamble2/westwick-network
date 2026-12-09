@@ -58,11 +58,11 @@ Each `svc-*` list holds one service's current address, with its new address in t
 | --- | --- | --- |
 | `dhcp-vlan10` | 10.10.10.101 to .200 | Network 10.10.0.0/16, gateway 10.10.0.1, DNS 10.10.1.1. Carries the 56 current reservations. Disabled until the swap; 10-minute leases at first |
 | 40, 50, 60, 70 | .101 to .200 | Router as gateway, DNS and NTP |
-| `dhcp-vlan80` | .101 to .200 | No gateway, no DNS: AoIP devices get an address and nothing else |
-| `dhcp-vlan98` | .101 to .200 | 4-hour leases for guests |
+| `dhcp-vlan80` | .101 to .200 | No gateway, no DNS, no NTP (`dns-none` and `ntp-none`): AoIP devices get an address and nothing else |
+| `dhcp-vlan98` | .101 to .200 | 4-hour leases for guests; router as DNS and NTP |
 | `dhcp-vlan99` | .101 to .200 | Management. Router as gateway, DNS and NTP; 1-day leases |
 
-Services and DMZ have no DHCP server; their devices are static. Management has one, as at every site, for setting up and adding gear; its fixed devices keep their static addresses in .2 to .99. Reservations are generated from the IP schedule (`schedule/leases.py`) and imported, never typed by hand. `dns-none=yes` is accepted on 7.24.7.
+Services and DMZ have no DHCP server; their devices are static. Management has one, as at every site, for setting up and adding gear; its fixed devices keep their static addresses in .2 to .99. Reservations are generated from the IP schedule (`schedule/leases.py`) and imported, never typed by hand. `dns-none=yes` is accepted on 7.24.7. A network with no `ntp-server` does not mean no NTP: RouterOS picks one of its own addresses (the bench test saw 10.10.80.1 handed to Guest), so every network sets `ntp-server` or `ntp-none`.
 
 ## 9. WireGuard
 
@@ -80,6 +80,7 @@ The router accepts:
 - WireGuard from the internet
 - DNS, DHCP and NTP from the LAN VLANs and the tunnel
 - SSH and Winbox from Management, the roaming peers and, until Phase C, VLAN 10
+- mDNS (UDP 5353 to 224.0.0.251) from Trusted and AV, because the repeater in section 6 only sees packets the input chain lets in
 - the API over TLS from the monitoring host
 
 AoIP may only send DHCP requests. Everything else is dropped.
@@ -126,6 +127,7 @@ After this the router only accepts tagged frames on the bridge, apart from ether
 - Services: only SSH and Winbox, from Management, roaming and (until Phase C) the old network. The API over TLS is off until its certificate exists.
 - MAC Winbox and neighbour discovery: Management only.
 - Off: the 7.24 reverse proxy (TCP 443), bandwidth server, proxy, SOCKS, UPnP and cloud DDNS (`ddns-enabled=auto`, because RouterOS accepts only `auto` or `yes`; `auto` stays off while back-to-home is disabled).
+- The SIP helper (`/ip firewall service-port`) is off. It rewrites SIP packets through NAT, OPNsense has nothing like it, and the PBX handles NAT itself.
 - Users: a named admin and a read-only `mktxp` user. Passwords are in the password vault.
 
 ## 18. Phase A swap
@@ -140,6 +142,6 @@ The full checklist is in `docs/cutover-plan.md`.
 
 Commands to remove the old network in one session:
 - Add 10.10.10.1/24.
-- Narrow the DHCP network to Trusted.
+- Narrow the DHCP network to Trusted. The command finds it by comment, because `[find address=10.10.0.0/16]` matches nothing on 7.24.7 and would change nothing.
 - Remove the /16, proxy ARP, legacy leases and every `INTERIM` rule.
 - Limit management to VLAN 99 and the roaming peers.

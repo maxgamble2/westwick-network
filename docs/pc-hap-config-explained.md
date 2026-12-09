@@ -56,7 +56,7 @@ Poppycott dials out to Westwick's static address; nothing listens here, so there
 
 ## 11. Firewall
 
-- **Input:** DNS, DHCP and NTP from the LAN; SSH and Winbox from VLAN 99 and from `westwick-admin` over the tunnel; the API over TLS from the same list for monitoring later.
+- **Input:** DNS, DHCP and NTP from the LAN; mDNS from Trusted and AV for the repeater; SSH and Winbox from VLAN 99 and from `westwick-admin` over the tunnel; the API over TLS from the same list for monitoring later.
 - **Forward:**
   - Trusted reaches the internet and the tunnel. Westwick's firewall decides what Poppycott may reach there.
   - VoIP reaches the internet and the Westwick PBX, at its current and future address.

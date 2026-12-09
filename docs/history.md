@@ -26,3 +26,4 @@
 24. Trooli fixed address confirmed as assigned over PPPoE; the RB5009 fills `wan-ip` from the session (PPP profile on-up) instead of by hand.
 25. RB5009 bench-built by the laptop session (7.24.7, Phase A state). Fixes from the router: NAT reflection by connection mark, `available-from` for services, `ddns-enabled=auto`, reverse proxy disabled, CPU frequency left on auto. Identity renamed `westwick-router`; Management gets DHCP at both sites. Export reviewed: leases and rules match the design.
 26. DNS: the RouterOS built-in resolver with adlists chosen to replace AdGuard, eventually (planned for step B2).
+27. RB5009 bench audit (`docs/rb5009-bench-test.md`). Fixed: the mDNS repeater needed input rules, AoIP and Guest were handed an NTP server RouterOS chose, the SIP helper was on, and the Phase C DHCP command matched nothing.

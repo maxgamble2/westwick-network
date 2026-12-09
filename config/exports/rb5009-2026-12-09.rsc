@@ -1,4 +1,4 @@
-# 2026-12-09 00:29:33 by RouterOS 7.24.7
+# 2026-12-09 00:55:39 by RouterOS 7.24.7
 # software id = XR3J-AVZJ
 #
 # model = RB5009UG+S+
@@ -345,9 +345,10 @@ add address=10.10.60.0/24 comment=Cameras dns-server=10.10.60.1 domain=\
     gambles.cc gateway=10.10.60.1 ntp-server=10.10.60.1
 add address=10.10.70.0/24 comment="AV and TVs" dns-server=10.10.70.1 domain=\
     gambles.cc gateway=10.10.70.1 ntp-server=10.10.70.1
-add address=10.10.80.0/24 comment="AoIP: no gateway, no DNS" dns-none=yes
+add address=10.10.80.0/24 comment="AoIP: no gateway, no DNS" dns-none=yes \
+    ntp-none=yes
 add address=10.10.98.0/24 comment=Guest dns-server=10.10.98.1 gateway=\
-    10.10.98.1
+    10.10.98.1 ntp-server=10.10.98.1
 add address=10.10.99.0/24 comment=Management dns-server=10.10.99.1 domain=\
     gambles.cc gateway=10.10.99.1 ntp-server=10.10.99.1
 /ip dns
@@ -394,6 +395,10 @@ add action=accept chain=input comment="DNS, DHCP, NTP" dst-port=53,67,123 \
 add action=accept chain=input dst-port=53 in-interface-list=LAN protocol=tcp
 add action=accept chain=input dst-port=53 in-interface=wg0 protocol=udp
 add action=accept chain=input dst-port=53 in-interface=wg0 protocol=tcp
+add action=accept chain=input comment="mDNS repeater: Trusted and AV" \
+    dst-address=224.0.0.251 dst-port=5353 in-interface=vlan10 protocol=udp
+add action=accept chain=input dst-address=224.0.0.251 dst-port=5353 \
+    in-interface=vlan70 protocol=udp
 add action=accept chain=input comment="Management: SSH, Winbox" dst-port=\
     22,8291 in-interface=vlan99 protocol=tcp
 add action=accept chain=input dst-port=22,8291 protocol=tcp src-address-list=\
@@ -540,6 +545,8 @@ add action=dst-nat chain=dstnat comment=\
 add action=dst-nat chain=dstnat comment="Plex (svc-plex). B2: 10.10.20.4" \
     dst-address-list=wan-ip dst-port=32400 protocol=tcp to-addresses=\
     10.10.1.7
+/ip firewall service-port
+set sip disabled=yes
 /ip route
 add comment=Poppycott dst-address=10.11.0.0/16 gateway=wg0
 /ip service

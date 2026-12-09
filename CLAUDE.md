@@ -23,6 +23,7 @@ Status as of 9 December 2026: design agreed, cutover plan written, hAP ax S conf
 | `config/generated/` | Lease scripts from `schedule/leases.py`: `leases-legacy.rsc` (56, on `dhcp-vlan10`), `leases-westwick.rsc` (46, VLANs 40 to 80), `leases-trusted-moves.rsc` (12). |
 | `config/exports/` | Exports of live devices: CRS354 full export (24 November 2026) and its bridge VLAN table after adding sfp-sfpplus2 (9 December 2026; the switch clock reads 24 November because it has no NTP). RB5009 export after the bench build (9 December 2026). |
 | `docs/cutover-plan.md` | Phases A, B and C: interim VLAN 10, address lists, per-group steps, tests and rollback. |
+| `docs/rb5009-bench-test.md` | Bench audit of the RB5009 (9 December 2026): what was tested, what failed and was fixed, what is still untested. |
 | `docs/history.md` | How the design evolved and why. |
 | `docs/sources.md` | External sources used. |
 
@@ -116,7 +117,8 @@ CRS354 today (`config/exports/crs354-2026-11-24.rsc`, RouterOS 7.21.3, identity 
 - [ ] Before the DNS switch (B2): export AdGuard's rewrites, custom filtering rules and blocklist URLs; choose adlists.
 - [ ] Frame casting over SSDP.
 - [ ] Draft the full CRS354 config (later).
-- [ ] Bench-test the RB5009: proxy ARP across VLANs, the negotiated PPPoE MTU, the PPPoE on-up script filling `wan-ip`. `dns-none` is accepted on 7.24.7. PBX SIP is UDP 5060 (confirmed). IoT to Home Assistant is MQTT plus Music Assistant; the rest goes through Caddy, and the `IOT-DROP` log rule finds anything missed in step B4. CrowdSec is deferred.
+- [ ] Still untested on the RB5009 (see `docs/rb5009-bench-test.md`): the PPPoE session, its MTU and the on-up script filling `wan-ip` (a loop cable from ether1 to a spare port with a temporary PPPoE server would do it), WireGuard, the 10G DAC, throughput over PPPoE. Bench-tested and passed on 9 December 2026: DHCP on every VLAN, proxy ARP, 49 firewall probes, port forwards, NAT reflection, the mDNS repeater (after a fix), 2.28 Gbit/s through NAT on ether1 (the 2.5 Gbit link limit) with the busiest core near half. PBX SIP is UDP 5060 (confirmed). IoT to Home Assistant is MQTT plus Music Assistant; the rest goes through Caddy, and the `IOT-DROP` log rule finds anything missed in step B4. CrowdSec is deferred.
+- [ ] Check AdGuard's "private reverse DNS servers" setting does not point at 10.10.0.1 (it would loop once the RB5009 forwards to AdGuard). AdGuard rewrites `*.gambles.cc` to 10.10.1.6: copy that at the DNS switch.
 - [ ] Before the RB5009 goes on the network (review of the bench export, 9 December 2026): replace the default `admin` user (its factory password was shared in chat); add the WireGuard peers (none yet) (`pppoe-trooli` is disabled on the router: `/interface pppoe-client add` defaults to disabled, so the export omits `disabled=yes`); confirm nothing on switch VLANs 20 to 99 would take a lease from the RB5009's DHCP servers once it is cabled to sfp-sfpplus2.
 - [ ] Until the DNS switch, the RB5009 forwards only to AdGuard (10.10.1.1): if that VM is down the new VLANs and the router's own NTP lose name resolution. Ends when the router resolves itself.
 - [ ] Later: IPv6, cloud relay, third site, AoIP secondary (VLAN 81), Suricata, US-8 replacement, attic switch.

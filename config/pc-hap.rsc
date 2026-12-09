@@ -143,7 +143,7 @@ add address=10.11.40.0/24 gateway=10.11.40.1 dns-server=10.11.40.1 ntp-server=10
 add address=10.11.50.0/24 gateway=10.11.50.1 dns-server=10.11.50.1 ntp-server=10.11.50.1 domain=gambles.cc comment=VoIP
 add address=10.11.60.0/24 gateway=10.11.60.1 dns-server=10.11.60.1 ntp-server=10.11.60.1 domain=gambles.cc comment=Cameras
 add address=10.11.70.0/24 gateway=10.11.70.1 dns-server=10.11.70.1 ntp-server=10.11.70.1 domain=gambles.cc comment="AV and TVs"
-add address=10.11.98.0/24 gateway=10.11.98.1 dns-server=10.11.98.1 comment=Guest
+add address=10.11.98.0/24 gateway=10.11.98.1 dns-server=10.11.98.1 ntp-server=10.11.98.1 comment=Guest
 add address=10.11.99.0/24 gateway=10.11.99.1 dns-server=10.11.99.1 ntp-server=10.11.99.1 domain=gambles.cc comment=Management
 
 # Reservations (MACs to confirm):
@@ -189,6 +189,9 @@ add chain=input action=drop connection-state=invalid
 add chain=input action=accept protocol=icmp
 add chain=input action=accept in-interface-list=LAN protocol=udp dst-port=53,67,123 comment="DNS, DHCP, NTP"
 add chain=input action=accept in-interface-list=LAN protocol=tcp dst-port=53
+# The mDNS repeater only sees packets the input chain lets in.
+add chain=input action=accept in-interface=vlan10 protocol=udp dst-address=224.0.0.251 dst-port=5353 comment="mDNS repeater: Trusted and AV"
+add chain=input action=accept in-interface=vlan70 protocol=udp dst-address=224.0.0.251 dst-port=5353
 add chain=input action=accept in-interface=vlan99 protocol=tcp dst-port=22,8291 comment="Management: SSH, Winbox"
 add chain=input action=accept in-interface=wg0 src-address-list=westwick-admin protocol=tcp dst-port=22,8291,8729 comment="From Westwick admin and monitoring"
 add chain=input action=drop comment="Input: drop the rest"
