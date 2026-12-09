@@ -127,7 +127,7 @@ The PPPoE password and Wi-Fi passphrases come from the password vault; `Poppycot
 
 ## Bench test, 9 December 2026
 
-Built on the router from this file plus the secrets: a reset with no defaults, with the config run automatically after the reset. Admin is the built-in `admin` account for now (password in the vault). The config applied without errors. A temporary test section of mine failed (it tried to remove a built-in bridge VLAN entry) and was finished by hand; the router now matches this file exactly (export in `config/exports/poppycott-router-2026-12-09.rsc`). PPPoE is enabled, waiting for the ONT.
+Built on the router from this file plus the secrets: a reset with no defaults, with the config run automatically after the reset. Admin was the built-in `admin` account during the build; on 9 December 2026 a named admin, `poppycott`, replaced it and `admin` was disabled (password in the vault). The config applied without errors. A temporary test section of mine failed (it tried to remove a built-in bridge VLAN entry) and was finished by hand; the router now matches this file exactly (export in `config/exports/poppycott-router-2026-12-09.rsc`). PPPoE is enabled, waiting for the ONT.
 
 | Test | Result |
 | --- | --- |
@@ -166,7 +166,7 @@ With the same temporary setup, the Yealink T41P on ether4 (own adapter, 10.11.50
 | The hAP's SIP helper was handling the phone's SIP | Turned off (section 15), as on the RB5009 |
 | One-way audio: FreePBX did not count 10.11.0.0/16 as local, so it gave the phone Westwick's public address for audio | User added `10.0.0.0/8` to FreePBX's local networks and restarted Asterisk. Audio now goes to 10.10.5.1 through the tunnel |
 | The phone's time was wrong: on the bench the router could not reach its NTP pool, and after syncing it flagged its time as unsynchronised for a while | Settles by itself once the router has internet. The hAP has no battery-backed clock, so after a power cut the phone's time is wrong for a few minutes |
-| The phone's auto-provisioning asks for a gambles.cc name over HTTPS (the internal Caddy at 10.10.1.6), which VoIP may not reach, so it shows "Update skipped" | Open: leave it, turn auto-provisioning off on the phone, or provision from the PBX directly with a narrow rule at each end |
+| The phone's auto-provisioning asks for a gambles.cc name over HTTPS (the internal Caddy at 10.10.1.6), which VoIP may not reach, so it shows "Update skipped" | Left as it is (user's call): no provisioning is set up anywhere. If it is set up later, provision from the PBX directly with a narrow rule at each end |
 
 With those fixed, a two-minute call to a mobile carried audio both ways on both legs (phone to PBX, PBX to A&A) at a steady 50 packets a second. A drop in the phone's outgoing audio after toggling the speaker was in the phone: its packets kept flowing. Try the handset alone, the 36.83.0.160 firmware, or a factory reset.
 

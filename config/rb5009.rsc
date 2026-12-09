@@ -128,8 +128,7 @@ add name=pppoe-trooli interface=ether1 profile=trooli max-mtu=1500 max-mru=1500 
 /ip firewall address-list
 add list=westwick address=10.10.0.0/16
 add list=poppycott address=10.11.0.0/16
-add list=roaming address=10.10.250.2 comment="Your phone"
-add list=roaming address=10.10.250.3 comment="Your laptop"
+add list=roaming address=10.10.250.0/24 comment="Roaming WireGuard devices"
 add list=admin address=10.10.3.1 comment="MAXIM-JONNY (B1: 10.10.10.11)"
 add list=admin address=10.10.3.4 comment="MAXIM-XPS (B1: 10.10.10.14)"
 add list=svc-adguard address=10.10.1.1 comment="B2: 10.10.20.2"
@@ -202,9 +201,15 @@ add address=10.10.250.1/24 interface=wg0 comment="Roaming"
 # Poppycott has no endpoint here: it has no fixed address, so it connects in and keeps the tunnel open.
 /interface wireguard peers
 add interface=wg0 name=poppycott public-key="b05LuTrcmjxw84wrOSHWIDh58Z4Uq2leVgtQG+onSng=" allowed-address=10.0.255.2/32,10.11.0.0/16 persistent-keepalive=25s comment="Poppycott router"
-# Roaming peers, not added yet:
-#   add interface=wg0 name=phone public-key="..." allowed-address=10.10.250.2/32
-#   add interface=wg0 name=laptop public-key="..." allowed-address=10.10.250.3/32
+# Roaming peers: the router makes each device's keys (private-key=auto) and its client config.
+# Show it as text or a QR code with: /interface wireguard peers show-client-config [find name=phone]
+# (or Winbox: WireGuard, Peers, the peer, Show Client Config). The router keeps the device's
+# private key, so an export with show-sensitive holds it. Split tunnel: only the two sites.
+# The endpoint name resolves to the public address everywhere (an AdGuard rewrite overrides
+# *.gambles.cc for it; copy it to /ip dns static at the DNS switch).
+add interface=wg0 name=phone comment="Phone (Maxim's Pixel 10)" private-key=auto allowed-address=10.10.250.2/32 client-address=10.10.250.2/32 client-dns=10.10.250.1 client-endpoint=westwick.gambles.cc client-allowed-address=10.10.0.0/16,10.11.0.0/16 client-keepalive=25s
+add interface=wg0 name=laptop comment="Laptop (MAXIM-PHOENIX)" private-key=auto allowed-address=10.10.250.3/32 client-address=10.10.250.3/32 client-dns=10.10.250.1 client-endpoint=westwick.gambles.cc client-allowed-address=10.10.0.0/16,10.11.0.0/16 client-keepalive=25s
+# A new device: the next free address in 10.10.250.0/24; the roaming list already covers it.
 # This router's public key: /interface wireguard print
 
 # ================================================================ 10. Firewall raw
@@ -217,6 +222,7 @@ add interface=wg0 name=poppycott public-key="b05LuTrcmjxw84wrOSHWIDh58Z4Uq2leVgt
 add chain=input action=accept connection-state=established,related,untracked comment="Input: established"
 add chain=input action=drop connection-state=invalid
 add chain=input action=accept protocol=icmp
+add chain=input action=accept in-interface-list=LAN dst-address-list=wan-ip protocol=udp dst-port=51820 comment="WireGuard from inside (roaming devices at home)"
 add chain=input action=accept in-interface-list=WAN protocol=udp dst-port=51820 comment="WireGuard"
 add chain=input action=accept in-interface=vlan80 protocol=udp dst-port=67 comment="AoIP: DHCP only"
 add chain=input action=drop in-interface=vlan80

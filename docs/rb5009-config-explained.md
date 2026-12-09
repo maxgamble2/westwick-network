@@ -68,7 +68,9 @@ Services and DMZ have no DHCP server; their devices are static. Management has o
 
 One interface, `wg0`, on UDP 51820 carries the Poppycott tunnel (10.0.255.1/30) and the roaming peers (10.10.250.0/24). MTU 1432 fits inside Poppycott's 1492-byte PPPoE. Peers go in by hand with their public keys; private keys never leave their devices.
 
-The Poppycott peer was added on 9 December 2026. It has no endpoint on this side: Poppycott has no fixed address, so it connects in to `westwick.gambles.cc` and its 25-second keepalive holds the tunnel open. Its allowed addresses (10.0.255.2/32 and 10.11.0.0/16) are what this router will accept from it and route to it. The roaming peers are not added yet.
+The Poppycott peer was added on 9 December 2026. It has no endpoint on this side: Poppycott has no fixed address, so it connects in to `westwick.gambles.cc` and its 25-second keepalive holds the tunnel open. Its allowed addresses (10.0.255.2/32 and 10.11.0.0/16) are what this router will accept from it and route to it.
+
+The roaming peers (your phone at 10.10.250.2, the laptop at .3) were added and tested from mobile data on 9 December 2026. WireGuard needs one key per device: a shared key would let only one device connect at a time and could not be revoked for one device alone. To keep that easy, the router makes each device's keys and a ready-made client config (`show-client-config`, or Show Client Config in Winbox, which shows a QR code for the phone app). The trade-off is that the router holds each device's private key. The tunnel is split: only 10.10.0.0/16 and 10.11.0.0/16 go through it, with the router as DNS. The endpoint is `westwick.gambles.cc`, which AdGuard answers with the public address (a rewrite that overrides the `*.gambles.cc` wildcard), so it works away and at home. An input rule accepts WireGuard sent from inside the house to the public address, so a device can keep the tunnel on at home. The `roaming` address list is the whole 10.10.250.0/24, so a new device needs only a peer. Winbox neighbour discovery does not cross the tunnel: connect by address.
 
 Roaming addresses sit inside 10.10.0.0/16, so during the interim a VLAN 10 device replies to your phone through proxy ARP on `vlan10`, like any other moved address.
 
@@ -93,7 +95,7 @@ Rules are grouped by source. FastTrack, established and related come first; AoIP
 
 - **12a, interim:** VLAN 10 (the old network and Trusted) reaches everything, as the flat network does today. Home Assistant, Plex and the UniFi app may reach devices that have not moved yet. Every rule here starts with `INTERIM` and is removed in Phase C.
 - **12b, Trusted:** internet, Services, PBX web, printers and casting to the Shield. The admin PCs also reach Management at both sites. These rules are shadowed by 12a until Phase C, so they are already tested by the time they matter.
-- **12c, roaming:** your phone and laptop act as Trusted plus Management, at both sites.
+- **12c, roaming:** roaming devices (10.10.250.0/24) act as Trusted plus Management, at both sites.
 - **12d, Poppycott:**
   - Poppycott Trusted reaches Services, Home Assistant, Plex and the PBX web interface.
   - Until step B2, Services are still at 10.10.1.x on VLAN 10, so an `INTERIM` rule lets Poppycott Trusted reach that range (the NAS, and the internal Caddy behind the gambles.cc sites).
@@ -132,7 +134,7 @@ After this the router only accepts tagged frames on the bridge, apart from ether
 - MAC Winbox and neighbour discovery: Management only.
 - Off: the 7.24 reverse proxy (TCP 443), bandwidth server, proxy, SOCKS, UPnP and cloud DDNS (`ddns-enabled=auto`, because RouterOS accepts only `auto` or `yes`; `auto` stays off while back-to-home is disabled).
 - The SIP helper (`/ip firewall service-port`) is off. It rewrites SIP packets through NAT, OPNsense has nothing like it, and the PBX handles NAT itself.
-- Users: a named admin and a read-only `mktxp` user. Passwords are in the password vault.
+- Users: a named admin (`westwick`) and a read-only `mktxp` user. Passwords are in the password vault.
 
 ## 18. Phase A swap
 
