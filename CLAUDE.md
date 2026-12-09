@@ -32,7 +32,7 @@ Current reservations come from the OPNsense config, not the 2024 spreadsheet. Th
 
 Published copies on claude.ai (all private to the owner):
 
-- Page: https://claude.ai/artifact/EE86cQKiozGKbSvXjcmRAr (slug `6b1bd858-d667-4265-affa-ad699980d6eb`, last version `1796776369-b169`, published 9 December 2026 from `site/index.html`).
+- Page: https://claude.ai/artifact/EE86cQKiozGKbSvXjcmRAr (slug `6b1bd858-d667-4265-affa-ad699980d6eb`, last version `1796776409-3d6a`, published 9 December 2026 from `site/index.html`).
 - IP schedule Sheet: https://claude.ai/artifact/1vuUKiSJKQjLyQ2JyUA9BP (slug `0786c19a-6681-4700-8d29-43963184ba52`). Status column is a dropdown used as the migration checklist.
 - Whiteboard: https://claude.ai/artifact/LzDDeBh5bduFRL4j2s41Ny (slug `a1da8f1b-3869-4385-a38f-00a3b2393732`). Topology, VLAN table, firewall table, open questions and to-do list.
 
@@ -117,6 +117,6 @@ CRS354 today (`config/exports/crs354-2026-11-24.rsc`, RouterOS 7.21.3, identity 
 - [ ] Frame casting over SSDP.
 - [ ] Draft the full CRS354 config (later).
 - [ ] Bench-test the RB5009: proxy ARP across VLANs, the negotiated PPPoE MTU, the PPPoE on-up script filling `wan-ip`. `dns-none` is accepted on 7.24.7. PBX SIP is UDP 5060 (confirmed). IoT to Home Assistant is MQTT plus Music Assistant; the rest goes through Caddy, and the `IOT-DROP` log rule finds anything missed in step B4. CrowdSec is deferred.
-- [ ] Before the RB5009 goes on the network (review of the bench export, 9 December 2026): replace the default `admin` user (its factory password was shared in chat); add the WireGuard peers (none yet); decide whether `pppoe-trooli` should be disabled as the config says (the export shows it enabled, harmless while ether1 is unplugged); confirm nothing on switch VLANs 20 to 99 would take a lease from the RB5009's DHCP servers once it is cabled to sfp-sfpplus2.
+- [ ] Before the RB5009 goes on the network (review of the bench export, 9 December 2026): replace the default `admin` user (its factory password was shared in chat); add the WireGuard peers (none yet) (`pppoe-trooli` is disabled on the router: `/interface pppoe-client add` defaults to disabled, so the export omits `disabled=yes`); confirm nothing on switch VLANs 20 to 99 would take a lease from the RB5009's DHCP servers once it is cabled to sfp-sfpplus2.
 - [ ] Consider a second DNS server on the RB5009: it forwards only to AdGuard (10.10.1.1), so if that VM is down the new VLANs and the router's own NTP lose name resolution.
 - [ ] Later: IPv6, cloud relay, third site, AoIP secondary (VLAN 81), Suricata, US-8 replacement, attic switch.
