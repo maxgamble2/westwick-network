@@ -32,26 +32,17 @@ If it happens again:
 - Fix both ends: `/interface ethernet set sfp-sfpplus1 auto-negotiation=no speed=10G-baseCR` on the router and the same on CRS354 `sfp-sfpplus2`.
 - Or try another DAC or another switch port.
 
-### Temporary fallback port
+### Fallback port
 
-RB5009 ether7 is set up as an untagged VLAN 10 port (bridge port with PVID 10, and VLAN 10 split into its own bridge VLAN entry with `untagged=ether7`). All its items carry a `TEMP` comment. A copper cable from ether7 to any ordinary CRS354 port restores the LAN at 1 Gbit if the trunk fails. RSTP on both bridges blocks one path if both are connected.
+RB5009 ether7 is set up as an untagged VLAN 10 port (bridge port with PVID 10, and VLAN 10 split into its own bridge VLAN entry with `untagged=ether7`). A copper cable from ether7 to any ordinary CRS354 port restores the LAN at 1 Gbit if the trunk fails. RSTP on both bridges blocks one path if both are connected.
 
-This is on the router only, not in `config/rb5009.rsc`. Remove it once the trunk has held:
-
-```
-/interface bridge port remove [find comment~"TEMP"]
-/interface bridge vlan remove [find comment~"TEMP"]
-/interface bridge vlan set [find where vlan-ids~"98"] vlan-ids=10,20,30,40,50,60,70,80,98
-/interface ethernet set [find default-name=ether7] disabled=yes comment=Spare
-```
+It was set up as a temporary measure on swap night and made permanent on 9 December 2026 (user's call): it is now in `config/rb5009.rsc`, labelled `Fallback`, and kept unplugged.
 
 ## Still to do
 
 - The rest of the Phase A tests in `docs/cutover-plan.md`: a speed test from a wired PC, websites through Caddy from inside and from mobile data, a call through the A&A trunk, Plex, Minecraft and Factorio from outside, Home Assistant, casting.
 - `https://gambles.cc/` did not load from the LAN (it resolved to Caddy at 10.10.1.6 and the connection failed). That path does not cross the router. Check with a real hostname.
-- WireGuard roaming peers for the phone and laptop.
 - After the first day: `dhcp-vlan10` lease time to 1 hour, and check for dynamic leases in 10.10.10.2 to .99.
-- Remove the ether7 fallback.
 
 ## Rollback
 

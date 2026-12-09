@@ -86,7 +86,8 @@ units = [
     dict(name="MikroTik RB5009UG+S+IN", sub="Westwick router · 10.10.99.1", groups=[
         [P("s", "SFP+", "sfp-sfpplus1", "T", 1, "CRS354 SFP+ over a 10G DAC", "Trunk", ALL)],
         [P("j", "1", "ether1", "W", 1, "Trooli ONT", "WAN", "Untagged PPPoE; interface MAC D4:92:5E:9F:11:31", "2.5G"),
-         *[P("j", str(i), f"ether{i}", "", 0, "Spare, not in use", "Disabled", "None") for i in range(2, 8)],
+         *[P("j", str(i), f"ether{i}", "", 0, "Spare, not in use", "Disabled", "None") for i in range(2, 7)],
+         P("j", "7", "ether7", "10", 0, "Fallback to any CRS354 port if the 10G trunk fails (unplugged)", "Access", "10 untagged"),
          P("j", "8", "ether8", "99", 0, "Break-glass management port", "Access", "99 untagged")]]),
     dict(name="MikroTik hAP ax S", sub="Poppycott router and access point · 10.11.99.1", groups=[
         [P("j", "1", "ether1", "W", 1, "Openreach ONT", "WAN", "EE PPPoE, untagged"),
@@ -132,7 +133,7 @@ status = [[r[10], r[3], r[5] + (f" ({r[4]})" if r[4] and r[4] not in r[5] else "
 cut = [
     "Survey: fill in the missing MACs and which device is on each CRS354 port.",
     "Done 9 December 2026. Phase A preparation: build the RB5009 on the bench, then connect its sfp-sfpplus1 to CRS354 sfp-sfpplus2 (trunk, VLAN 10 tagged with the rest) while OPNsense stays on sfp-sfpplus4. Keep its VLAN 10 addresses, DHCP and PPPoE disabled so the two routers never answer at once.",
-    "Done 9 December 2026 (OPNsense unplugged, not reconfigured; Trooli grants the 1500-byte PPPoE MTU; the remaining Phase A tests and the temporary ether7 fallback are in docs/rb5009-swap-night.md). Phase A swap: disable OPNsense LAN and DHCP but leave it powered; set RB5009 ether1 MAC to D4:92:5E:9F:11:31 and move the WAN cable; enable PPPoE, 10.10.0.1/16 on VLAN 10 with proxy ARP, and DHCP with the 56 current reservations and 10-minute leases for the first day. Parsec, NoMachine and OpenVPN forwards are not carried over.",
+    "Done 9 December 2026 (OPNsense unplugged, not reconfigured; Trooli grants the 1500-byte PPPoE MTU; the remaining Phase A tests and the ether7 fallback, kept permanently, are in docs/rb5009-swap-night.md). Phase A swap: disable OPNsense LAN and DHCP but leave it powered; set RB5009 ether1 MAC to D4:92:5E:9F:11:31 and move the WAN cable; enable PPPoE, 10.10.0.1/16 on VLAN 10 with proxy ARP, and DHCP with the 56 current reservations and 10-minute leases for the first day. Parsec, NoMachine and OpenVPN forwards are not carried over.",
     "Done 9 December 2026: the Poppycott peer and the roaming peers (phone and laptop) are in and tested from mobile data. Everything else should work exactly as before.",
     "Phase B, a group at a time, weeks apart if needed: Trusted devices change only their reservation (same VLAN, new address, /16 mask until Phase C). Other groups move port or SSID to their VLAN, take their new reservation, and the service address list follows them. Readdress devices with a static address on the device itself, and update the Crestron program for the new BLU-800, BLU-326DA and Extron addresses.",
     "Recreate the published services on the DMZ and check them from outside the house.",

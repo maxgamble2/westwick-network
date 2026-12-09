@@ -13,7 +13,8 @@ Identity `westwick-router`, London time, IPv6 off (revisited later with a static
 - ether1 is the WAN, with OPNsense's spoofed MAC (D4:92:5E:9F:11:31) so Trooli sees the same device.
 - ether1's MTU is 1508, so PPPoE can carry 1500-byte packets (section 5). The RB5009's default L2 MTU is 1596, which leaves room.
 - sfp-sfpplus1 is the only trunk, to CRS354 sfp-sfpplus2.
-- ether8 is a local admin port on VLAN 99. ether2 to ether7 are disabled.
+- ether8 is a local admin port on VLAN 99. ether2 to ether6 are disabled.
+- ether7 is a fallback for the 10G trunk, kept unplugged: VLAN 10 untagged, so a copper cable to any ordinary CRS354 port restores the house network at 1 Gbit if the DAC link fails. Set up on swap night as a temporary measure and kept (user's call, 9 December 2026). If both links are ever connected, RSTP blocks one. Until Phase C it restores almost everything, because the house is one flat VLAN 10; after that it carries only Trusted. With the full CRS354 config it can become a tagged backup trunk left plugged in.
 - There is one VLAN interface per VLAN, named by ID (`vlan10` to `vlan99`).
 - Interface lists:
   - `WAN` holds ether1 and `pppoe-trooli`.
@@ -22,7 +23,7 @@ Identity `westwick-router`, London time, IPv6 off (revisited later with a static
 
 ## 3. Bridge ports and VLANs
 
-The bridge carries every VLAN tagged on sfp-sfpplus1 and VLAN 99 untagged on ether8. VLAN filtering stays off until section 16 so a MAC Winbox session survives the build.
+The bridge carries every VLAN tagged on sfp-sfpplus1, VLAN 99 untagged on ether8 and VLAN 10 untagged on the ether7 fallback (so VLAN 10 has its own bridge VLAN entry). VLAN filtering stays off until section 16 so a MAC Winbox session survives the build.
 
 ## 4. Addresses
 
