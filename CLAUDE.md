@@ -51,9 +51,9 @@ Published copies on claude.ai (all private to the owner):
 | | Westwick | Poppycott | Third site |
 | --- | --- | --- | --- |
 | Prefix | 10.10.0.0/16 | 10.11.0.0/16 | 10.12.0.0/16 (reserved) |
-| WAN | Trooli 2 Gbps PPPoE, untagged; fixed IPv4 assigned by Trooli over PPPoE (the RB5009's `trooli` PPP profile copies it into `wan-ip`) | EE over Openreach FTTP, 70 down / 20 up: ONT on ether1, PPPoE on VLAN 101 | |
-| SSIDs | `Westwick`, `Westwick - Guest`, `WESTWICK_IOT` | `Poppycott` (Trusted), `Poppycott - Guest` (VLAN 98). Phone wired to ether2; TV on `Poppycott` until wired to ether3 | |
-| Router | RB5009UG+S+IN (replaces OPNsense) | hAP ax S (router and Wi-Fi AP) | |
+| WAN | Trooli 2 Gbps PPPoE, untagged; fixed IPv4 assigned by Trooli over PPPoE (the RB5009's `trooli` PPP profile copies it into `wan-ip`) | EE full fibre (BT network) over Openreach FTTP, 70 down / 20 up: ONT on ether1, PPPoE untagged with EE's generic login (as the old config, which worked) | |
+| SSIDs | `Westwick`, `Westwick - Guest`, `WESTWICK_IOT` | `Poppycott` (Trusted), `Poppycott - Guest` (VLAN 98). Phone wired to ether5 (powered by PoE from it); TV on `Poppycott` until wired to ether3; admin port ether2 | |
+| Router | RB5009UG+S+IN (replaces OPNsense) | hAP ax S (router and Wi-Fi AP), identity `poppycott-router` | |
 | Role | WireGuard hub | WireGuard spoke | Spoke |
 
 Westwick WAN interface MAC is spoofed to D4:92:5E:9F:11:31 on OPNsense; carry it to RB5009 ether1. A Zen VLAN 101 in the OPNsense backup is left over from a previous ISP.
@@ -110,7 +110,7 @@ CRS354 today (`config/exports/crs354-2026-11-24.rsc`, RouterOS 7.21.3, identity 
 - [ ] Export the OPNsense ARP table, DHCP leases and UniFi client list; fill missing MACs (CRS354, front door camera, Frame, RME Digiface, three DVS NICs).
 - [ ] Survey CRS354 access ports (which device is on each of ether1 to ether48), CSS610 ports. US-8: port 1 uplink, 2 Studio PC, 3 Shelly Pro 4, 8 Lounge presence.
 - [ ] Name the new Proxmox host.
-- [ ] Export the old hAP ax S config before resetting it (it had speed drops) and compare its PPPoE and Wi-Fi settings with `config/pc-hap.rsc`.
+- [ ] Poppycott go-live: plug the ONT into ether1 and the phone into ether5; add the Westwick peer for this router (allowed 10.0.255.2/32 and 10.11.0.0/16); reserve 10.10.10.16 for the laptop's Wi-Fi on the RB5009; run the remaining tests in `docs/pc-hap-config-explained.md`; then a named admin user. Built and bench-tested on 9 December 2026 (results in that doc; built-in `admin` for now, user's call; PPPoE enabled). Also done 9 December 2026: old config backed up outside the repo (`Backups/poppycott-2026-12-09/` beside `Git/`), router reset and upgraded to 7.24.7 (RouterOS and boot firmware), old config read (causes of the speed drops in `docs/pc-hap-config-explained.md`), WAN, ports and name confirmed by the user.
 - [ ] Measure Poppycott upload and set the queue limits in `config/pc-hap.rsc` section 13.
 - [ ] Identify unscheduled wired MACs seen by UniFi: 04:f4:1c:90:ba:6a and :87 (probably the CRS354 and CSS610), 00:1d:c1:1a:ac:2c (Audinate, probably the RME Digiface), 00:16:91:01:9c:2c (Moser-Baer), b4:3a:45:a4:f0:27, 10:51:db:8c:20:7b, 50:78:7d:16:98:73 and :9a:4f, 08:3b:c1:64:65:80. The retired openHAB Dante interface (00:1d:c1:80:ac:cc) was still seen on 29 October 2026.
 - [ ] Confirm where Plex runs (10.10.1.3 or 10.10.1.7) and its remote access.

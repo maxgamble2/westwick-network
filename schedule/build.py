@@ -51,7 +51,8 @@ add(W, 99, 21, "unifi", "UniFi Network application", "Proxmox (VM/LXC)", "bc:24:
 add(W, 10, 1, "westwick-router", "Gateway", "", "", "Gateway", "10.10.0.1", "New", "DHCP: router as DNS and NTP")
 add(W, 10, 11, "MAXIM-JONNY", "Workstation", "Maxim's Room", "04:42:1a:eb:6e:95", old="10.10.3.1", notes="RME Digiface Dante is its own AoIP device. Parsec/NoMachine forwards dropped at the router swap: use over WireGuard")
 add(W, 10, 12, "MAXIM-GEOFF", "Workstation", "Maxim's Room", "1c:87:2c:46:e2:92", old="10.10.3.2", notes="Runs DVS: second NIC in VLAN 80")
-add(W, 10, 13, "MAXIM-PHOENIX", "Workstation", "Maxim's Room", "9c:bf:0d:00:41:23", old="10.10.3.3", status="Verify", notes="OPNsense MAC; 2024 schedule had 14:ac:60:29:87:cf")
+add(W, 10, 13, "MAXIM-PHOENIX", "Workstation", "Maxim's Room", "9c:bf:0d:00:41:23", old="10.10.3.3", status="Verify", notes="Laptop, Ethernet adapter (OPNsense MAC). Wi-Fi is 10.10.10.16")
+add(W, 10, 16, "MAXIM-PHOENIX-WIFI", "MAXIM-PHOENIX laptop, Wi-Fi", "Maxim's Room", "14:ac:60:29:87:cf", status="New", notes="In Poppycott's westwick-admin list")
 add(W, 10, 14, "MAXIM-XPS", "Laptop", "Maxim's Room", "9c:b6:d0:f2:7d:6b", old="10.10.3.4")
 add(W, 10, 15, "MAXIM-MAC-MINI", "Mac mini", "Maxim's Room", "a8:20:66:1e:00:5d", old="10.10.3.5")
 add(W, 10, 21, "STUDIO-PC", "Workstation", "Studio", "74:d0:2b:9e:71:38", old="10.10.3.11", notes="USB Dante interface is its own AoIP device")
@@ -167,15 +168,15 @@ add(W, 80, 23, "LOUNGE-PC-DVS", "LOUNGE-PC: DVS NIC", "Lounge", "", "DHCP (no ga
 add(W, 98, 1, "westwick-router", "Gateway", "", "", "Gateway", "", "New", "Internet only; blocked from 10.0.0.0/8")
 
 # ---- Poppycott
-add(P, 99, 1, "pc-hap", "Router + AP: hAP ax S (gateway)", "", "", "Gateway", "", "New", "WireGuard spoke to Westwick. Tunnel MTU 1432")
-add(P, 10, 1, "pc-hap", "Gateway", "", "", "Gateway", "", "New", "Wi-Fi: laptops, phones")
-add(P, 40, 1, "pc-hap", "Gateway", "", "", "Gateway", "", "New", "Created empty for future IoT")
-add(P, 50, 1, "pc-hap", "Gateway", "", "", "Gateway", "", "New", "Queue VoIP first on the 20 Mbps upload")
-add(P, 50, 11, "", "Poppycott phone", "", "", "Reservation", "", "New", "Registers to PBX 10.10.50.2 over the tunnel. Wired to ether2. MAC TBC")
-add(P, 60, 1, "pc-hap", "Gateway", "", "", "Gateway", "", "New", "Created empty for future cameras")
-add(P, 70, 1, "pc-hap", "Gateway", "", "", "Gateway", "", "New")
+add(P, 99, 1, "poppycott-router", "Router + AP: hAP ax S (gateway)", "", "", "Gateway", "", "New", "WireGuard spoke to Westwick. Tunnel MTU 1432")
+add(P, 10, 1, "poppycott-router", "Gateway", "", "", "Gateway", "", "New", "Wi-Fi: laptops, phones")
+add(P, 40, 1, "poppycott-router", "Gateway", "", "", "Gateway", "", "New", "Created empty for future IoT")
+add(P, 50, 1, "poppycott-router", "Gateway", "", "", "Gateway", "", "New", "Queue VoIP first on the 20 Mbps upload")
+add(P, 50, 11, "", "Poppycott phone", "", "", "Reservation", "", "New", "Registers to PBX 10.10.50.2 over the tunnel. Wired to ether5, powered by PoE. MAC TBC")
+add(P, 60, 1, "poppycott-router", "Gateway", "", "", "Gateway", "", "New", "Created empty for future cameras")
+add(P, 70, 1, "poppycott-router", "Gateway", "", "", "Gateway", "", "New")
 add(P, 70, 11, "", "Poppycott TV", "", "", "Reservation", "", "New", "On the Poppycott SSID (Trusted) until wired to ether3; reservation applies once wired. MAC TBC")
-add(P, 98, 1, "pc-hap", "Gateway", "", "", "Gateway", "", "New", "Internet only")
+add(P, 98, 1, "poppycott-router", "Gateway", "", "", "Gateway", "", "New", "Internet only")
 
 # ---------------------------------------------------------------- tunnels
 TUNNELS = [
