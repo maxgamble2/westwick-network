@@ -16,6 +16,7 @@ Audit and test of `westwick-router` (RouterOS 7.24.7) before it joins the networ
 | mDNS repeater | Queries and answers between Trusted and AV | Failed, fixed. The input chain dropped UDP 5353 before the repeater saw it. With the two new input rules it repeats both ways, and not to IoT or Guest |
 | Throughput, 1 Gbit port | One TCP stream through firewall, two NAT translations and FastTrack, on ether8 | 926 Mbit/s, the limit of the port. Busiest core 18.5 percent, total about a third of one core. FastTrack carried the stream |
 | Throughput, 2.5 Gbit port | The same path with the laptop on ether1, set up as a temporary trunk | 2,257 to 2,279 Mbit/s in both directions, with one stream and with four: the limit of the 2.5 Gbit link. One stream held the busiest core at 45 to 56 percent; four streams spread across cores. No errors on the port |
+| PPPoE | The real `pppoe-trooli` client against a temporary PPPoE server on ether2, through a patch cable from ether1 | Pass. The session came up with the spoofed WAN MAC, MTU and MRU negotiated at 1500, and 1500-byte packets with DF set crossed the link. The on-up script filled `wan-ip`, kept one entry across a reconnect and followed a changed address. The default route and the PPPoE MSS rule became active |
 | Phase A and C commands | Every `find` in sections 18 and 19 | One failed, fixed. `[find address=10.10.0.0/16]` matches nothing, so Phase C would not have narrowed the DHCP network. It now finds by comment |
 
 ## Checked against the live network
@@ -38,7 +39,7 @@ Read-only, from the laptop's Wi-Fi.
 
 ## Not tested
 
-- PPPoE: the session, the negotiated MTU, the on-up script that fills `wan-ip`, MSS clamping and throughput over PPPoE. A patch cable from ether1 to a spare port with a temporary PPPoE server on the router would test all but the throughput.
+- PPPoE against Trooli itself: whether Trooli grants the 1500-byte MTU (it works at 1492 if not), and the real login.
 - Throughput over PPPoE. Without PPPoE the router fills the 2.5 Gbit port with about half of one core; PPPoE adds work per packet on one core, so the 2 Gbps line needs a speed test on swap night.
 - WireGuard: there are no peers yet.
 - The 10G DAC link to the CRS354.
