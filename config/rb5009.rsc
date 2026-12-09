@@ -35,12 +35,10 @@ set [find default-name=ether8] comment="Admin port: VLAN 99 untagged"
 set [find default-name=ether2] disabled=yes comment=Spare
 set [find default-name=ether3] disabled=yes comment=Spare
 set [find default-name=ether4] disabled=yes comment=Spare
-set [find default-name=ether5] disabled=yes comment=Spare
-set [find default-name=ether6] disabled=yes comment=Spare
-# ether7: fallback if the 10G trunk fails. A copper cable to any ordinary CRS354 port carries
-# VLAN 10 at 1 Gbit. Kept unplugged. Later, with the full CRS354 config, it can become a tagged
-# backup trunk left plugged in, with RSTP choosing the 10G path.
-set [find default-name=ether7] comment="Fallback: VLAN 10 untagged, to any CRS354 port if the 10G trunk fails (keep unplugged)"
+# ether5 to ether7: spare VLAN 10 access ports (user's call, 9 December 2026). Any one, cabled to
+# an ordinary CRS354 port, restores the LAN at 1 Gbit if the 10G trunk fails; RSTP blocks extra
+# paths. Later, with the full CRS354 config, one can become a tagged backup trunk left plugged in.
+:foreach p in={"ether5";"ether6";"ether7"} do={ /interface ethernet set [find default-name=$p] comment="Spare (VLAN 10)" }
 
 /interface bridge add name=bridge vlan-filtering=no comment="vlan-filtering turned on in section 16"
 
@@ -79,10 +77,10 @@ add list=MGMT interface=vlan10 comment="Phase A and B: you manage from Trusted. 
 /interface bridge port
 add bridge=bridge interface=sfp-sfpplus1 frame-types=admit-only-vlan-tagged comment="Trunk to CRS354: all VLANs tagged"
 add bridge=bridge interface=ether8 pvid=99 frame-types=admit-only-untagged-and-priority-tagged comment="Admin port: access 99"
-add bridge=bridge interface=ether7 pvid=10 frame-types=admit-only-untagged-and-priority-tagged comment="Fallback: VLAN 10 access, unplugged"
+:foreach p in={"ether5";"ether6";"ether7"} do={ /interface bridge port add bridge=bridge interface=$p pvid=10 frame-types=admit-only-untagged-and-priority-tagged comment="Spare (VLAN 10)" }
 
 /interface bridge vlan
-add bridge=bridge vlan-ids=10 tagged=bridge,sfp-sfpplus1 untagged=ether7 comment="VLAN 10 on its own: untagged on the ether7 fallback"
+add bridge=bridge vlan-ids=10 tagged=bridge,sfp-sfpplus1 untagged=ether5,ether6,ether7 comment="VLAN 10, untagged on spare ports"
 add bridge=bridge vlan-ids=20,30,40,50,60,70,80,98 tagged=bridge,sfp-sfpplus1
 add bridge=bridge vlan-ids=99 tagged=bridge,sfp-sfpplus1 untagged=ether8
 

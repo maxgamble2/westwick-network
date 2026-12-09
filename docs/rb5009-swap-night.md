@@ -36,7 +36,7 @@ If it happens again:
 
 RB5009 ether7 is set up as an untagged VLAN 10 port (bridge port with PVID 10, and VLAN 10 split into its own bridge VLAN entry with `untagged=ether7`). A copper cable from ether7 to any ordinary CRS354 port restores the LAN at 1 Gbit if the trunk fails. RSTP on both bridges blocks one path if both are connected.
 
-It was set up as a temporary measure on swap night and made permanent on 9 December 2026 (user's call): it is now in `config/rb5009.rsc`, labelled `Fallback`, and kept unplugged.
+It was set up as a temporary measure on swap night and made permanent on 9 December 2026 (user's call). Later the same day ether5 and ether6 were set up the same way, so any of ether5 to ether7 can serve. All are in `config/rb5009.rsc`.
 
 ## Still to do
 

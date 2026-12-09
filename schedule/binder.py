@@ -86,8 +86,8 @@ units = [
     dict(name="MikroTik RB5009UG+S+IN", sub="Westwick router · 10.10.99.1", groups=[
         [P("s", "SFP+", "sfp-sfpplus1", "T", 1, "CRS354 SFP+ over a 10G DAC", "Trunk", ALL)],
         [P("j", "1", "ether1", "W", 1, "Trooli ONT", "WAN", "Untagged PPPoE; interface MAC D4:92:5E:9F:11:31", "2.5G"),
-         *[P("j", str(i), f"ether{i}", "", 0, "Spare, not in use", "Disabled", "None") for i in range(2, 7)],
-         P("j", "7", "ether7", "10", 0, "Fallback to any CRS354 port if the 10G trunk fails (unplugged)", "Access", "10 untagged"),
+         *[P("j", str(i), f"ether{i}", "", 0, "Spare, not in use", "Disabled", "None") for i in range(2, 5)],
+         *[P("j", str(i), f"ether{i}", "10", 0, "Spare; also a fallback to any CRS354 port if the 10G trunk fails", "Access", "10 untagged") for i in range(5, 8)],
          P("j", "8", "ether8", "99", 0, "Break-glass management port", "Access", "99 untagged")]]),
     dict(name="MikroTik hAP ax S", sub="Poppycott router and access point · 10.11.99.1", groups=[
         [P("j", "1", "ether1", "W", 1, "Openreach ONT", "WAN", "EE PPPoE, untagged"),
