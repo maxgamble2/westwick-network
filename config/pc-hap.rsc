@@ -28,7 +28,7 @@
 # MTU 1508 on ether1 and VLAN 101 lets PPPoE carry full 1500-byte packets (RFC 4638, section 5).
 /interface ethernet
 set [find default-name=ether1] comment="WAN: Openreach ONT" mtu=1508
-set [find default-name=ether2] comment="Phone (VLAN 50)"
+set [find default-name=ether2] comment="Phone, wired (VLAN 50)"
 set [find default-name=ether3] comment="TV, once wired (VLAN 70)"
 set [find default-name=ether4] comment="Trusted (VLAN 10)"
 set [find default-name=ether5] comment="Admin port: VLAN 99 untagged"

@@ -50,6 +50,7 @@ Published copies on claude.ai (all private to the owner):
 | --- | --- | --- | --- |
 | Prefix | 10.10.0.0/16 | 10.11.0.0/16 | 10.12.0.0/16 (reserved) |
 | WAN | Trooli 2 Gbps PPPoE, static IPv4, untagged | EE over Openreach FTTP, 70 down / 20 up: ONT on ether1, PPPoE on VLAN 101 | |
+| SSIDs | `Westwick`, `Westwick - Guest`, `WESTWICK_IOT` | `Poppycott` (Trusted), `Poppycott - Guest` (VLAN 98). Phone wired to ether2; TV on `Poppycott` until wired to ether3 | |
 | Router | RB5009UG+S+IN (replaces OPNsense) | hAP ax S (router and Wi-Fi AP) | |
 | Role | WireGuard hub | WireGuard spoke | Spoke |
 
@@ -107,7 +108,6 @@ CRS354 today (`config/exports/crs354-2026-11-24.rsc`, RouterOS 7.21.3, identity 
 - [ ] Export the OPNsense ARP table, DHCP leases and UniFi client list; fill missing MACs (CRS354, front door camera, Frame, RME Digiface, three DVS NICs).
 - [ ] Survey CRS354 access ports (which device is on each of ether1 to ether48), CSS610 ports. US-8: port 1 uplink, 2 Studio PC, 3 Shelly Pro 4, 8 Lounge presence.
 - [ ] Name the new Proxmox host.
-- [ ] Confirm Poppycott SSIDs: assumed `Poppycott` (Trusted) and `Poppycott - Guest` (VLAN 98). The TV uses `Poppycott` until wired to ether3; the phone is assumed wired to ether2.
 - [ ] Export the old hAP ax S config before resetting it (it had speed drops) and compare its PPPoE and Wi-Fi settings with `config/pc-hap.rsc`.
 - [ ] Measure Poppycott upload and set the queue limits in `config/pc-hap.rsc` section 13.
 - [ ] Identify unscheduled wired MACs seen by UniFi: 04:f4:1c:90:ba:6a and :87 (probably the CRS354 and CSS610), 00:1d:c1:1a:ac:2c (Audinate, probably the RME Digiface), 00:16:91:01:9c:2c (Moser-Baer), b4:3a:45:a4:f0:27, 10:51:db:8c:20:7b, 50:78:7d:16:98:73 and :9a:4f, 08:3b:c1:64:65:80. The retired openHAB Dante interface (00:1d:c1:80:ac:cc) was still seen on 29 October 2026.

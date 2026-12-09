@@ -3,7 +3,7 @@ Poppycott,99,Management,10.11.99.1,pc-hap,Router + AP: hAP ax S (gateway),,,Gate
 Poppycott,10,Trusted,10.11.10.1,pc-hap,Gateway,,,Gateway,,New,"Wi-Fi: laptops, phones"
 Poppycott,40,IoT,10.11.40.1,pc-hap,Gateway,,,Gateway,,New,Created empty for future IoT
 Poppycott,50,VoIP,10.11.50.1,pc-hap,Gateway,,,Gateway,,New,Queue VoIP first on the 20 Mbps upload
-Poppycott,50,VoIP,10.11.50.11,,Poppycott phone,,,Reservation,,New,Registers to PBX 10.10.50.2 over the tunnel. Wired to ether2 (assumed). MAC TBC
+Poppycott,50,VoIP,10.11.50.11,,Poppycott phone,,,Reservation,,New,Registers to PBX 10.10.50.2 over the tunnel. Wired to ether2. MAC TBC
 Poppycott,60,Cameras,10.11.60.1,pc-hap,Gateway,,,Gateway,,New,Created empty for future cameras
 Poppycott,70,AV,10.11.70.1,pc-hap,Gateway,,,Gateway,,New,
 Poppycott,70,AV,10.11.70.11,,Poppycott TV,,,Reservation,,New,On the Poppycott SSID (Trusted) until wired to ether3; reservation applies once wired. MAC TBC

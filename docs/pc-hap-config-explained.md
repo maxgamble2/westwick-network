@@ -13,7 +13,7 @@ Identity `pc-hap`, London time, IPv6 off as at Westwick.
 | Port | Use |
 | --- | --- |
 | ether1 | Openreach ONT. PPPoE runs on VLAN 101 (`vlan101-ee`) |
-| ether2 | Phone, VLAN 50 (assumed wired) |
+| ether2 | Phone (wired), VLAN 50 |
 | ether3 | TV once wired, VLAN 70 |
 | ether4 | Spare Trusted port, VLAN 10 |
 | ether5 | Admin port, VLAN 99. PoE out off |
@@ -23,7 +23,7 @@ ether1 and VLAN 101 have MTU 1508 so PPPoE can carry full 1500-byte packets (sec
 
 ## 3. Wi-Fi
 
-Two SSIDs on both radios, named to match Westwick's pattern (an assumption; the names were not given):
+Two SSIDs on both radios (confirmed 9 December 2026):
 
 - **Poppycott:** Trusted, WPA2 and WPA3. The TV joins this until it is wired.
 - **Poppycott - Guest:** VLAN 98, client isolation, internet only.
