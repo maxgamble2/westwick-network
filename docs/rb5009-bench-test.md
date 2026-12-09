@@ -39,6 +39,8 @@ Read-only, from the laptop's Wi-Fi.
 
 ## Not tested
 
+The router went into service later the same night: see `rb5009-swap-night.md`. Trooli grants the 1500-byte MTU and the 10G DAC link carries the LAN (after a slow start).
+
 - PPPoE against Trooli itself: whether Trooli grants the 1500-byte MTU (it works at 1492 if not), and the real login.
 - Throughput over PPPoE. Without PPPoE the router fills the 2.5 Gbit port with about half of one core; PPPoE adds work per packet on one core, so the 2 Gbps line needs a speed test on swap night.
 - WireGuard: there are no peers yet.

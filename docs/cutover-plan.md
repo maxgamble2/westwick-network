@@ -101,7 +101,7 @@ Until the first device moves in Phase B: disable the RB5009's `vlan10` address a
 
 Each step has the same shape:
 
-1. Check the device's lease or static address in the IP schedule.
+1. Check the device's lease or static address in the IP schedule. The first time a VLAN is used, enable its DHCP server (`/ip dhcp-server enable dhcp-vlan40` and so on): VLANs 40 to 80 start disabled.
 2. Move it: port PVID, SSID VLAN or VM tag; change any static address on the device.
 3. Update its address list and port forward, and any DNS record that names it.
 4. Test, then set its Status to Done in the Sheet.

@@ -163,11 +163,14 @@ add name=pool-vlan99 ranges=10.10.99.101-10.10.99.200
 
 /ip dhcp-server
 add name=dhcp-vlan10 interface=vlan10 address-pool=pool-vlan10 lease-time=10m disabled=yes comment="Enabled at the swap. 10m for the first day, then 1h through Phase B"
-add name=dhcp-vlan40 interface=vlan40 address-pool=pool-vlan40 lease-time=1d
-add name=dhcp-vlan50 interface=vlan50 address-pool=pool-vlan50 lease-time=1d
-add name=dhcp-vlan60 interface=vlan60 address-pool=pool-vlan60 lease-time=1d
-add name=dhcp-vlan70 interface=vlan70 address-pool=pool-vlan70 lease-time=1d
-add name=dhcp-vlan80 interface=vlan80 address-pool=pool-vlan80 lease-time=1d
+# VLANs 40 to 80 stay off until their first device moves (Phase B), so nothing already on
+# those switch VLANs takes a lease by accident. Enable each in its step:
+#   /ip dhcp-server enable dhcp-vlan40
+add name=dhcp-vlan40 interface=vlan40 address-pool=pool-vlan40 lease-time=1d disabled=yes
+add name=dhcp-vlan50 interface=vlan50 address-pool=pool-vlan50 lease-time=1d disabled=yes
+add name=dhcp-vlan60 interface=vlan60 address-pool=pool-vlan60 lease-time=1d disabled=yes
+add name=dhcp-vlan70 interface=vlan70 address-pool=pool-vlan70 lease-time=1d disabled=yes
+add name=dhcp-vlan80 interface=vlan80 address-pool=pool-vlan80 lease-time=1d disabled=yes
 add name=dhcp-vlan98 interface=vlan98 address-pool=pool-vlan98 lease-time=4h
 add name=dhcp-vlan99 interface=vlan99 address-pool=pool-vlan99 lease-time=1d comment="Management: for setup and new gear; fixed devices stay at .2 to .99"
 

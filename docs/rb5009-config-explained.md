@@ -57,8 +57,8 @@ Each `svc-*` list holds one service's current address, with its new address in t
 | Server | Pool | Notes |
 | --- | --- | --- |
 | `dhcp-vlan10` | 10.10.10.101 to .200 | Network 10.10.0.0/16, gateway 10.10.0.1, DNS 10.10.1.1. Carries the 56 current reservations. Disabled until the swap; 10-minute leases at first |
-| 40, 50, 60, 70 | .101 to .200 | Router as gateway, DNS and NTP |
-| `dhcp-vlan80` | .101 to .200 | No gateway, no DNS, no NTP (`dns-none` and `ntp-none`): AoIP devices get an address and nothing else |
+| 40, 50, 60, 70 | .101 to .200 | Router as gateway, DNS and NTP. Disabled until the VLAN's first device moves in Phase B (decided 9 December 2026), so nothing already on those switch VLANs takes a lease by accident |
+| `dhcp-vlan80` | .101 to .200 | Disabled until step B8. No gateway, no DNS, no NTP (`dns-none` and `ntp-none`): AoIP devices get an address and nothing else |
 | `dhcp-vlan98` | .101 to .200 | 4-hour leases for guests; router as DNS and NTP |
 | `dhcp-vlan99` | .101 to .200 | Management. Router as gateway, DNS and NTP; 1-day leases |
 
