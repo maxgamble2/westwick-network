@@ -32,7 +32,7 @@ Current reservations come from the OPNsense config, not the 2024 spreadsheet. Th
 
 Published copies on claude.ai (all private to the owner):
 
-- Page: https://claude.ai/artifact/EE86cQKiozGKbSvXjcmRAr (slug `6b1bd858-d667-4265-affa-ad699980d6eb`, last version `1796775293-8c11`, published 9 December 2026 from `site/index.html`).
+- Page: https://claude.ai/artifact/EE86cQKiozGKbSvXjcmRAr (slug `6b1bd858-d667-4265-affa-ad699980d6eb`, last version `1796776369-b169`, published 9 December 2026 from `site/index.html`).
 - IP schedule Sheet: https://claude.ai/artifact/1vuUKiSJKQjLyQ2JyUA9BP (slug `0786c19a-6681-4700-8d29-43963184ba52`). Status column is a dropdown used as the migration checklist.
 - Whiteboard: https://claude.ai/artifact/LzDDeBh5bduFRL4j2s41Ny (slug `a1da8f1b-3869-4385-a38f-00a3b2393732`). Topology, VLAN table, firewall table, open questions and to-do list.
 
@@ -81,7 +81,7 @@ Dropped: 5G transit (no 5G backup), the cloud relay (not now), the third site (n
 - Tunnel MTU 1432 (1412 over IPv6) with MSS clamping, because Poppycott's PPPoE leaves 1492. Queue VLAN 50 first on Poppycott's 20 Mbps upload.
 - RB5009 runs the latest RouterOS long-term release (7.24.7 as of December 2026).
 - PPPoE set for best performance: ether1 MTU 1508, PPPoE max-mtu and max-mru 1500 (RFC 4638). Trooli does not state support; if it negotiates 1492 that still works, with MSS clamping either way. FastTrack on, no WAN queues.
-- RB5009 at Westwick (hardware, not CHR), WAN on ether1 2.5GbE, 10G DAC from sfp-sfpplus1 to the CRS354. CPU frequency fixed at 1400 MHz. PPPoE is single-core on RouterOS, so 10G on PPPoE would need CHR on dedicated x86; Trooli has no 10G tier, so this is hypothetical.
+- RB5009 at Westwick (hardware, not CHR), WAN on ether1 2.5GbE, 10G DAC from sfp-sfpplus1 to the CRS354. CPU frequency on auto (reports 1400 MHz; fixing it needs device-mode `routerboard`, which stays locked). PPPoE is single-core on RouterOS, so 10G on PPPoE would need CHR on dedicated x86; Trooli has no 10G tier, so this is hypothetical.
 - CRS354 stays layer 2: bridge VLAN filtering, ingress filtering, access ports admit untagged only, unused ports in a dead VLAN, management on VLAN 99 only.
 - IPv6 disabled on both routers (`/ipv6/settings/set disable-ipv6=yes`). Revisit later with a static /56 and the VLAN ID as subnet ID.
 - Casting: the Nvidia Shield is the only cast target. mDNS repeater on VLANs 10 and 70 only (RouterOS 7.16+ `mdns-repeat-ifaces`). Frame casting via SSDP is on the to-do list. Chromecast Audios and the Google TV dongle are retired.
@@ -117,4 +117,6 @@ CRS354 today (`config/exports/crs354-2026-11-24.rsc`, RouterOS 7.21.3, identity 
 - [ ] Frame casting over SSDP.
 - [ ] Draft the full CRS354 config (later).
 - [ ] Bench-test the RB5009: proxy ARP across VLANs, the negotiated PPPoE MTU, the PPPoE on-up script filling `wan-ip`. `dns-none` is accepted on 7.24.7. PBX SIP is UDP 5060 (confirmed). IoT to Home Assistant is MQTT plus Music Assistant; the rest goes through Caddy, and the `IOT-DROP` log rule finds anything missed in step B4. CrowdSec is deferred.
+- [ ] Before the RB5009 goes on the network (review of the bench export, 9 December 2026): replace the default `admin` user (its factory password was shared in chat); add the WireGuard peers (none yet); decide whether `pppoe-trooli` should be disabled as the config says (the export shows it enabled, harmless while ether1 is unplugged); confirm nothing on switch VLANs 20 to 99 would take a lease from the RB5009's DHCP servers once it is cabled to sfp-sfpplus2.
+- [ ] Consider a second DNS server on the RB5009: it forwards only to AdGuard (10.10.1.1), so if that VM is down the new VLANs and the router's own NTP lose name resolution.
 - [ ] Later: IPv6, cloud relay, third site, AoIP secondary (VLAN 81), Suricata, US-8 replacement, attic switch.
