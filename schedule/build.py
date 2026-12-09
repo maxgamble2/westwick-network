@@ -64,7 +64,7 @@ add(W, 10, 42, "GEORGE-DESKTOP", "Guest desktop", "", "78:24:af:9a:4c:a5", old="
 
 # ---- 20 Services
 add(W, 20, 1, "westwick-router", "Gateway", "", "", "Gateway", "", "New")
-add(W, 20, 2, "dns", "DNS resolver / ad blocking", "Proxmox", "bc:24:11:fe:92:0e", "Static", "10.10.1.1", "TBC", "Currently AdGuard Home. Choice still open (RouterOS adlist, AdGuard, Technitium)")
+add(W, 20, 2, "dns", "DNS resolver / ad blocking", "Proxmox", "bc:24:11:fe:92:0e", "Static", "10.10.1.1", "TBC", "AdGuard Home, to be retired: the router's own resolver with adlists replaces it at step B2")
 add(W, 20, 3, "storage", "TrueNAS", "Proxmox (VM)", "bc:24:11:e2:16:19", "Static", "10.10.1.2", "Keep", "")
 add(W, 20, 4, "plex", "Plex Media Server", "Proxmox", "", "Static", "10.10.1.3", "Verify", "Schedule says 10.10.1.3, but the WAN forward points at 10.10.1.7 (GPU Docker host). Confirm where Plex runs")
 add(W, 20, 5, "ha", "Home Assistant (+ Music Assistant)", "Proxmox (VM)", "02:ea:61:fa:8c:fe", "Static", "10.10.4.1", "Keep", "Second interface 10.10.40.5. Set Music Assistant stream IP to the IoT address")

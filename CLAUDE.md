@@ -91,7 +91,7 @@ Dropped: 5G transit (no 5G backup), the cloud relay (not now), the third site (n
 - Intrusion detection: CrowdSec reading Caddy and PBX logs, caddy-crowdsec-bouncer with AppSec in the public Caddy, cs-routeros-bouncer pushing bans to the RB5009 raw table over api-ssl. Suricata on a CRS354 mirror port later.
 - Public Caddy in the DMZ, internal Caddy in Services with a wildcard certificate by DNS challenge. Split DNS replaces OPNsense NAT reflection.
 - Parsec, NoMachine and OpenVPN port forwards are dropped at the router swap (Phase A); WireGuard roaming (phone and laptop) is live and tested from day 1.
-- DNS: each site resolves locally and forwards gambles.cc across the tunnel. Resolver and ad blocking still to choose (RouterOS adlist, AdGuard Home or Technitium).
+- DNS: each site resolves locally and forwards gambles.cc across the tunnel. Decided 9 December 2026: move eventually to the RouterOS built-in resolver with adlists (7.15 and later), replacing AdGuard. Until then the RB5009 forwards to AdGuard (10.10.1.1). Planned for step B2: instead of moving AdGuard to 10.10.20.2, copy its local records and rewrites into `/ip dns static`, add the adlists, point the router at public upstreams (optionally DoH), hand out the router as DNS on VLAN 10, and point Poppycott's gambles.cc forward at the Westwick router. Check AdGuard's custom rules and client settings before switching.
 - Monitoring: Uptime Kuma pings 10.11.99.1 over the tunnel; mktxp exporter into Grafana with a read-only API user. NUT from the UPS card.
 - Supermicro X11SDV-4C-TP8F becomes the new Proxmox host (name TBC, 10.10.99.11, IPMI .12), SFP+ LAN7/LAN8 to the CRS354. BeepBoop retires to backups. Zestwick is retired.
 
@@ -113,10 +113,10 @@ CRS354 today (`config/exports/crs354-2026-11-24.rsc`, RouterOS 7.21.3, identity 
 - [ ] Identify unscheduled wired MACs seen by UniFi: 04:f4:1c:90:ba:6a and :87 (probably the CRS354 and CSS610), 00:1d:c1:1a:ac:2c (Audinate, probably the RME Digiface), 00:16:91:01:9c:2c (Moser-Baer), b4:3a:45:a4:f0:27, 10:51:db:8c:20:7b, 50:78:7d:16:98:73 and :9a:4f, 08:3b:c1:64:65:80. The retired openHAB Dante interface (00:1d:c1:80:ac:cc) was still seen on 29 October 2026.
 - [ ] Confirm where Plex runs (10.10.1.3 or 10.10.1.7) and its remote access.
 - [ ] Test whether Trooli allows port 25 before reviving Stalwart (its NAT rule has no WAN pass rule today).
-- [ ] Choose the DNS resolver and ad blocker.
+- [ ] Before the DNS switch (B2): export AdGuard's rewrites, custom filtering rules and blocklist URLs; choose adlists.
 - [ ] Frame casting over SSDP.
 - [ ] Draft the full CRS354 config (later).
 - [ ] Bench-test the RB5009: proxy ARP across VLANs, the negotiated PPPoE MTU, the PPPoE on-up script filling `wan-ip`. `dns-none` is accepted on 7.24.7. PBX SIP is UDP 5060 (confirmed). IoT to Home Assistant is MQTT plus Music Assistant; the rest goes through Caddy, and the `IOT-DROP` log rule finds anything missed in step B4. CrowdSec is deferred.
 - [ ] Before the RB5009 goes on the network (review of the bench export, 9 December 2026): replace the default `admin` user (its factory password was shared in chat); add the WireGuard peers (none yet) (`pppoe-trooli` is disabled on the router: `/interface pppoe-client add` defaults to disabled, so the export omits `disabled=yes`); confirm nothing on switch VLANs 20 to 99 would take a lease from the RB5009's DHCP servers once it is cabled to sfp-sfpplus2.
-- [ ] Consider a second DNS server on the RB5009: it forwards only to AdGuard (10.10.1.1), so if that VM is down the new VLANs and the router's own NTP lose name resolution.
+- [ ] Until the DNS switch, the RB5009 forwards only to AdGuard (10.10.1.1): if that VM is down the new VLANs and the router's own NTP lose name resolution. Ends when the router resolves itself.
 - [ ] Later: IPv6, cloud relay, third site, AoIP secondary (VLAN 81), Suricata, US-8 replacement, attic switch.

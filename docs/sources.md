@@ -14,3 +14,4 @@
 - RouterOS 7.24.7 as the current long-term release: forum.mikrotik.com, "7.24.7 [long-term] is released!" (thread 274639).
 - RB5009 default L2 MTU of 1596 from 7.21.4: forum.mikrotik.com, "v7.21.4 [long-term] is released!" (thread 270024).
 - PPPoE MTU and MRU above 1492: RFC 4638 (rfc-editor.org/rfc/rfc4638).
+- RouterOS DNS adlists from 7.15, with `ssl-verify` on by default: manual.mikrotik.com, DNS and ip/dns/adlist (7.25); bgocloud.com, Configuring Adlists in MikroTik routers.

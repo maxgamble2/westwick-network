@@ -25,3 +25,4 @@
 23. Poppycott hAP ax S config drafted: EE over Openreach FTTP (PPPoE on VLAN 101, 1500-byte MTU requested), two SSIDs, DFS skipped on 5 GHz, CAKE on the upload with calls first inside the tunnel. Westwick gained a rule so the Poppycott router can resolve gambles.cc over the tunnel.
 24. Trooli fixed address confirmed as assigned over PPPoE; the RB5009 fills `wan-ip` from the session (PPP profile on-up) instead of by hand.
 25. RB5009 bench-built by the laptop session (7.24.7, Phase A state). Fixes from the router: NAT reflection by connection mark, `available-from` for services, `ddns-enabled=auto`, reverse proxy disabled, CPU frequency left on auto. Identity renamed `westwick-router`; Management gets DHCP at both sites. Export reviewed: leases and rules match the design.
+26. DNS: the RouterOS built-in resolver with adlists chosen to replace AdGuard, eventually (planned for step B2).

@@ -158,7 +158,7 @@ NOTES = """
 <h2>DNS and ad blocking</h2>
 <ul><li>Each site resolves internet names locally and forwards gambles.cc names across the tunnel, so Poppycott keeps working when the tunnel is down.</li>
 <li>Public hostnames resolve to the internal Caddy addresses inside the house, which replaces OPNsense's NAT reflection.</li>
-<li>The resolver and ad blocker are still to be chosen: RouterOS's built-in adlist, AdGuard Home or Technitium.</li></ul>
+<li>Each router will resolve names itself, with RouterOS adlists for ad blocking, replacing AdGuard Home. Until step B2 the Westwick router forwards to AdGuard at 10.10.1.1.</li></ul>
 <h2>Casting, Home Assistant and Music Assistant</h2>
 <ul><li>The Nvidia Shield is the only cast target. The RB5009 repeats mDNS between VLANs 10 and 70 only.</li>
 <li>Home Assistant has a second interface on IoT, so it discovers Shelly, ESPHome and Nest devices directly. Music Assistant shares it; set its published stream IP to the IoT address so the Nest speakers fetch audio on their own subnet.</li>
