@@ -6,7 +6,7 @@ Target: RouterOS 7.24.7 long-term or later. The CRS354 runs 7.21.3 today.
 
 ## 1. Identity, clock, IPv6, CPU
 
-Identity `ww-rb5009`, London time, IPv6 off (revisited later with a static /56). The CPU is fixed at 1400 MHz because RouterOS runs PPPoE on a single core, so PPPoE throughput depends on that one core's clock. VERIFY the `cpu-frequency` value the RB5009 accepts on 7.24.
+Identity `westwick-router`, London time, IPv6 off (revisited later with a static /56). The CPU frequency stays on `auto`, which already reports 1400 MHz. Fixing it would need device-mode `routerboard=yes`, which stays locked; only `scheduler` is unlocked (9 December 2026), so timed rollback jobs work.
 
 ## 2. Interfaces
 
@@ -60,8 +60,9 @@ Each `svc-*` list holds one service's current address, with its new address in t
 | 40, 50, 60, 70 | .101 to .200 | Router as gateway, DNS and NTP |
 | `dhcp-vlan80` | .101 to .200 | No gateway, no DNS: AoIP devices get an address and nothing else |
 | `dhcp-vlan98` | .101 to .200 | 4-hour leases for guests |
+| `dhcp-vlan99` | .101 to .200 | Management. Router as gateway, DNS and NTP; 1-day leases |
 
-Services, DMZ and Management have no DHCP server; their devices are static. Reservations are generated from the IP schedule (`schedule/leases.py`) and imported, never typed by hand. VERIFY `dns-none=yes` on 7.24.
+Services and DMZ have no DHCP server; their devices are static. Management has one, as at every site, for setting up and adding gear; its fixed devices keep their static addresses in .2 to .99. Reservations are generated from the IP schedule (`schedule/leases.py`) and imported, never typed by hand. `dns-none=yes` is accepted on 7.24.7.
 
 ## 9. WireGuard
 
@@ -103,7 +104,7 @@ Rules are grouped by source. FastTrack, established and related come first; AoIP
 
 ## 13. NAT
 
-- **Masquerade:** for the internet, plus a second masquerade for reflected connections so replies come back through the router. Reflection stays until split DNS is in place.
+- **Masquerade:** for the internet, plus a second masquerade for reflected connections so replies come back through the router. A mangle rule marks new connections from inside to `wan-ip` as `reflect`, and the masquerade matches that mark (`connection-nat-state` is not accepted in the NAT table). Reflection stays until split DNS is in place.
 - **Port forwards:** the ones OPNsense has today, to today's addresses; each comment names its Phase B target.
 - **A&A forward:** only accepted from the `aa-sip` ranges, and only from the internet.
 - **Dropped:** Parsec, NoMachine, OpenVPN and Stalwart SMTP are not carried over.
@@ -124,7 +125,7 @@ After this the router only accepts tagged frames on the bridge, apart from ether
 
 - Services: only SSH and Winbox, from Management, roaming and (until Phase C) the old network. The API over TLS is off until its certificate exists.
 - MAC Winbox and neighbour discovery: Management only.
-- Off: bandwidth server, proxy, SOCKS, UPnP and cloud DDNS.
+- Off: the 7.24 reverse proxy (TCP 443), bandwidth server, proxy, SOCKS, UPnP and cloud DDNS (`ddns-enabled=auto`, because RouterOS accepts only `auto` or `yes`; `auto` stays off while back-to-home is disabled).
 - Users: a named admin and a read-only `mktxp` user. Passwords are in the password vault.
 
 ## 18. Phase A swap

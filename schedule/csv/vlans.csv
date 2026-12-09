@@ -8,4 +8,4 @@ VLAN,Name,Westwick,Poppycott,Gateway,DHCP pool,Notes
 70,AV,10.10.70.0/24,10.11.70.0/24,.1,.101-.200,"Crestron, BSS, Extron, TVs, Shield"
 80,AoIP,10.10.80.0/24,,.1,.101-.200,Dante and AES67. DHCP with no gateway or DNS; router forwards nothing
 98,Guest,10.10.98.0/24,10.11.98.0/24,.1,.101-.200,Internet only
-99,Management,10.10.99.0/24,10.11.99.0/24,.1,none,"Network gear, hypervisor, IPMI, UPS, PDU"
+99,Management,10.10.99.0/24,10.11.99.0/24,.1,.101-.200,"Network gear, hypervisor, IPMI, UPS, PDU"

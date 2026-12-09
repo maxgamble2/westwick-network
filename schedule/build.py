@@ -16,7 +16,7 @@ VLANS = [
     (70, "AV", True, True, ".101-.200", "Crestron, BSS, Extron, TVs, Shield"),
     (80, "AoIP", True, False, ".101-.200", "Dante and AES67. DHCP with no gateway or DNS; router forwards nothing"),
     (98, "Guest", True, True, ".101-.200", "Internet only"),
-    (99, "Management", True, True, "none", "Network gear, hypervisor, IPMI, UPS, PDU"),
+    (99, "Management", True, True, ".101-.200", "Network gear, hypervisor, IPMI, UPS, PDU"),
 ]
 
 def subnet(site, vlan):
@@ -34,7 +34,7 @@ def add(site, vlan, host, hostname, desc, loc="", mac="", assign="Reservation", 
 W = "Westwick"; P = "Poppycott"
 
 # ---- 99 Management
-add(W, 99, 1, "ww-rb5009", "Router: RB5009UG+S+IN (gateway)", "TARDIS", "", "Gateway", "10.10.0.1", "New", "Replaces OPNsense")
+add(W, 99, 1, "westwick-router", "Router: RB5009UG+S+IN (gateway)", "TARDIS", "", "Gateway", "10.10.0.1", "New", "Replaces OPNsense")
 add(W, 99, 2, "ww-crs354", "Core switch: CRS354 (TARDIS switch)", "TARDIS", "", "Static", "10.10.0.2", "Verify", "Old schedule MAC f0:9f:c2:06:32:fa is a Ubiquiti address; take the MAC from the CRS354")
 add(W, 99, 3, "ww-us8-studio", "Studio switch: UniFi US-8", "Studio", "70:a7:41:e5:87:28", "Static", "10.10.0.3", "Keep", "1G copper uplink on port 1. Port 2 STUDIO-PC, port 3 Studio Shelly Pro 4, port 8 Lounge presence sensor (PoE passthrough). IGMP snooping is off. Replace with a MikroTik CRS later")
 add(W, 99, 4, "ww-css610-maxim", "Maxim switch: CSS610-8P-2S+", "Maxim's Room", "48:8f:5a:f3:fe:b8", "Static", "10.10.0.4", "Keep", "SFP+ uplink. SwOS: restrict web UI to VLAN 99")
@@ -48,7 +48,7 @@ add(W, 99, 15, "ups", "TARDIS UPS (network card)", "TARDIS", "00:c0:b7:d6:ce:5e"
 add(W, 99, 21, "unifi", "UniFi Network application", "Proxmox (VM/LXC)", "bc:24:11:d6:56:ca", "Static", "10.10.0.13", "Keep", "Manages U6 Pro and US-8")
 
 # ---- 10 Trusted
-add(W, 10, 1, "ww-rb5009", "Gateway", "", "", "Gateway", "10.10.0.1", "New", "DHCP: router as DNS and NTP")
+add(W, 10, 1, "westwick-router", "Gateway", "", "", "Gateway", "10.10.0.1", "New", "DHCP: router as DNS and NTP")
 add(W, 10, 11, "MAXIM-JONNY", "Workstation", "Maxim's Room", "04:42:1a:eb:6e:95", old="10.10.3.1", notes="RME Digiface Dante is its own AoIP device. Parsec/NoMachine forwards dropped at the router swap: use over WireGuard")
 add(W, 10, 12, "MAXIM-GEOFF", "Workstation", "Maxim's Room", "1c:87:2c:46:e2:92", old="10.10.3.2", notes="Runs DVS: second NIC in VLAN 80")
 add(W, 10, 13, "MAXIM-PHOENIX", "Workstation", "Maxim's Room", "9c:bf:0d:00:41:23", old="10.10.3.3", status="Verify", notes="OPNsense MAC; 2024 schedule had 14:ac:60:29:87:cf")
@@ -63,7 +63,7 @@ add(W, 10, 41, "LEWIS-DESKTOP", "Guest desktop", "", "60:a4:4c:cf:4b:84", old="1
 add(W, 10, 42, "GEORGE-DESKTOP", "Guest desktop", "", "78:24:af:9a:4c:a5", old="10.10.3.102")
 
 # ---- 20 Services
-add(W, 20, 1, "ww-rb5009", "Gateway", "", "", "Gateway", "", "New")
+add(W, 20, 1, "westwick-router", "Gateway", "", "", "Gateway", "", "New")
 add(W, 20, 2, "dns", "DNS resolver / ad blocking", "Proxmox", "bc:24:11:fe:92:0e", "Static", "10.10.1.1", "TBC", "Currently AdGuard Home. Choice still open (RouterOS adlist, AdGuard, Technitium)")
 add(W, 20, 3, "storage", "TrueNAS", "Proxmox (VM)", "bc:24:11:e2:16:19", "Static", "10.10.1.2", "Keep", "")
 add(W, 20, 4, "plex", "Plex Media Server", "Proxmox", "", "Static", "10.10.1.3", "Verify", "Schedule says 10.10.1.3, but the WAN forward points at 10.10.1.7 (GPU Docker host). Confirm where Plex runs")
@@ -77,12 +77,12 @@ add(W, 20, 14, "wiki", "Wiki", "Proxmox (LXC)", "", "Static", "10.10.1.15", "Kee
 add(W, 20, 16, "monitor", "Uptime Kuma, Prometheus/mktxp, Grafana", "Proxmox", "", "Static", "", "TBC", "Allowed to Management for polling")
 
 # ---- 30 DMZ
-add(W, 30, 1, "ww-rb5009", "Gateway", "", "", "Gateway", "", "New")
+add(W, 30, 1, "westwick-router", "Gateway", "", "", "Gateway", "", "New")
 add(W, 30, 2, "dmz-docker", "Public Docker host", "Proxmox (VM)", "", "Static", "10.10.1.6", "New", "Public Caddy (80/443), Authentik, Shlink, Pelican Panel, Stalwart. CrowdSec bouncer in Caddy")
 add(W, 30, 3, "wings", "Pelican Wings game server", "Proxmox (LXC)", "", "Static", "10.10.1.8", "Keep", "Minecraft TCP/UDP 25565-25575, Factorio UDP 34197-34207")
 
 # ---- 40 IoT
-add(W, 40, 1, "ww-rb5009", "Gateway", "", "", "Gateway", "", "New")
+add(W, 40, 1, "westwick-router", "Gateway", "", "", "Gateway", "", "New")
 add(W, 40, 2, "frontporch-rpi", "Front Porch RPi", "Front Porch", "b8:27:eb:22:ab:06", "Static", "10.10.4.2", "Verify", "Schedule only")
 add(W, 40, 5, "ha", "Home Assistant: IoT interface", "Proxmox (VM)", "", "Static", "", "New", "Second NIC of 10.10.20.5")
 add(W, 40, 6, "shelly-em3-1", "Shelly EM3 (1)", "Dylan", "c8:2b:96:11:4d:60", old="10.10.4.6")
@@ -124,7 +124,7 @@ add(W, 40, 92, "", "Zebra ZM400", "", "", "Static", "10.10.2.2", "Verify", "Prin
 add(W, 40, 93, "PrusaMINI", "Prusa MINI+", "", "10:9c:70:0d:43:d5", old="10.10.2.3", notes="Printer")
 
 # ---- 50 VoIP
-add(W, 50, 1, "ww-rb5009", "Gateway", "", "", "Gateway", "", "New")
+add(W, 50, 1, "westwick-router", "Gateway", "", "", "Gateway", "", "New")
 add(W, 50, 2, "pbx", "FreePBX", "Proxmox (VM)", "", "Static", "10.10.5.1", "Keep", "A&A SIP: UDP 5000-5099 and 10000-20000 from A&A ranges only. Trusted may reach web UI")
 add(W, 50, 3, "", "SNOM PA1+ paging", "TARDIS", "", "Static", "10.10.5.2", "Keep", "Static on device")
 add(W, 50, 4, "W70B", "Yealink W70B DECT base", "Study", "24:9a:d8:51:df:61", old="10.10.5.3")
@@ -132,13 +132,13 @@ add(W, 50, 11, "", "Maxim - Desk Phone", "Maxim's Room", "80:5e:c0:26:34:2c", ol
 add(W, 50, 12, "SIP-T41P", "Workshop - Bench Phone (Yealink T41P)", "Workshop", "00:15:65:b0:10:e6", old="10.10.5.12")
 
 # ---- 60 Cameras
-add(W, 60, 1, "ww-rb5009", "Gateway", "", "", "Gateway", "", "New", "No internet for this VLAN")
+add(W, 60, 1, "westwick-router", "Gateway", "", "", "Gateway", "", "New", "No internet for this VLAN")
 add(W, 60, 2, "axis-frontdoor", "Spare Axis camera (old front door)", "", "ac:cc:8e:c5:a3:ca", old="", status="Spare", notes="Retired from front door; may be reused. Not reserved in OPNsense; 2024 schedule had 10.10.6.2")
 add(W, 60, 3, "axis-backgarden", "Back Garden Camera", "Back Garden", "00:40:8c:c3:03:90", old="10.10.6.3")
 add(W, 60, 11, "", "Front Door Camera (replacement)", "Front Door", "", old="", status="Verify", notes="MAC from ARP export. Not reserved in OPNsense; 2024 schedule had 10.10.6.11")
 
 # ---- 70 AV
-add(W, 70, 1, "ww-rb5009", "Gateway", "", "", "Gateway", "", "New")
+add(W, 70, 1, "westwick-router", "Gateway", "", "", "Gateway", "", "New")
 add(W, 70, 2, "", "BSS BLU-326DA (control)", "TARDIS", "", "Static", "10.10.7.2", "Keep", "Static on device")
 add(W, 70, 3, "", "Crestron RMC4", "TARDIS", "00:10:7f:83:22:9e", "Static", "10.10.7.3", "Keep", "HA reaches it on CIP TCP 41794. Program holds BLU/Extron IPs: update when readdressing")
 add(W, 70, 4, "", "BSS BLU-800", "TARDIS", "", "Static", "10.10.7.1", "Keep", "Moved from .1 (now the gateway). Static on device")
@@ -153,7 +153,7 @@ add(W, 70, 33, "HDHR-12420D7E", "HDHomeRun", "Lounge", "00:18:dd:24:20:d7", old=
 add(W, 70, 34, "", "Master Bedroom - Samsung Frame", "Master Bedroom", "", old="", status="Verify", notes="Replaces Google TV dongle. MAC from ARP export. Not a cast target for now")
 
 # ---- 80 AoIP
-add(W, 80, 1, "ww-rb5009", "Router (DHCP only, no gateway handed out)", "", "", "Static", "", "New", "Forwarding from VLAN 80 dropped. IGMP querier on CRS354")
+add(W, 80, 1, "westwick-router", "Router (DHCP only, no gateway handed out)", "", "", "Static", "", "New", "Forwarding from VLAN 80 dropped. IGMP querier on CRS354")
 add(W, 80, 2, "", "Maxim Lynx Aurora", "Maxim's Room", "00:1d:c1:10:34:8a", "DHCP (no gateway)", "10.10.8.2", "Keep")
 add(W, 80, 3, "", "Headphone AVIO", "TARDIS", "00:1d:c1:50:a6:54", "DHCP (no gateway)", "10.10.8.3", "Keep")
 add(W, 80, 5, "", "Studio AVIO (Studio PC's USB Dante interface)", "Studio", "00:1d:c1:52:34:c8", "DHCP (no gateway)", "10.10.8.5", "Verify", "Confirm this is the Studio PC's USB interface. Separate AoIP cable to studio planned")
@@ -164,7 +164,7 @@ add(W, 80, 22, "WORKSHOP-PC-DVS", "WORKSHOP-PC: DVS NIC", "Workshop", "", "DHCP 
 add(W, 80, 23, "LOUNGE-PC-DVS", "LOUNGE-PC: DVS NIC", "Lounge", "", "DHCP (no gateway)", "", "New", "Second NIC. May move to AES67")
 
 # ---- 98 Guest / VPN
-add(W, 98, 1, "ww-rb5009", "Gateway", "", "", "Gateway", "", "New", "Internet only; blocked from 10.0.0.0/8")
+add(W, 98, 1, "westwick-router", "Gateway", "", "", "Gateway", "", "New", "Internet only; blocked from 10.0.0.0/8")
 
 # ---- Poppycott
 add(P, 99, 1, "pc-hap", "Router + AP: hAP ax S (gateway)", "", "", "Gateway", "", "New", "WireGuard spoke to Westwick. Tunnel MTU 1432")

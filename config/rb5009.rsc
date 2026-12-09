@@ -19,11 +19,11 @@
 #   6. Paste section 17 (hardening), create your own admin user, then disable admin.
 
 # ================================================================ 1. Identity, clock, IPv6, CPU
-/system identity set name=ww-rb5009
+/system identity set name=westwick-router
 /system clock set time-zone-name=Europe/London time-zone-autodetect=no
 /ipv6 settings set disable-ipv6=yes
-# Fixed at the top frequency: PPPoE runs on one core, so it should never wait for the CPU to clock up. VERIFY
-/system routerboard settings set cpu-frequency=1400MHz
+# CPU frequency stays on auto (decided 9 December 2026): it already reports 1400 MHz, and fixing
+# it needs device-mode routerboard=yes, which stays locked. Only scheduler is unlocked.
 
 # ================================================================ 2. Interfaces
 # WAN MAC carried over from OPNsense so Trooli sees the same device.
@@ -159,6 +159,7 @@ add name=pool-vlan60 ranges=10.10.60.101-10.10.60.200
 add name=pool-vlan70 ranges=10.10.70.101-10.10.70.200
 add name=pool-vlan80 ranges=10.10.80.101-10.10.80.200
 add name=pool-vlan98 ranges=10.10.98.101-10.10.98.200
+add name=pool-vlan99 ranges=10.10.99.101-10.10.99.200
 
 /ip dhcp-server
 add name=dhcp-vlan10 interface=vlan10 address-pool=pool-vlan10 lease-time=10m disabled=yes comment="Enabled at the swap. 10m for the first day, then 1h through Phase B"
@@ -168,6 +169,7 @@ add name=dhcp-vlan60 interface=vlan60 address-pool=pool-vlan60 lease-time=1d
 add name=dhcp-vlan70 interface=vlan70 address-pool=pool-vlan70 lease-time=1d
 add name=dhcp-vlan80 interface=vlan80 address-pool=pool-vlan80 lease-time=1d
 add name=dhcp-vlan98 interface=vlan98 address-pool=pool-vlan98 lease-time=4h
+add name=dhcp-vlan99 interface=vlan99 address-pool=pool-vlan99 lease-time=1d comment="Management: for setup and new gear; fixed devices stay at .2 to .99"
 
 /ip dhcp-server network
 add address=10.10.0.0/16 gateway=10.10.0.1 dns-server=10.10.1.1 ntp-server=10.10.0.1 domain=gambles.cc comment="VLAN 10 interim /16 (Phase C: 10.10.10.0/24)"
@@ -177,6 +179,7 @@ add address=10.10.60.0/24 gateway=10.10.60.1 dns-server=10.10.60.1 ntp-server=10
 add address=10.10.70.0/24 gateway=10.10.70.1 dns-server=10.10.70.1 ntp-server=10.10.70.1 domain=gambles.cc comment="AV and TVs"
 add address=10.10.80.0/24 dns-none=yes comment="AoIP: no gateway, no DNS"
 add address=10.10.98.0/24 gateway=10.10.98.1 dns-server=10.10.98.1 comment=Guest
+add address=10.10.99.0/24 gateway=10.10.99.1 dns-server=10.10.99.1 ntp-server=10.10.99.1 domain=gambles.cc comment=Management
 
 # Reservations are generated from the IP schedule by schedule/leases.py. Upload and import:
 #   /import file-name=leases-legacy.rsc       (56 current reservations, on dhcp-vlan10)
@@ -298,9 +301,13 @@ add chain=forward action=log log-prefix="IOT-DROP" in-interface=vlan40 disabled=
 add chain=forward action=drop comment="Forward: drop the rest"
 
 # ================================================================ 13. NAT
+# NAT reflection: connections from inside to the WAN address are marked, then masqueraded so
+# replies come back through the router. (connection-nat-state is not a NAT-table matcher.)
+/ip firewall mangle
+add chain=prerouting action=mark-connection new-connection-mark=reflect connection-state=new in-interface-list=!WAN dst-address-list=wan-ip passthrough=yes comment="NAT reflection: mark inside connections to the WAN address"
 /ip firewall nat
 add chain=srcnat action=masquerade out-interface-list=WAN comment="Internet"
-add chain=srcnat action=masquerade connection-nat-state=dstnat src-address-list=westwick dst-address-list=westwick comment="NAT reflection: until split DNS"
+add chain=srcnat action=masquerade connection-mark=reflect comment="NAT reflection: until split DNS"
 add chain=dstnat action=dst-nat dst-address-list=wan-ip protocol=tcp dst-port=80,443 to-addresses=10.10.1.6 comment="Caddy (svc-caddy-public). B3: 10.10.30.2"
 add chain=dstnat action=dst-nat dst-address-list=wan-ip protocol=tcp dst-port=25565-25575 to-addresses=10.10.1.8 comment="Minecraft (svc-wings). B3: 10.10.30.3"
 add chain=dstnat action=dst-nat dst-address-list=wan-ip protocol=udp dst-port=25565-25575 to-addresses=10.10.1.8 comment="Minecraft (svc-wings). B3: 10.10.30.3"
@@ -330,13 +337,15 @@ set ftp disabled=yes
 set www disabled=yes
 set www-ssl disabled=yes
 set api disabled=yes
-set ssh address=10.10.99.0/24,10.10.250.0/24,10.10.0.0/16
-set winbox address=10.10.99.0/24,10.10.250.0/24,10.10.0.0/16
+set ssh available-from=10.10.99.0/24,10.10.250.0/24,10.10.0.0/16
+set winbox available-from=10.10.99.0/24,10.10.250.0/24,10.10.0.0/16
 # api-ssl needs a certificate before mktxp or the CrowdSec bouncer can use it:
-#   /certificate add name=api-ssl common-name=ww-rb5009 key-size=2048 days-valid=3650
+#   /certificate add name=api-ssl common-name=westwick-router key-size=2048 days-valid=3650
 #   /certificate sign api-ssl
-#   /ip service set api-ssl certificate=api-ssl address=10.10.20.0/24,10.10.0.0/16
+#   /ip service set api-ssl certificate=api-ssl available-from=10.10.20.0/24,10.10.0.0/16
 set api-ssl disabled=yes
+# reverse-proxy (TCP 443) is new in 7.24 and on by default.
+set reverse-proxy disabled=yes
 /ip ssh set strong-crypto=yes
 /tool mac-server set allowed-interface-list=MGMT
 /tool mac-server mac-winbox set allowed-interface-list=MGMT
@@ -345,7 +354,8 @@ set api-ssl disabled=yes
 /ip proxy set enabled=no
 /ip socks set enabled=no
 /ip upnp set enabled=no
-/ip cloud set ddns-enabled=no update-time=no
+# ddns-enabled takes auto or yes; auto stays off while back-to-home is disabled.
+/ip cloud set ddns-enabled=auto update-time=no
 # Users (passwords: see password vault):
 #   /user add name=<you> group=full
 #   /user group add name=mktxp policy=api,read,!write,!policy,!sensitive
@@ -376,5 +386,5 @@ set api-ssl disabled=yes
 #   /ip firewall filter remove [find comment~"^INTERIM"]
 #   /ip firewall filter remove [find comment~"Phase A and B only"]
 #   /interface list member remove [find list=MGMT interface=vlan10]
-#   /ip service set ssh,winbox address=10.10.99.0/24,10.10.250.0/24
+#   /ip service set ssh,winbox available-from=10.10.99.0/24,10.10.250.0/24
 #   /ip dhcp-server set dhcp-vlan10 lease-time=1d

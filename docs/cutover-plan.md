@@ -51,7 +51,7 @@ Port forwards cannot use address lists, so each `dst-nat` rule's `to-addresses` 
 
 ### NAT reflection
 
-OPNsense reflects the public address back inside. Until split DNS is in place, the RB5009 does the same: `dst-nat` matches the static WAN address from any inside interface, and a `masquerade` rule covers reflected connections whose target is on the same interface as the client.
+OPNsense reflects the public address back inside. Until split DNS is in place, the RB5009 does the same: `dst-nat` matches the static WAN address from any inside interface, and a `masquerade` rule covers reflected connections (marked `reflect` in mangle) so replies come back through the router.
 
 ## Phase A: swap the router
 

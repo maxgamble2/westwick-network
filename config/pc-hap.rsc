@@ -126,6 +126,7 @@ add name=pool-vlan50 ranges=10.11.50.101-10.11.50.200
 add name=pool-vlan60 ranges=10.11.60.101-10.11.60.200
 add name=pool-vlan70 ranges=10.11.70.101-10.11.70.200
 add name=pool-vlan98 ranges=10.11.98.101-10.11.98.200
+add name=pool-vlan99 ranges=10.11.99.101-10.11.99.200
 
 /ip dhcp-server
 add name=dhcp-vlan10 interface=vlan10 address-pool=pool-vlan10 lease-time=1d
@@ -134,6 +135,7 @@ add name=dhcp-vlan50 interface=vlan50 address-pool=pool-vlan50 lease-time=1d
 add name=dhcp-vlan60 interface=vlan60 address-pool=pool-vlan60 lease-time=1d
 add name=dhcp-vlan70 interface=vlan70 address-pool=pool-vlan70 lease-time=1d
 add name=dhcp-vlan98 interface=vlan98 address-pool=pool-vlan98 lease-time=4h
+add name=dhcp-vlan99 interface=vlan99 address-pool=pool-vlan99 lease-time=1d comment="Management: for setup and new gear; fixed devices stay at .2 to .99"
 
 /ip dhcp-server network
 add address=10.11.10.0/24 gateway=10.11.10.1 dns-server=10.11.10.1 ntp-server=10.11.10.1 domain=gambles.cc comment=Trusted
@@ -142,6 +144,7 @@ add address=10.11.50.0/24 gateway=10.11.50.1 dns-server=10.11.50.1 ntp-server=10
 add address=10.11.60.0/24 gateway=10.11.60.1 dns-server=10.11.60.1 ntp-server=10.11.60.1 domain=gambles.cc comment=Cameras
 add address=10.11.70.0/24 gateway=10.11.70.1 dns-server=10.11.70.1 ntp-server=10.11.70.1 domain=gambles.cc comment="AV and TVs"
 add address=10.11.98.0/24 gateway=10.11.98.1 dns-server=10.11.98.1 comment=Guest
+add address=10.11.99.0/24 gateway=10.11.99.1 dns-server=10.11.99.1 ntp-server=10.11.99.1 domain=gambles.cc comment=Management
 
 # Reservations (MACs to confirm):
 #   /ip dhcp-server lease add server=dhcp-vlan50 mac-address=<phone MAC> address=10.11.50.11 comment="Poppycott phone"

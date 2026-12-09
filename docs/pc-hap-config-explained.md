@@ -40,7 +40,7 @@ EE over Openreach FTTP: PPPoE on VLAN 101. The session asks for a 1500-byte MTU 
 
 ## 6 and 7. Addresses and DHCP
 
-Gateway .1 on every VLAN, pools .101 to .200, router as DNS and NTP. The phone (10.11.50.11) and TV (10.11.70.11) get reservations once their MACs are known.
+Gateway .1 on every VLAN, pools .101 to .200 (Management included, for setup and new gear; fixed devices stay at .2 to .99), router as DNS and NTP. The phone (10.11.50.11) and TV (10.11.70.11) get reservations once their MACs are known.
 
 ## 8. DNS and NTP
 
