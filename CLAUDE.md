@@ -34,7 +34,7 @@ Current reservations come from the OPNsense config, not the 2024 spreadsheet. Th
 
 Published copies on claude.ai (all private to the owner):
 
-- Page: https://claude.ai/artifact/EE86cQKiozGKbSvXjcmRAr (slug `6b1bd858-d667-4265-affa-ad699980d6eb`, last version `1796780146-e9a6`, published 9 December 2026 from `site/index.html`).
+- Page: https://claude.ai/artifact/EE86cQKiozGKbSvXjcmRAr (slug `6b1bd858-d667-4265-affa-ad699980d6eb`, last version `1796824880-2aa2`, published 9 December 2026 from `site/index.html`).
 - IP schedule Sheet: https://claude.ai/artifact/1vuUKiSJKQjLyQ2JyUA9BP (slug `0786c19a-6681-4700-8d29-43963184ba52`). Status column is a dropdown used as the migration checklist.
 - Whiteboard: https://claude.ai/artifact/LzDDeBh5bduFRL4j2s41Ny (slug `a1da8f1b-3869-4385-a38f-00a3b2393732`). Topology, VLAN table, firewall table, open questions and to-do list.
 
