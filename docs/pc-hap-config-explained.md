@@ -172,3 +172,6 @@ With those fixed, a two-minute call to a mobile carried audio both ways on both 
 
 Not tested on the bench: PPPoE against EE, internet access from each VLAN (no WAN), admin login over the tunnel from a `westwick-admin` address, Wi-Fi with a client, the new port layout with devices on ether2 and ether5, CAKE and speed.
 
+## Slow Wi-Fi, 11 December 2026
+
+The morning after go-live, a laptop on Wi-Fi measured 15 to 30 Mbps download on the 60 Mbps line (70 the night before). Wired on ether2 it measured full speed, and after reconnecting to Wi-Fi it measured full speed again. The line, PPPoE and router are not the limit. Likely cause: the laptop had been on 2.4 GHz or a weak 5 GHz link before reconnecting. If it recurs, capture `/interface wifi registration-table print detail` on the router and `netsh wlan show interfaces` on the laptop while it is slow, before reconnecting.
