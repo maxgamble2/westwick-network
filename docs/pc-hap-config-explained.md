@@ -71,6 +71,8 @@ Added 13 December 2026. The router blocks ads and trackers itself with a RouterO
 
 Check after adding: `/ip dns adlist print` shows a `name-count` in the tens of thousands, and `/log print where topics~"dns"` shows no errors. If the log shows an SSL error, the router could not verify GitHub's certificate: set `ssl-verify=no` on the list.
 
+Applied 13 December 2026: `name-count` 87 693, cache use about 6.5 MiB of 16, no DNS errors in the log. Asked through the router from Trusted, `doubleclick.net` answered 0.0.0.0 while Google, YouTube, Netflix and the BBC resolved; internet, PPPoE and the tunnel were unaffected. The router's own `:resolve` skips the adlist, so test from a client (`dig @10.11.10.1 <name>`).
+
 ## 9. WireGuard
 
 Poppycott dials out to `westwick.gambles.cc` (Westwick's fixed Trooli address); nothing is open to the internet here. All of 10.0.0.0/8 routes into the tunnel, so a third site needs no change at Poppycott. MTU 1432, as at Westwick. Westwick's public key is in the config (a public key is not a secret). A 25-second keepalive holds the tunnel open so Westwick admin can reach Poppycott. Westwick's peer for this router (allowed 10.0.255.2/32 and 10.11.0.0/16) was added on 9 December 2026.
