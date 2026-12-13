@@ -180,6 +180,17 @@ add name=gambles.cc type=FWD forward-to=10.10.1.1 match-subdomain=yes comment="W
 /system ntp client servers add address=uk.pool.ntp.org
 /system ntp server set enabled=yes
 
+# 8a. Ad blocking (added 13 December 2026). The router answers listed names with 0.0.0.0.
+# Adlists live in the DNS cache: about 6 MiB per 75 000 names, so raise the cache first. If the
+# cache fills, the import stops ("adlist read: max cache size reached") and the list must be
+# removed and re-added. Lists are re-checked every 4 hours.
+# Guest is handed public DNS directly, so guests are not filtered.
+# To stop blocking one name: /ip dns static add name=<name> type=FWD   (no forward-to)
+# To pause all blocking:    /ip dns adlist pause duration=10m
+# At step B2, match these lists to whatever Westwick uses.
+/ip dns set cache-size=16384
+/ip dns adlist add url=https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts ssl-verify=yes comment="StevenBlack unified hosts"
+
 # ================================================================ 9. WireGuard
 # Poppycott dials out to Westwick; nothing listens here. 10.0.0.0/8 goes into the tunnel,
 # so a third site needs no change at Poppycott.

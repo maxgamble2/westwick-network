@@ -58,6 +58,19 @@ Internet names resolve locally (1.1.1.1 and 9.9.9.9), so Poppycott keeps working
 
 The mDNS repeater links Trusted and AV, as at Westwick; it does nothing until something is on AV. The TV is on Trusted, so guests cannot cast to it: that would mean letting Guest into Trusted.
 
+### 8a. Ad blocking
+
+Added 13 December 2026. The router blocks ads and trackers itself with a RouterOS adlist, so blocking works when the tunnel is down. The list is StevenBlack's unified hosts file; at step B2 both sites move to the same lists.
+
+- Blocked names are answered with 0.0.0.0. Only the listed name is blocked, not names below it.
+- The list is held in the DNS cache, so the cache is raised to 16 MiB first; MikroTik's manual puts about 75 000 names at about 6 MiB.
+- The router checks the list every 4 hours.
+- Guest is handed public DNS directly, so guests are not filtered.
+- To unblock one name, add a `FWD` static entry for it with no `forward-to`. A static A record does not override a block.
+- To pause all blocking for a while: `/ip dns adlist pause duration=10m`.
+
+Check after adding: `/ip dns adlist print` shows a `name-count` in the tens of thousands, and `/log print where topics~"dns"` shows no errors. If the log shows an SSL error, the router could not verify GitHub's certificate: set `ssl-verify=no` on the list.
+
 ## 9. WireGuard
 
 Poppycott dials out to `westwick.gambles.cc` (Westwick's fixed Trooli address); nothing is open to the internet here. All of 10.0.0.0/8 routes into the tunnel, so a third site needs no change at Poppycott. MTU 1432, as at Westwick. Westwick's public key is in the config (a public key is not a secret). A 25-second keepalive holds the tunnel open so Westwick admin can reach Poppycott. Westwick's peer for this router (allowed 10.0.255.2/32 and 10.11.0.0/16) was added on 9 December 2026.
