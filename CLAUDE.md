@@ -114,7 +114,7 @@ CRS354 today (`config/exports/crs354-2026-11-24.rsc`, RouterOS 7.21.3, identity 
 - [x] Poppycott ad blocking: StevenBlack adlist and a 16 MiB DNS cache (`config/pc-hap.rsc` section 8a) applied to the hAP and tested on 13 December 2026 (results in `docs/pc-hap-config-explained.md`). Matching Westwick's lists is part of step B2.
 - [ ] Measure Poppycott upload and set the queue limits in `config/pc-hap.rsc` section 13.
 - [ ] Identify unscheduled wired MACs seen by UniFi: 04:f4:1c:90:ba:6a and :87 (probably the CRS354 and CSS610), 00:1d:c1:1a:ac:2c (Audinate, probably the RME Digiface), 00:16:91:01:9c:2c (Moser-Baer), b4:3a:45:a4:f0:27, 10:51:db:8c:20:7b, 50:78:7d:16:98:73 and :9a:4f, 08:3b:c1:64:65:80. The retired openHAB Dante interface (00:1d:c1:80:ac:cc) was still seen on 29 October 2026.
-- [ ] Confirm where Plex runs (10.10.1.3 or 10.10.1.7) and its remote access.
+- [ ] Decide Plex remote access. Plex runs in Docker on the GPU host, 10.10.1.7 (confirmed 13 December 2026; 10.10.1.3 does not answer on 32400). Its LAN networks are `10.0.0.0/8`, so Poppycott plays at local quality. Optional: BBR on the Plex host for Wi-Fi viewers away from Westwick (`docs/pc-hap-config-explained.md`, Plex from Poppycott).
 - [ ] Test whether Trooli allows port 25 before reviving Stalwart (its NAT rule has no WAN pass rule today).
 - [ ] Before the DNS switch (B2): export AdGuard's rewrites, custom filtering rules and blocklist URLs; choose adlists.
 - [ ] Frame casting over SSDP.

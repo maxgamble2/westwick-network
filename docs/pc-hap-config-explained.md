@@ -50,7 +50,7 @@ EE full fibre runs on BT's network. As EE documents for full fibre, and as the o
 
 ## 6 and 7. Addresses and DHCP
 
-Gateway .1 on every VLAN, pools .101 to .200 (Management included, for setup and new gear; fixed devices stay at .2 to .99), router as DNS and NTP. Guest is handed public DNS (1.1.1.1 and 9.9.9.9) instead: the router sends gambles.cc names to Westwick's AdGuard, which answers with internal addresses guests cannot reach, so public DNS gives them the public addresses. The phone (10.11.50.11) and TV (10.11.70.11) get reservations once their MACs are known.
+Gateway .1 on every VLAN, pools .101 to .200 (Management included, for setup and new gear; fixed devices stay at .2 to .99), router as DNS and NTP. Guest is handed public DNS (1.1.1.1 and 9.9.9.9) instead: the router sends gambles.cc names to Westwick's AdGuard, which answers with internal addresses guests cannot reach, so public DNS gives them the public addresses. Reservations: the phone at 10.11.50.11 and the TV, wired, at 10.11.10.11.
 
 ## 8. DNS and NTP
 
@@ -190,3 +190,13 @@ Not tested on the bench: PPPoE against EE, internet access from each VLAN (no WA
 ## Slow Wi-Fi, 11 December 2026
 
 The morning after go-live, a laptop on Wi-Fi measured 15 to 30 Mbps download on the 60 Mbps line (70 the night before). Wired on ether2 it measured full speed, and after reconnecting to Wi-Fi it measured full speed again. The line, PPPoE and router are not the limit. Likely cause: the laptop had been on 2.4 GHz or a weak 5 GHz link before reconnecting. If it recurs, capture `/interface wifi registration-table print detail` on the router and `netsh wlan show interfaces` on the laptop while it is slow, before reconnecting.
+
+## Plex from Poppycott, 13 December 2026
+
+Films from Plex at Westwick (10.10.1.7) buffered and stopped with "your connection to the server was not fast enough" on the old Roku Streaming Stick. Found and fixed:
+
+- **Plex counted Poppycott as remote.** Plex's LAN networks (Settings, Network) now hold `10.0.0.0/8`, so every site plays at local quality.
+- **Wi-Fi loss to the Roku capped the stream at about 4 Mbps.** A capture on `wg0` showed the data arriving whole from the tunnel, but about 0.6% lost between the hAP and the stick. Over a 34 ms round trip that loss holds one TCP connection to 4 to 5 Mbps; at Westwick, 1 ms away, it would not show. The laptop on the same Wi-Fi drew 69 Mbps, so the stick's radio is the weak link.
+- **The TV is now wired** to the ether2 switch. It would not join the Wi-Fi at all and never reached the router, probably because it cannot handle a network offering WPA2 and WPA3 together. Its Plex app needed Home streaming set to Maximum to stop transcoding to SD; it now direct plays. A high-bitrate film averaged about 17 Mbps with bursts to 65.
+
+Not done: BBR on the Plex host would make streams to Wi-Fi clients away from Westwick less sensitive to loss (`net.ipv4.tcp_congestion_control=bbr`).

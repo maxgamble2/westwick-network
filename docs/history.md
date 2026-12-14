@@ -38,3 +38,4 @@
 36. RB5009 ether5 to ether7 made spare VLAN 10 access ports (user's call, 9 December 2026), so any one can serve as the trunk fallback or a wired Trusted port in the rack. ether2 to ether4 stay disabled.
 37. The laptop's Wi-Fi reserved at 10.10.10.16 on the RB5009 (9 December 2026), the address Poppycott's `westwick-admin` list expects. It is the one Trusted line in `config/generated/leases-westwick.rsc`, so that line is already applied.
 38. Poppycott gets its own ad blocking: a RouterOS adlist on the hAP (13 December 2026), so blocking does not depend on the tunnel. Applied and tested the same day.
+39. Plex at Poppycott fixed (13 December 2026): Plex confirmed at 10.10.1.7 with LAN networks `10.0.0.0/8`; buffering traced by capture to Wi-Fi loss on the old Roku stick, which a 34 ms round trip turns into a 4 Mbps ceiling; the Samsung TV wired to the ether2 switch and reserved at 10.11.10.11, now direct playing.

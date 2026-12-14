@@ -159,8 +159,8 @@ add address=10.11.99.0/24 gateway=10.11.99.1 dns-server=10.11.99.1 ntp-server=10
 
 /ip dhcp-server lease
 add server=dhcp-vlan50 mac-address=00:15:65:B0:0A:5A address=10.11.50.11 comment="Poppycott phone (Yealink T41P)"
-# Reservations (MACs to confirm):
-#   /ip dhcp-server lease add server=dhcp-vlan10 mac-address=<TV MAC> address=10.11.10.11 comment="Poppycott TV"
+# The TV is wired to the ether2 switch: it will not join the WPA2/WPA3 Wi-Fi (13 December 2026).
+add server=dhcp-vlan10 mac-address=A0:D7:F3:65:3A:24 address=10.11.10.11 comment="Poppycott TV (Samsung, wired)"
 
 # ================================================================ 8. DNS and NTP
 # Internet names resolve locally, so Poppycott works when the tunnel is down.

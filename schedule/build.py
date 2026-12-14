@@ -67,7 +67,7 @@ add(W, 10, 42, "GEORGE-DESKTOP", "Guest desktop", "", "78:24:af:9a:4c:a5", old="
 add(W, 20, 1, "westwick-router", "Gateway", "", "", "Gateway", "", "New")
 add(W, 20, 2, "dns", "DNS resolver / ad blocking", "Proxmox", "bc:24:11:fe:92:0e", "Static", "10.10.1.1", "TBC", "AdGuard Home, to be retired: the router's own resolver with adlists replaces it at step B2")
 add(W, 20, 3, "storage", "TrueNAS", "Proxmox (VM)", "bc:24:11:e2:16:19", "Static", "10.10.1.2", "Keep", "")
-add(W, 20, 4, "plex", "Plex Media Server", "Proxmox", "", "Static", "10.10.1.3", "Verify", "Schedule says 10.10.1.3, but the WAN forward points at 10.10.1.7 (GPU Docker host). Confirm where Plex runs")
+add(W, 20, 4, "plex", "Plex Media Server", "GPU Docker host", "", "Static", "10.10.1.7", "Keep", "Runs in Docker on the GPU host (confirmed 13 December 2026); 10.10.1.3 does not answer on 32400. LAN networks set to 10.0.0.0/8")
 add(W, 20, 5, "ha", "Home Assistant (+ Music Assistant)", "Proxmox (VM)", "02:ea:61:fa:8c:fe", "Static", "10.10.4.1", "Keep", "Second interface 10.10.40.5. Set Music Assistant stream IP to the IoT address")
 add(W, 20, 6, "zwave", "Z-Wave JS UI", "Proxmox (LXC)", "", "Static", "10.10.4.5", "Keep", "")
 add(W, 20, 7, "frigate", "Frigate NVR", "Proxmox", "", "Static", "", "New", "Location TBC. Rule: Frigate to Cameras, RTSP and HTTP")
@@ -170,7 +170,7 @@ add(W, 98, 1, "westwick-router", "Gateway", "", "", "Gateway", "", "New", "Inter
 # ---- Poppycott
 add(P, 99, 1, "poppycott-router", "Router + AP: hAP ax S (gateway)", "", "", "Gateway", "", "New", "WireGuard spoke to Westwick. Tunnel MTU 1432")
 add(P, 10, 1, "poppycott-router", "Gateway", "", "", "Gateway", "", "New", "Everything at home: Wi-Fi, and ether2 to a switch for the TV, streamers and Home Assistant")
-add(P, 10, 11, "", "Poppycott TV", "", "", "Reservation", "", "New", "On Trusted (Wi-Fi or the ether2 switch). MAC TBC")
+add(P, 10, 11, "Samsung", "Poppycott TV", "", "a0:d7:f3:65:3a:24", "Reservation", "", "New", "Wired to the ether2 switch; will not join the WPA2/WPA3 Wi-Fi")
 add(P, 40, 1, "poppycott-router", "Gateway", "", "", "Gateway", "", "New", "Created empty for future IoT")
 add(P, 50, 1, "poppycott-router", "Gateway", "", "", "Gateway", "", "New", "Queue VoIP first on the 20 Mbps upload")
 add(P, 50, 11, "SIP-T41P", "Poppycott phone: Yealink T41P", "", "00:15:65:b0:0a:5a", "Reservation", "", "New", "Registers to the PBX over the tunnel (10.10.5.1 until B5, then 10.10.50.2). ether4, own power adapter")

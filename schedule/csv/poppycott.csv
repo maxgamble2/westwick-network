@@ -1,7 +1,7 @@
 Site,VLAN,VLAN name,IP address,Hostname,Description,Location,MAC address,Assignment,Old IP,Status,Notes
 Poppycott,99,Management,10.11.99.1,poppycott-router,Router + AP: hAP ax S (gateway),,,Gateway,,New,WireGuard spoke to Westwick. Tunnel MTU 1432
 Poppycott,10,Trusted,10.11.10.1,poppycott-router,Gateway,,,Gateway,,New,"Everything at home: Wi-Fi, and ether2 to a switch for the TV, streamers and Home Assistant"
-Poppycott,10,Trusted,10.11.10.11,,Poppycott TV,,,Reservation,,New,On Trusted (Wi-Fi or the ether2 switch). MAC TBC
+Poppycott,10,Trusted,10.11.10.11,Samsung,Poppycott TV,,a0:d7:f3:65:3a:24,Reservation,,New,Wired to the ether2 switch; will not join the WPA2/WPA3 Wi-Fi
 Poppycott,40,IoT,10.11.40.1,poppycott-router,Gateway,,,Gateway,,New,Created empty for future IoT
 Poppycott,50,VoIP,10.11.50.1,poppycott-router,Gateway,,,Gateway,,New,Queue VoIP first on the 20 Mbps upload
 Poppycott,50,VoIP,10.11.50.11,SIP-T41P,Poppycott phone: Yealink T41P,,00:15:65:b0:0a:5a,Reservation,,New,"Registers to the PBX over the tunnel (10.10.5.1 until B5, then 10.10.50.2). ether4, own power adapter"
